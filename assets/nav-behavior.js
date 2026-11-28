@@ -881,6 +881,7 @@
   /* Template runtime zna prerenderati footer nakon nasih poziva - guard je
      data-kz-footer atribut na <footer>, pa ponovni pozivi nisu skupi. */
   function kzFooterAll() { footerForm(); legalLinks(); footerExtra(); navExtra(); navWebinari(); navActive(); homeCards(); }
+  try { new MutationObserver(function () { navExtra(); navWebinari(); navActive(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
   setTimeout(kzFooterAll, 1200);
   setTimeout(kzFooterAll, 3000);
   setTimeout(kzFooterAll, 6000);
