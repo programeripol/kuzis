@@ -78,7 +78,7 @@ header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .kz-grid-4{grid-template-columns:repeat(2,1fr)}
 .kz-flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:12px}
 .kz-flow-item{flex:1 1 200px;max-width:236px}
-.kz-flow-arrow{display:flex;align-items:center;justify-content:center;flex:0 0 42px}
+.kz-flow-arrow{display:flex;align-items:center;justify-content:center;flex:0 0 42px}@media(min-width:981px){.kz-flow-arrow{transform:translateX(3.5px)}}
 .kz-marquee{animation:kzLogoMarquee 80s linear infinite}
 @keyframes kzLogoMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (max-width:980px){
@@ -101,11 +101,13 @@ header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 <nav class="kz-nav" style="display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,28px);align-items:center;font:500 14px Inter">
 <a href="/" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Početna</a>
 <a href="/edukacije" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Edukacije</a>
+<a href="/webinari" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Webinari</a>
 <a href="/za-tvrtke" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Za tvrtke</a>
 <a href="/mentorstvo" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Mentorstvo</a>
-<a href="/izrada-web-stranica" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Web stranice</a><a href="/o-nama" class="active" style="text-decoration:none;color:#171412;font-weight:700;padding-bottom:3px">O nama</a>
+<a href="/izrada-web-stranica" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Web stranice</a>
+<a href="/o-nama" class="active" style="text-decoration:none;color:#171412;font-weight:700;padding-bottom:3px">O nama</a>
 <a href="/blog" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Blog</a>
-<a href="/kontakt" class="kz-nav-cta" style="display:inline-flex;align-items:center;padding:10px 20px;background:#FFD048;color:#171412;border-radius:8px;font-weight:600;text-decoration:none;transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease" style-hover="background:#171412;color:#FFD048;transform:translateY(-2px);box-shadow:0 8px 20px rgba(23,18,15,.18)">Pošaljite upit</a>
+<a href="/kontakt" class="kz-nav-cta" style="display:inline-flex;align-items:center;padding:10px 20px;background:#FFD048;color:#171412;border-radius:8px;font-weight:600;text-decoration:none;border:2.5px solid #171412;transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease" style-hover="background:#171412;color:#FFD048;transform:translateY(-2px);box-shadow:0 8px 20px rgba(23,18,15,.18)">Pošaljite upit</a>
 </nav>
 </header>
 
@@ -191,19 +193,19 @@ header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 <h3 style="margin:10px 0 6px;font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:18px;color:#171412">Kratki razgovor</h3>
 <p style="margin:0;font:400 14px/1.6 Inter;color:rgba(23,18,15,.64)">Ispričate gdje zapinje. Bez pripreme i bez obveze.</p>
 </div>
-<div class="kz-flow-arrow"><svg width="42" height="26" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 15 C 20 5, 40 25, 58 15" fill="none" stroke="#171412" stroke-width="2.4" stroke-dasharray="5 7" stroke-linecap="round"></path><path d="M50 9 L 59 15 L 50 21" fill="none" stroke="#171412" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<div class="kz-flow-arrow"><svg width="42" height="26" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 15 C 20 5, 40 25, 58 15" fill="none" stroke="#171412" stroke-width="2.4" stroke-dasharray="5 7" stroke-linecap="round"></path><path d="M49.05 14.07 L58 15 L54.06 23.09" fill="none" stroke="#171412" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
 <div class="kz-flow-item kz-card" style="text-align:left">
 <div class="kz-step-badge">2</div>
 <h3 style="margin:10px 0 6px;font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:18px;color:#171412">Prijedlog formata</h3>
 <p style="margin:0;font:400 14px/1.6 Inter;color:rgba(23,18,15,.64)">Radionica, mentorstvo ili projekt - što god ima najviše smisla.</p>
 </div>
-<div class="kz-flow-arrow"><svg width="42" height="26" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 15 C 20 5, 40 25, 58 15" fill="none" stroke="#171412" stroke-width="2.4" stroke-dasharray="5 7" stroke-linecap="round"></path><path d="M50 9 L 59 15 L 50 21" fill="none" stroke="#171412" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<div class="kz-flow-arrow"><svg width="42" height="26" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 15 C 20 5, 40 25, 58 15" fill="none" stroke="#171412" stroke-width="2.4" stroke-dasharray="5 7" stroke-linecap="round"></path><path d="M49.05 14.07 L58 15 L54.06 23.09" fill="none" stroke="#171412" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
 <div class="kz-flow-item kz-card" style="text-align:left">
 <div class="kz-step-badge">3</div>
 <h3 style="margin:10px 0 6px;font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:18px;color:#171412">Radimo na vašim zadacima</h3>
 <p style="margin:0;font:400 14px/1.6 Inter;color:rgba(23,18,15,.64)">Prezentacije su kratke i vizualne, a najveći dio vremena ide na stvarne primjere.</p>
 </div>
-<div class="kz-flow-arrow"><svg width="42" height="26" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 15 C 20 5, 40 25, 58 15" fill="none" stroke="#171412" stroke-width="2.4" stroke-dasharray="5 7" stroke-linecap="round"></path><path d="M50 9 L 59 15 L 50 21" fill="none" stroke="#171412" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<div class="kz-flow-arrow"><svg width="42" height="26" viewBox="0 0 64 30" aria-hidden="true"><path d="M4 15 C 20 5, 40 25, 58 15" fill="none" stroke="#171412" stroke-width="2.4" stroke-dasharray="5 7" stroke-linecap="round"></path><path d="M49.05 14.07 L58 15 L54.06 23.09" fill="none" stroke="#171412" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
 <div class="kz-flow-item kz-card" style="text-align:left">
 <div class="kz-step-badge">4</div>
 <h3 style="margin:10px 0 6px;font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:18px;color:#171412">Materijali ostaju vama</h3>
