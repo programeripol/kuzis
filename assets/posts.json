@@ -1,5 +1,55 @@
 [
   {
+    "href": "/blog/canva-ai-kontrole-iskljuci-generativni-ai",
+    "title": "Canva sad može isključiti AI: gdje je prekidač i što ostaje",
+    "category": "Canva",
+    "date": "29. stu 2026.",
+    "iso": "2026-11-29",
+    "readingTime": 5,
+    "img": "/assets/canva-ai-kontrole-iskljuci-generativni-ai.webp",
+    "excerpt": "Canva je 19. studenog 2026. dodala prekidač za generativni AI i opciju za manje AI sadržaja u knjižnici. Gdje su postavke, što ostaje uključeno i na što paziti."
+  },
+  {
+    "href": "/blog/claude-cowork-spojen-u-claude",
+    "title": "Cowork je ušao u Claude: što se promijenilo i što trebaš ti",
+    "category": "Claude",
+    "date": "29. stu 2026.",
+    "iso": "2026-11-29",
+    "readingTime": 5,
+    "img": "/assets/claude-cowork-spojen-u-claude.webp",
+    "excerpt": "Anthropic je 16. rujna 2026. spojio Cowork u običan Claude i uveo Claude Docs i Slides. Što se promijenilo, što ostaje u računu i na što paziti u beti."
+  },
+  {
+    "href": "/blog/excel-sumif-sumifs-pocetnici",
+    "title": "SUMIF i SUMIFS: zbroji u Excelu samo ono što trebaš",
+    "category": "Excel i Google Sheets",
+    "date": "29. stu 2026.",
+    "iso": "2026-11-29",
+    "readingTime": 6,
+    "img": "/assets/excel-sumif-sumifs-pocetnici.webp",
+    "excerpt": "Kako zbrojiti samo neplaćene račune, samo jednog klijenta ili iznose iznad 200 eura. SUMIF i SUMIFS korak po korak, s primjerima koje možeš provjeriti na prste."
+  },
+  {
+    "href": "/blog/seo-google-core-update-studeni-2026",
+    "title": "Google core update u studenom 2026: što raditi, a što ne",
+    "category": "SEO",
+    "date": "29. stu 2026.",
+    "iso": "2026-11-29",
+    "readingTime": 6,
+    "img": "/assets/seo-google-core-update-studeni-2026.webp",
+    "excerpt": "Google je 10. studenog 2026. pokrenuo novi core update. Nije kazna. Što spremiti iz Search Consolea odmah, kada gledati rezultate i što do tada ne dirati."
+  },
+  {
+    "href": "/blog/web-dizajn-brzina-core-web-vitals",
+    "title": "Brzina stranice i Core Web Vitals: što popraviti prvo",
+    "category": "Web dizajn",
+    "date": "29. stu 2026.",
+    "iso": "2026-11-29",
+    "readingTime": 6,
+    "img": "/assets/web-dizajn-brzina-core-web-vitals.webp",
+    "excerpt": "Tri broja koja Google gleda kad mjeri brzinu tvoje stranice: LCP, INP i CLS. Što znače, koje su granice, kako ih provjeriti besplatno i što popraviti prvo."
+  },
+  {
     "href": "/blog/claude-racuni-u-tablicu",
     "title": "Slikaj račun, Claude ga prepiše u tablicu",
     "category": "Claude",
