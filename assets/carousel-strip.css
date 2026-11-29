@@ -80,3 +80,10 @@
 .kz-hs-btn.off{opacity:0;pointer-events:none}
 @media (hover:none){.kz-hs-btn{display:none}}
 @media (max-width:1180px){.kz-hs-prev{left:6px}.kz-hs-next{right:6px}}
+
+.kz-hero2{padding:clamp(40px,6vw,72px) 24px clamp(44px,6vw,70px)}
+.kz-hero2-in{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.kz-hero2-txt{text-align:left}
+.kz-hero2-txt h1{margin:0 0 18px!important}
+.kz-hero2-ig .kz-colon{text-align:center}
+@media (max-width:860px){.kz-hero2-in{grid-template-columns:1fr;gap:34px}.kz-hero2-txt{text-align:center}.kz-hero2-txt>div[style*="flex-wrap"]{justify-content:center!important}}
