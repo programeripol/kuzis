@@ -989,14 +989,18 @@
       this.toggleAttribute('data-attribution-error', attrError);
       if (url && !attrError) {
         if (this._img.getAttribute('src') !== url) {
-          // prvih 6 kartica odmah (iznad prvog ekrana), sve ostale lazy
-          try {
-            const all = document.querySelectorAll('image-slot');
-            const idx = Array.prototype.indexOf.call(all, this);
-            this._img.loading = (idx >= 0 && idx < 6) ? 'eager' : 'lazy';
-          } catch (e) {}
-          this._img.src = url;
-          this._ghost.src = url;
+          // prvih 6 kartica odmah (iznad prvog ekrana), sve ostale lazy; odluka tek kad je element u dokumentu
+          const apply = () => {
+            try {
+              const all = document.querySelectorAll('image-slot');
+              const idx = Array.prototype.indexOf.call(all, this);
+              this._img.loading = (idx >= 0 && idx < 6) ? 'eager' : 'lazy';
+            } catch (e) {}
+            this._img.src = url;
+            this._ghost.src = url;
+          };
+          if (this.isConnected) apply();
+          else requestAnimationFrame(() => requestAnimationFrame(apply));
         }
         this._img.style.display = 'block';
         this._empty.style.display = 'none';
