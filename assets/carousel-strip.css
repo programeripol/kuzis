@@ -1,8 +1,18 @@
-.kz-cs{display:flex;max-width:1120px;margin:0 auto;border:2.5px solid #171412;border-radius:14px;overflow:hidden;box-shadow:7px 7px 0 #FFD048;background:#FFFCF2}
-.kz-cs video{display:block;flex:1 1 0;min-width:0;width:20%;height:auto;aspect-ratio:4/5;background:#FFFCF2;object-fit:cover}
-.kz-cs-hint{display:none;margin:12px 0 0;text-align:center;font:600 13px Inter,sans-serif;color:rgba(23,20,18,.6)}
-@media (max-width:760px){
-.kz-cs{overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
-.kz-cs video{flex:0 0 78%;width:78%;scroll-snap-align:start}
-.kz-cs-hint{display:block}
-}
+.kz-ig{max-width:440px;margin:0 auto;background:#FFFFFF;border:2.5px solid #171412;border-radius:16px;overflow:hidden;box-shadow:7px 7px 0 #FFD048;text-align:left}
+.kz-ig-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#FFFFFF}
+.kz-ig-head img{width:34px;height:34px;border-radius:50%;border:2px solid #171412;display:block;flex:none}
+.kz-ig-head b{font:700 14px/1.2 Inter,sans-serif;color:#171412}
+.kz-ig-head span{margin-left:auto;font:700 18px/1 Inter,sans-serif;color:#171412;letter-spacing:.1em}
+.kz-ig-view{position:relative}
+.kz-cs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#FFFCF2}
+.kz-cs::-webkit-scrollbar{display:none}
+.kz-cs video{display:block;flex:0 0 100%;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always;background:#FFFCF2}
+.kz-count{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:999px;background:rgba(23,20,18,.72);color:#fff;font:600 12px/1.2 Inter,sans-serif}
+.kz-nav-btn{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:2px solid #171412;background:#FFFFFF;color:#171412;font:700 18px/1 Inter,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:2px 2px 0 #171412}
+.kz-nav-btn[data-kz-dir="-1"]{left:10px}
+.kz-nav-btn[data-kz-dir="1"]{right:10px}
+.kz-dots{display:flex;justify-content:center;gap:6px;padding:12px 0 14px;background:#FFFFFF}
+.kz-dot{width:7px;height:7px;border-radius:50%;background:rgba(23,20,18,.22)}
+.kz-dot.on{background:#FFD048;box-shadow:0 0 0 1.5px #171412}
+.kz-cs-hint{margin:12px 0 0;text-align:center;font:600 13px Inter,sans-serif;color:rgba(23,20,18,.6)}
+@media (hover:none){.kz-nav-btn{display:none}}
