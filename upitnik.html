@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#FFD048">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex, nofollow">
+<title>Upitnik | Kužiš</title>
+<meta name="description" content="Nekoliko kratkih pitanja da znamo što ti treba. Pitanja se prilagođavaju tvojim odgovorima.">
+<link rel="canonical" href="https://kuzis.hr/upitnik">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.kz-hamb{display:none}
+#kz-nav-toggle{display:none}
+@media (max-width:860px){
+.kz-nav{display:none!important;position:fixed!important;top:0;left:0;right:0;bottom:0;height:100vh!important;height:100dvh!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:0!important;background:#fff;padding:84px 24px 22px;margin:0;overflow-y:auto;z-index:40}
+.kz-nav a{width:100%!important;padding:18px 0!important;font-size:24px!important}
+.kz-nav a.active{width:auto!important;display:inline-block!important;align-self:flex-start!important}
+.kz-nav a.kz-nav-cta{width:auto!important;align-self:flex-start!important;font-size:0!important;background:#FFD048!important;color:#171412!important;border-radius:9px!important;border:2px solid #171412!important;padding:9px 20px!important;box-shadow:0 6px 16px rgba(23,18,15,.22)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;margin-top:6px!important}
+.kz-nav a.kz-nav-cta::after{content:"Javite se";font:700 14px Inter;color:#171412}
+.kz-hamb{display:flex;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;margin-left:auto;flex-shrink:0}
+.kz-hamb span{display:block;width:24px;height:2.5px;background:#171412;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+#kz-nav-toggle:checked ~ .kz-nav{display:flex!important}
+#kz-nav-toggle:checked ~ .kz-hamb span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+#kz-nav-toggle:checked ~ .kz-hamb span:nth-child(2){opacity:0}
+#kz-nav-toggle:checked ~ .kz-hamb span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+header img[alt="Kužiš"]{height:35px!important;margin:-12px 0!important}
+footer{padding:44px 20px 26px!important}
+.footer-grid{grid-template-columns:repeat(3,1fr)!important;gap:14px!important;margin-bottom:32px!important}
+.footer-grid>div:first-child{grid-column:1/-1!important;margin-bottom:12px}
+header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
+
+/* --- doodle stil, uskladeno s Pocetnom (2026-08-22) --- */
+.kz-pill{display:inline-block;font:700 13px Inter;color:#171412;background:#FFD048;padding:5px 12px;border-radius:100px;letter-spacing:.06em;text-transform:uppercase}
+.kz-h2{margin:0 0 14px;font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:clamp(24px,3.6vw,32px);line-height:1.2;letter-spacing:-.01em;color:#171412}
+.kz-card{background:#FFFFFF;border:2.5px solid #171412;border-radius:28px 22px 30px 20px;box-shadow:7px 7px 0 #FFD048;padding:26px 24px;box-sizing:border-box}
+.kz-stat{font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:clamp(38px,6vw,54px);line-height:1;color:#171412}
+.kz-ico{width:56px;height:56px;border-radius:50%;background:#FFD048;border:2.5px solid #171412;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.kz-step-badge{width:40px;height:40px;border-radius:50%;background:#FFD048;border:2.5px solid #171412;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:17px;color:#171412}
+.kz-grid{display:grid;gap:22px}
+.kz-grid-3{grid-template-columns:repeat(3,1fr)}
+.kz-grid-4{grid-template-columns:repeat(2,1fr)}
+.kz-flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:12px}
+.kz-flow-item{flex:1 1 200px;max-width:236px}
+.kz-flow-arrow{display:flex;align-items:center;justify-content:center;flex:0 0 42px}
+.kz-marquee{animation:kzLogoMarquee 80s linear infinite}
+@keyframes kzLogoMarquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:980px){
+.kz-flow-item{flex:1 1 100%;max-width:470px}
+.kz-flow-arrow{flex-basis:100%;transform:rotate(90deg);height:30px}
+}
+@media (max-width:860px){
+.kz-grid-3{grid-template-columns:1fr}
+.kz-grid-4{grid-template-columns:1fr}
+.kz-card{border-radius:24px 20px 26px 18px;box-shadow:6px 6px 0 #FFD048;padding:24px 20px}
+}
+/* hover koji na ostalim stranicama radi runtime (style-hover); ovdje je obična stranica */
+header nav a:hover{color:#171412!important;text-decoration:underline;text-underline-offset:6px}
+footer a:hover{color:#FFD048!important}
+</style>
+<link rel="stylesheet" href="/assets/mobile-nav.css">
+<link rel="stylesheet" href="/assets/upitnik.css">
+<script defer src="/assets/nav-behavior.js"></script>
+<script defer src="/assets/upitnik.js"></script>
+</head>
+<body>
+<div style="background:#FFFFFF;color:#171412;overflow-x:hidden">
+
+<header style="position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,48px);background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(23,18,15,.09)">
+<a href="/" style="font:800 22px/1 Inter;color:#171412;letter-spacing:-.01em;text-decoration:none"><img src="/assets/logo.png" alt="Kužiš" style="height:44px;margin:-15px 0;display:block"></a>
+<input type="checkbox" id="kz-nav-toggle"><label for="kz-nav-toggle" class="kz-hamb" aria-label="Izbornik"><span></span><span></span><span></span></label>
+<nav class="kz-nav" style="display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,28px);align-items:center;font:500 14px Inter">
+<a href="/" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Početna</a>
+<a href="/edukacije" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Edukacije</a>
+<a href="/za-tvrtke" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Za tvrtke</a>
+<a href="/mentorstvo" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Mentorstvo</a>
+<a href="/izrada-web-stranica" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Web stranice</a><a href="/o-nama" style="text-decoration:none;color:#171412;font-weight:700;padding-bottom:3px">O nama</a>
+<a href="/blog" style="text-decoration:none;color:rgba(23,18,15,.72);display:inline-block;transition:color .2s ease,transform .2s ease" style-hover="color:#171412;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)">Blog</a>
+<a href="/kontakt" class="kz-nav-cta" style="display:inline-flex;align-items:center;padding:10px 20px;background:#FFD048;color:#171412;border-radius:8px;font-weight:600;text-decoration:none;transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease" style-hover="background:#171412;color:#FFD048;transform:translateY(-2px);box-shadow:0 8px 20px rgba(23,18,15,.18)">Pošaljite upit</a>
+</nav>
+</header>
+
+<main>
+<section style="background:#FFFCF2;padding:clamp(40px,6vw,72px) 24px clamp(56px,8vw,88px)">
+<div style="max-width:680px;margin:0 auto 28px;text-align:left">
+<span class="kz-pill">Upitnik</span>
+<h1 style="margin:14px 0 12px;font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:clamp(32px,5.4vw,46px);line-height:1.1;letter-spacing:-.015em;color:#171412">Reci nam što ti treba</h1>
+<p style="margin:0;font:400 17px/1.65 Inter;color:rgba(23,20,18,.72)">Nekoliko pitanja o tvom poslu i iskustvu s Claudeom, da ti ne predložimo ono što ti ne treba. Odgovori su kratki, a većinu samo odabereš.</p>
+</div>
+<div id="kz-upit"><noscript><div class="kzu-card kzu-noscript">Za ovaj upitnik treba uključen JavaScript. Možeš nam pisati i izravno na <a href="mailto:info@kuzis.hr">info@kuzis.hr</a>.</div></noscript></div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer style="padding:64px 24px 32px;background:#171412;border-top:1px solid rgba(255,255,255,.1)">
+<div class="footer-grid" style="max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px">
+<div>
+<div style="margin-bottom:34px"><img src="/assets/logo.png" alt="Kužiš" style="height:35px;margin:-12px 0;filter:brightness(0) invert(1);display:block"></div>
+<p style="margin:0 0 20px;font:400 14px/1.6 Inter;color:rgba(255,255,255,.5);max-width:260px">Praktična digitalna rješenja, sustavi, optimizacija procesa, edukacije i mentorstvo za organizacije koje žele raditi bolje i brže.</p>
+<a href="/kontakt" style="display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;background:#FFD048;color:#171412;border-radius:8px;font:600 13.5px Inter;text-decoration:none;transition:transform .25s ease" style-hover="transform:translateY(-2px)">Pošaljite upit</a>
+</div>
+<div>
+<div style="font:700 12px Inter;color:rgba(255,255,255,.4);margin-bottom:16px;text-transform:uppercase;letter-spacing:.08em">Program</div>
+<div style="display:flex;flex-direction:column;gap:12px;font:400 14.5px Inter;color:rgba(255,255,255,.7)">
+<a href="/edukacije" style="text-decoration:none;color:inherit;transition:color .2s ease" style-hover="color:#FFD048">Edukacije</a>
+<a href="/za-tvrtke" style="text-decoration:none;color:inherit;transition:color .2s ease" style-hover="color:#FFD048">Za tvrtke</a>
+<a href="/mentorstvo" style="text-decoration:none;color:inherit;transition:color .2s ease" style-hover="color:#FFD048">Mentorstvo</a>
+<a href="/o-nama" style="text-decoration:none;color:inherit;transition:color .2s ease" style-hover="color:#FFD048">O nama</a>
+<a href="/blog" style="text-decoration:none;color:inherit;transition:color .2s ease" style-hover="color:#FFD048">Blog</a>
+</div>
+</div>
+<div>
+<div style="font:700 12px Inter;color:rgba(255,255,255,.4);margin-bottom:16px;text-transform:uppercase;letter-spacing:.08em">Kontakt</div>
+<div style="display:flex;flex-direction:column;gap:12px;font:400 14.5px Inter;color:rgba(255,255,255,.7)">
+<a href="mailto:info@kuzis.hr" style="text-decoration:none;color:inherit;transition:color .2s ease" style-hover="color:#FFD048">info@kuzis.hr</a>
+<a href="#" style="text-decoration:none;color:inherit;transition:color .2s ease" style-hover="color:#FFD048">LinkedIn</a>
+<a href="/kontakt" style="text-decoration:none;color:inherit;transition:color .2s ease" style-hover="color:#FFD048">Pošaljite upit</a>
+</div>
+</div>
+<div>
+<div style="font:700 12px Inter;color:rgba(255,255,255,.4);margin-bottom:16px;text-transform:uppercase;letter-spacing:.08em">Pratite nas</div>
+<div style="display:flex;flex-direction:column;gap:12px;font:400 14.5px Inter;color:rgba(255,255,255,.7)">
+<a href="#" style="text-decoration:none;color:inherit;transition:color .2s ease" style-hover="color:#FFD048">Instagram</a>
+<a href="#" style="text-decoration:none;color:inherit;transition:color .2s ease" style-hover="color:#FFD048">LinkedIn</a>
+</div>
+</div>
+</div>
+<div style="max-width:1120px;margin:0 auto;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font:400 13px Inter;color:rgba(255,255,255,.4)">
+<span>© <span id="kz-year">2026</span> Kužiš. Sva prava pridržana.</span>
+<span style="display:flex;gap:20px">
+<a href="#" style="text-decoration:none;color:inherit;transition:color .2s ease" style-hover="color:#FFD048">Uvjeti korištenja</a>
+<a href="#" style="text-decoration:none;color:inherit;transition:color .2s ease" style-hover="color:#FFD048">Privatnost</a>
+</span>
+</div>
+</footer>
+
+</div>
+<script>document.getElementById('kz-year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
