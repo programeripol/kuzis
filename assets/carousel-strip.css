@@ -54,3 +54,9 @@
 
 #prijava.kz-stripes input,#prijava.kz-stripes textarea{background:#fff!important;border:2px solid #171412!important}
 #prijava.kz-stripes h2{color:#171412}
+
+.kz-wks{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.kz-wk{padding:26px 22px;text-align:center;background:#FFF4CC;border-radius:20px}
+.kz-wk-i{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;margin-bottom:14px;background:#FFD048;border:2.5px solid #171412;border-radius:50%}
+.kz-wk p{margin:0;font:600 16px/1.5 Inter,sans-serif;color:#171412}
+@media (max-width:640px){.kz-wks{grid-template-columns:1fr}}
