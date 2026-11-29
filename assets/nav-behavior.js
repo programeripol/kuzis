@@ -447,7 +447,7 @@
     /* Instagram je zivi (kuzis.hr). LinkedIn jos ne postoji pa ne smije biti
        poveznice koje vode nikamo - ostaje ime i oznaka "uskoro" sa strane. */
     var IG_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#fff" stroke="none"/></svg>';
-    var LI_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true" style="flex:none;opacity:.5;margin-right:10px"><path d="M4.5 9h3.4v10.5H4.5zM6.2 3.6a2 2 0 110 4 2 2 0 010-4zM10 9h3.2v1.5h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.1 2.3 4.1 5.3v5.5h-3.4v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.600v5H10z"/></svg>';
+    var LI_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true" style="flex:none;opacity:.5;margin-right:2px"><path d="M4.5 9h3.4v10.5H4.5zM6.2 3.6a2 2 0 110 4 2 2 0 010-4zM10 9h3.2v1.5h.1c.5-.9 1.6-1.8 3.3-1.8 3.5 0 4.1 2.3 4.1 5.3v5.5h-3.4v-4.9c0-1.2 0-2.7-1.7-2.7s-1.9 1.3-1.9 2.600v5H10z"/></svg>';
     var soc = colSocial.querySelectorAll('a');
     for (var s3 = 0; s3 < soc.length; s3++) {
       var sa = soc[s3];

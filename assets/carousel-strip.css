@@ -87,3 +87,26 @@
 .kz-hero2-txt h1{margin:0 0 18px!important}
 .kz-hero2-ig .kz-colon{text-align:center}
 @media (max-width:860px){.kz-hero2-in{grid-template-columns:1fr;gap:34px}.kz-hero2-txt{text-align:center}.kz-hero2-txt>div[style*="flex-wrap"]{justify-content:center!important}}
+
+.kz-hs-track{padding:22px 14px 14px 16px;gap:26px}
+.kz-hs .kz-card{flex:0 0 auto;width:min(80vw,310px);scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:10px;background:#fff;border:2.5px solid #171412;border-radius:24px 20px 26px 18px;box-shadow:6px 6px 0 #FFD048;padding:22px 18px;box-sizing:border-box;overflow:visible}
+.kz-hs .kz-flag{position:absolute;top:-15px;left:-14px;z-index:3;font:800 11px Inter;letter-spacing:.08em;text-transform:uppercase;color:#171412;background:#FFD048;border:2.5px solid #171412;padding:6px 14px;border-radius:4px 4px 4px 0;white-space:nowrap}
+.kz-hs .kz-flag::after{content:"";position:absolute;left:-2.5px;bottom:-10px;border-style:solid;border-width:0 13px 10px 0;border-color:transparent #171412 transparent transparent}
+.kz-hs .kz-thumb-wrap{display:block;overflow:hidden;border:2.5px solid #171412;border-radius:14px;margin-bottom:2px;line-height:0;background:#FFFCF2}
+.kz-hs .kz-thumb{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;transition:transform .45s cubic-bezier(.2,.7,.3,1)}
+.kz-hs .kz-card:hover .kz-thumb{transform:scale(1.05)}
+.kz-hs .kz-card h3{margin:0;font:800 18px/1.25 'Baloo 2',Inter,sans-serif;color:#171412}
+.kz-hs .kz-card p{margin:0;font:400 14px/1.55 Inter,sans-serif;color:rgba(23,20,18,.72)}
+.kz-hs .kz-more{position:relative;align-self:flex-start;margin-top:auto;display:inline-block;width:fit-content;padding:7px 1px 5px;font:800 14px Inter;color:#171412;text-decoration:none}
+.kz-hs .kz-more::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#FFD048;border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.kz-hs .kz-more:hover::after{transform:scaleX(1)}
+.kz-hs .kz-thumb-wrap.kz-ai-cover{aspect-ratio:16/9;background:#E3D2FE;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;position:relative}
+.kz-hs .kz-ai-cover::before,.kz-hs .kz-ai-cover::after{content:"\2726";position:absolute;color:#171412;opacity:.5;font-size:13px;line-height:1}
+.kz-hs .kz-ai-cover::before{top:10px;left:14px;transform:rotate(-12deg)}
+.kz-hs .kz-ai-cover::after{bottom:10px;right:14px;font-size:17px;transform:rotate(10deg)}
+.kz-hs .kz-ai-inner{text-align:center;max-width:100%}
+.kz-hs .kz-ai-spark{font-size:18px;line-height:1;color:#171412;margin-bottom:4px}
+.kz-hs .kz-ai-title{font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:30px;line-height:1;color:#171412;letter-spacing:-.02em}
+.kz-hs .kz-ai-sub{font:700 12px Inter;color:rgba(23,20,18,.72);margin-top:3px}
+.kz-hs .kz-ai-chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:10px}
+.kz-hs .kz-ai-chips span{font:600 10px Inter;color:#171412;background:#fff;border:2px solid #171412;border-radius:100px;padding:3px 8px;white-space:nowrap}
