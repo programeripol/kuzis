@@ -858,6 +858,8 @@
   }
 
   function arm() {
+    /* upitnik se puni korak po korak - pop-up za newsletter ga ne smije prekidati */
+    if (/^\/upitnik(\.html)?\/?$/.test(location.pathname || '')) return;
     if (ls(K_CLOSED) || ls(K_DONE)) return;
     var fired = false;
     function go() { if (fired) return; fired = true; window.removeEventListener('scroll', onS); popup(); }

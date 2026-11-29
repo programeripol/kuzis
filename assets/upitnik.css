@@ -1,0 +1,68 @@
+/* Kužiš - upitnik (/upitnik). Sav izgled je ovdje, scopean na #kz-upit. */
+#kz-upit{--ink:#171412;--yel:#FFD048;--ground:#FFFCF2;--mute:rgba(23,20,18,.68);
+  max-width:680px;margin:0 auto;font-family:Inter,system-ui,sans-serif;color:var(--ink);text-align:left}
+#kz-upit *{box-sizing:border-box}
+#kz-upit .kzu-card{background:#fff;border:2.5px solid var(--ink);border-radius:28px 22px 30px 20px;
+  box-shadow:7px 7px 0 var(--yel);padding:clamp(24px,4vw,38px)}
+#kz-upit .kzu-prog{display:flex;align-items:center;gap:14px;margin:0 0 22px}
+#kz-upit .kzu-bar{flex:1;height:10px;border:2px solid var(--ink);border-radius:100px;background:#fff;overflow:hidden}
+#kz-upit .kzu-bar i{display:block;height:100%;background:var(--yel);border-right:2px solid var(--ink);transition:width .25s ease}
+#kz-upit .kzu-bar i[style*="width:0%"]{border-right:0}
+#kz-upit .kzu-cnt{font:700 13px Inter;color:var(--mute);white-space:nowrap}
+#kz-upit fieldset{border:0;margin:0;padding:0;min-width:0}
+#kz-upit legend,#kz-upit .kzu-q{padding:0;margin:0 0 8px;font-family:'Baloo 2',Inter,sans-serif;font-weight:800;
+  font-size:clamp(22px,3.4vw,28px);line-height:1.22;letter-spacing:-.01em;color:var(--ink)}
+#kz-upit .kzu-hint{margin:0 0 18px;font:400 15px/1.55 Inter;color:var(--mute)}
+#kz-upit .kzu-opts{display:flex;flex-direction:column;gap:10px;margin:16px 0 0}
+#kz-upit .kzu-opt{position:relative;display:flex;align-items:center;gap:12px;padding:13px 14px;cursor:pointer;
+  background:#fff;border:2.5px solid var(--ink);border-radius:14px;font:500 16px/1.4 Inter;color:var(--ink);
+  transition:transform .15s ease,background .15s ease}
+#kz-upit .kzu-opt:hover{transform:translateY(-1px);background:#FFFCF2}
+#kz-upit .kzu-opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+#kz-upit .kzu-let{flex:0 0 auto;width:30px;height:30px;display:flex;align-items:center;justify-content:center;
+  border:2.5px solid var(--ink);border-radius:50%;background:#fff;font:800 13px Inter}
+#kz-upit .kzu-opt.on{background:#FFF3C4;box-shadow:4px 4px 0 var(--ink)}
+#kz-upit .kzu-opt.on .kzu-let{background:var(--yel)}
+#kz-upit .kzu-opt.multi .kzu-let{border-radius:8px}
+#kz-upit .kzu-opt:focus-within{outline:3px solid #6B4EFF;outline-offset:2px}
+#kz-upit .kzu-extra{margin:10px 0 0 42px}
+#kz-upit input[type=text],#kz-upit input[type=email],#kz-upit textarea{width:100%;padding:13px 14px;
+  border:2.5px solid var(--ink);border-radius:12px;background:#fff;font:400 16px/1.4 Inter;color:var(--ink);outline:none}
+#kz-upit input[type=text]:focus,#kz-upit input[type=email]:focus,#kz-upit textarea:focus{box-shadow:4px 4px 0 var(--yel)}
+#kz-upit textarea{resize:vertical;min-height:96px}
+#kz-upit .kzu-lbl{display:block;margin:0 0 6px;font:700 14px Inter;color:var(--ink)}
+#kz-upit .kzu-fld{margin:0 0 16px}
+#kz-upit .kzu-opt-tag{font:600 12px Inter;color:var(--mute);margin-left:6px}
+#kz-upit .kzu-err{min-height:22px;margin:14px 0 0;font:600 14px/1.5 Inter;color:#B3261E}
+#kz-upit .kzu-nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0 0}
+#kz-upit .kzu-btn{appearance:none;cursor:pointer;padding:14px 26px;border:2.5px solid var(--ink);border-radius:10px;
+  font:800 16px Inter;color:var(--ink);background:#fff;transition:transform .2s ease}
+#kz-upit .kzu-btn:hover{transform:translateY(-2px)}
+#kz-upit .kzu-btn:disabled{opacity:.6;cursor:default;transform:none}
+#kz-upit .kzu-btn.pri{background:var(--yel);box-shadow:5px 5px 0 var(--ink);margin-left:auto;order:3}
+#kz-upit .kzu-btn.ghost{border-color:transparent;background:transparent;padding:14px 10px;font-weight:700;color:var(--mute);text-decoration:underline}
+#kz-upit .kzu-btn:focus-visible{outline:3px solid #6B4EFF;outline-offset:2px}
+#kz-upit .kzu-mode{display:grid;gap:14px;grid-template-columns:1fr;margin-top:18px}
+#kz-upit .kzu-mode button{text-align:left;cursor:pointer;padding:20px 18px;background:#fff;border:2.5px solid var(--ink);
+  border-radius:20px 16px 22px 14px;box-shadow:5px 5px 0 var(--yel);font-family:Inter;color:var(--ink);transition:transform .2s ease}
+#kz-upit .kzu-mode button:hover{transform:translateY(-2px)}
+#kz-upit .kzu-mode button:focus-visible{outline:3px solid #6B4EFF;outline-offset:2px}
+#kz-upit .kzu-mode b{display:block;font:800 21px/1.2 'Baloo 2',Inter,sans-serif;margin-bottom:6px}
+#kz-upit .kzu-mode span{display:block;font:400 15px/1.5 Inter;color:var(--mute)}
+#kz-upit .kzu-priv{margin:18px 0 0;font:400 13px/1.55 Inter;color:rgba(23,20,18,.55)}
+#kz-upit .kzu-priv a{color:var(--ink)}
+#kz-upit .kzu-done{text-align:center;padding:8px 0}
+#kz-upit .kzu-tick{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:var(--yel);border:2.5px solid var(--ink);
+  display:flex;align-items:center;justify-content:center}
+#kz-upit .kzu-done h2{margin:0 0 10px;font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:26px;color:var(--ink)}
+#kz-upit .kzu-done p{margin:0;font:400 16px/1.6 Inter;color:var(--mute)}
+#kz-upit .kzu-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#kz-upit .kzu-noscript{font:400 16px/1.6 Inter}
+@media (max-width:640px){
+  #kz-upit .kzu-mode{grid-template-columns:1fr}
+  #kz-upit .kzu-card{box-shadow:6px 6px 0 var(--yel);border-radius:24px 20px 26px 18px}
+  #kz-upit .kzu-extra{margin-left:0}
+  #kz-upit .kzu-btn.pri{flex:1 1 100%;margin-left:0;order:-1}
+  #kz-upit .kzu-btn.pri.last{order:-1}
+}
+@media (prefers-reduced-motion:reduce){#kz-upit *{transition:none!important}}
