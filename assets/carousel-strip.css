@@ -111,3 +111,13 @@
 .kz-hs .kz-ai-chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:10px}
 .kz-hs .kz-ai-chips span{font:600 10px Inter;color:#171412;background:#fff;border:2px solid #171412;border-radius:100px;padding:3px 8px;white-space:nowrap}
 .kz-hs-track{padding-left:24px;scroll-padding-left:24px}
+
+.kz-hero2-in{align-items:start}
+.kz-hero2-for{margin-top:38px}
+.kz-hero2-for .kz-wh-l{text-align:left;font-size:clamp(20px,2.4vw,24px);margin:0 0 16px}
+.kz-hero2-for .kz-wks{gap:12px}
+.kz-hero2-for .kz-wk{padding:16px 14px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;border-radius:16px}
+.kz-hero2-for .kz-wk-i{width:44px;height:44px;margin-bottom:10px}
+.kz-hero2-for .kz-wk-i svg{width:22px;height:22px}
+.kz-hero2-for .kz-wk p{font-size:14px;line-height:1.45}
+@media (max-width:860px){.kz-hero2-for .kz-wh-l{text-align:center}.kz-hero2-for .kz-wk{align-items:center;text-align:center}}
