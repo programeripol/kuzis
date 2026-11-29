@@ -1,5 +1,45 @@
 [
   {
+    "href": "/blog/canva-forms-obrazac-prijave",
+    "title": "Canva Forms: obrazac za prijave bez dodatnog alata",
+    "category": "Canva",
+    "date": "3. pro 2026.",
+    "iso": "2026-12-03",
+    "readingTime": 5,
+    "img": "/assets/canva-forms-obrazac-prijave.webp",
+    "excerpt": "Canva Forms ubacuje obrazac u dizajn ili Canva web stranicu, a odgovori idu u tablicu. Kako ga postaviti, što ne radi i kad ti ipak treba drugi alat."
+  },
+  {
+    "href": "/blog/excel-padajuci-izbornik-pocetnici",
+    "title": "Padajući izbornik u Excelu: stupac Status bez grešaka",
+    "category": "Excel i Google Sheets",
+    "date": "3. pro 2026.",
+    "iso": "2026-12-03",
+    "readingTime": 5,
+    "img": "/assets/excel-padajuci-izbornik-pocetnici.webp",
+    "excerpt": "Padajući izbornik u Excelu u pet koraka: popis opcija, upozorenje kad netko upiše krivo i kako ga maknuti. Završava razlogom zašto ti SUMIF vrati nulu."
+  },
+  {
+    "href": "/blog/seo-iskljuci-stranicu-iz-google-ai-odgovora",
+    "title": "Treba li isključiti stranicu iz Googleovih AI odgovora?",
+    "category": "SEO",
+    "date": "3. pro 2026.",
+    "iso": "2026-12-03",
+    "readingTime": 6,
+    "img": "/assets/seo-iskljuci-stranicu-iz-google-ai-odgovora.webp",
+    "excerpt": "Google u Search Consoleu ima prekidač za isključivanje stranice iz AI Overviews i AI Mode. Što radi, što ne dira i zašto ga većina malih stranica ne treba."
+  },
+  {
+    "href": "/blog/web-dizajn-slike-format-velicina",
+    "title": "Slike na stranici: format, veličina i što ne odgađati",
+    "category": "Web dizajn",
+    "date": "3. pro 2026.",
+    "iso": "2026-12-03",
+    "readingTime": 6,
+    "img": "/assets/web-dizajn-slike-format-velicina.webp",
+    "excerpt": "Slike su najveći dio težine stranice i najčešći razlog spore prve slike. Koji format odabrati, koliko KB je dovoljno i zašto glavnu sliku nikad ne odgađaš."
+  },
+  {
     "href": "/blog/canva-ai-kontrole-iskljuci-generativni-ai",
     "title": "Canva sad može isključiti AI: gdje je prekidač i što ostaje",
     "category": "Canva",
