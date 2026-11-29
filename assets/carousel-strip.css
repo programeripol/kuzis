@@ -1,6 +1,7 @@
 .kz-ig{max-width:440px;margin:0 auto;background:#FFFFFF;border:2.5px solid #171412;border-radius:16px;overflow:hidden;box-shadow:7px 7px 0 #FFD048;text-align:left}
 .kz-ig-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#FFFFFF}
-.kz-ig-head img{width:34px;height:34px;border-radius:50%;border:2px solid #171412;display:block;flex:none}
+.kz-ig-head a{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.kz-ig-head img{width:38px;height:38px;border-radius:50%;border:2px solid #171412;display:block;flex:none;background:#fff}
 .kz-ig-head b{font:700 14px/1.2 Inter,sans-serif;color:#171412}
 .kz-ig-head span{margin-left:auto;font:700 18px/1 Inter,sans-serif;color:#171412;letter-spacing:.1em}
 .kz-ig-view{position:relative}
@@ -16,3 +17,14 @@
 .kz-dot.on{background:#FFD048;box-shadow:0 0 0 1.5px #171412}
 .kz-cs-hint{margin:12px 0 0;text-align:center;font:600 13px Inter,sans-serif;color:rgba(23,20,18,.6)}
 @media (hover:none){.kz-nav-btn{display:none}}
+
+.kz-ig-act{display:flex;align-items:center;gap:14px;padding:2px 14px 0;background:#FFFFFF}
+.kz-ig-act svg{width:24px;height:24px;display:block;fill:none;stroke:#171412;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.kz-ig-act a{display:flex;color:inherit}
+.kz-ig-act a:last-child{margin-left:auto}
+.kz-ig-cap{padding:10px 14px 16px;background:#FFFFFF;font:400 14px/1.55 Inter,sans-serif;color:#171412}
+.kz-ig-cap p{margin:0 0 9px}
+.kz-ig-cap p:last-child{margin:0}
+.kz-ig-cap a{color:inherit;text-decoration:none}
+.kz-ig-cap b{font-weight:700}
+.kz-ig-cap .kz-ig-more{display:inline-block;margin-top:2px;font-weight:600;color:rgba(23,20,18,.6);text-decoration:underline;text-underline-offset:3px}
