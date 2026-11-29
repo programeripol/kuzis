@@ -110,3 +110,4 @@
 .kz-hs .kz-ai-sub{font:700 12px Inter;color:rgba(23,20,18,.72);margin-top:3px}
 .kz-hs .kz-ai-chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:10px}
 .kz-hs .kz-ai-chips span{font:600 10px Inter;color:#171412;background:#fff;border:2px solid #171412;border-radius:100px;padding:3px 8px;white-space:nowrap}
+.kz-hs-track{padding-left:24px;scroll-padding-left:24px}
