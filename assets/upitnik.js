@@ -323,7 +323,7 @@
     function go(skip) {
       var v = getVal();
       if (!skip) {
-        if (!v && !s.opt) { err.textContent = s.type === 'text' ? 'Upiši kratak odgovor ili preskoči pitanje.' : 'Odaberi barem jedan odgovor.'; return; }
+        if (!v) { err.textContent = s.type === 'text' ? 'Upiši kratak odgovor, to nam je važno za preporuku.' : 'Odaberi barem jedan odgovor.'; return; }
         if (v && v.sel && v.sel.indexOf(otherIndex(s)) >= 0 && s.other && !v.other) { err.textContent = 'Upiši svoj odgovor u polje ispod.'; return; }
       }
       if (skip || !v) delete A[s.id]; else A[s.id] = v;
@@ -336,7 +336,6 @@
     } });
     var next = h('button', { type: 'button', class: 'kzu-btn pri', text: 'Dalje', onclick: function () { go(false); } });
     var nav = h('div', { class: 'kzu-nav' }, [next, back]);
-    if (s.d) nav.appendChild(h('button', { type: 'button', class: 'kzu-btn ghost', text: 'Preskoči', onclick: function () { go(true); } }));
     card.appendChild(nav);
     mount(card);
   }
