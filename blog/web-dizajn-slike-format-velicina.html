@@ -175,7 +175,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 </style>
 <link rel="stylesheet" href="/assets/mobile-nav.css">
 <script defer src="/assets/nav-behavior.js"></script>
-<style>article.post-body code{font:500 14.5px ui-monospace,Menlo,Consolas,monospace;background:rgba(23,18,15,.06);padding:2px 6px;border-radius:5px}.kz-tbl{overflow-x:auto;margin:0 0 22px}.kz-tbl table{border-collapse:collapse;font:400 15px Inter;min-width:100%}.kz-tbl th,.kz-tbl td{border:1px solid rgba(23,18,15,.15);padding:8px 12px;text-align:left}.kz-tbl th{background:color-mix(in srgb,var(--accent) 25%,white)}</style>
+<style>article.post-body pre.kz-code{margin:0 0 22px;padding:14px 16px;background:#FFFFFF;border:2px solid #171412;border-radius:12px;overflow-x:auto;box-shadow:4px 4px 0 rgba(23,18,15,.12)}article.post-body pre.kz-code code{background:none;padding:0;font:500 14px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre}article.post-body code{font:500 14.5px ui-monospace,Menlo,Consolas,monospace;background:rgba(23,18,15,.06);padding:2px 6px;border-radius:5px}.kz-tbl{overflow-x:auto;margin:0 0 22px}.kz-tbl table{border-collapse:collapse;font:400 15px Inter;min-width:100%}.kz-tbl th,.kz-tbl td{border:1px solid rgba(23,18,15,.15);padding:8px 12px;text-align:left}.kz-tbl th{background:color-mix(in srgb,var(--accent) 25%,white)}</style>
 </head>
 <body style="--accent:#D8C8F7;">
 
@@ -211,40 +211,51 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 </header>
 
 <div class="hero-wrap">
-    <div class="hero-frame"><img src="/assets/web-dizajn-slike-format-velicina.webp" alt="Slike na stranici: format, veličina i što ne odgađati" loading="lazy" width="1600" height="900"></div>
+    <div class="hero-frame"><img src="/assets/web-dizajn-slike-format-velicina.webp" alt="Slike na stranici: format, veličina i što ne odgađati" width="1600" height="900" fetchpriority="high"></div>
 </div>
 
 <div class="layout-grid">
   <article class="post-body">
-    <p class="lead">Slike na stranici drži u WebP formatu, glavnu sliku ispod otprilike 200 KB, svakoj upiši širinu i visinu, a odgodu učitavanja (lazy loading) uključi samo za slike koje su ispod prvog ekrana. Slike čine otprilike polovicu težine stranice i najčešće su element koji mjeri LCP, pa je ovo najbrži popravak brzine koji možeš napraviti sama.</p>
+    <p class="lead">Slike na stranici spremaj u WebP formatu, glavnu sliku drži ispod otprilike 200 KB, svakoj slici upiši širinu i visinu, a odgođeno učitavanje (lazy loading) uključi samo za slike ispod dijela stranice koji se vidi bez skrolanja. Slike čine otprilike polovicu težine stranice i najčešće su element koji mjeri LCP, pa je ovo najbrži popravak brzine koji možeš napraviti bez programera.</p>
       <div class="section-head">
         <span class="section-num">01</span>
         <h2 id="zasto-su-bas-slike-problem">Zašto su baš slike problem?</h2>
       </div>
-      <p>Prema podacima HTTP Archivea za 2025., slike su činile oko 48 posto težine prosječne stranice. Bile su i element koji se mjeri za LCP na otprilike 85 posto stranica na računalu i 76 posto na mobitelu. LCP je vrijeme do prikaza najvećeg elementa, a o tri mjerila koja Google gleda piše članak o <a href="/blog/web-dizajn-brzina-core-web-vitals">Core Web Vitals</a>.</p>
-      <p>Zato popravak slika često popravi i taj broj, bez ikakvog programiranja.</p>
+      <p>Prema podacima HTTP Archivea za 2025., slike su činile oko 48 posto težine prosječne stranice. Bile su i element koji se mjeri za LCP na otprilike 85 posto stranica na računalu i 76 posto na mobitelu. LCP je vrijeme do prikaza najvećeg elementa na stranici. O sva tri mjerila koja Google gleda pročitaj u članku o <a href="/blog/web-dizajn-brzina-core-web-vitals">Core Web Vitals</a>.</p>
+      <p>Zato popravak slika često popravi i LCP, bez dubljeg zadiranja u kod.</p>
       <div class="section-head">
         <span class="section-num">02</span>
         <h2 id="koji-format">Koji format?</h2>
       </div>
       <div class="kz-tbl"><table><thead><tr><th>Format</th><th>Za što</th><th>Veličina u odnosu na JPEG</th></tr></thead><tbody><tr><td>AVIF</td><td>fotografije</td><td>oko 30 do 50 posto manje</td></tr><tr><td>WebP</td><td>sve opće slike, siguran izbor</td><td>oko 25 do 35 posto manje</td></tr><tr><td>SVG</td><td>crteži, logotipi, ikone</td><td>ovisi o crtežu</td></tr><tr><td>PNG</td><td>samo kad treba prozirnost ili oštar tekst</td><td>često velik</td></tr></tbody></table></div>
-      <p>Za fotografije bez posebnih zahtjeva i za ilustracije WebP je pametan izbor jer ga podržavaju svi današnji preglednici. Ako fotografiju izvezeš iz Canve kao PNG, probaj je pretvoriti u WebP prije nego je staviš na stranicu.</p>
+      <p>Za fotografije bez posebnih zahtjeva i za ilustracije WebP je pametan izbor jer ga podržavaju svi današnji preglednici. Ako fotografiju izvezeš iz Canve kao PNG, pretvori je u WebP prije nego je staviš na stranicu, na primjer besplatnim alatom <a href="https://www.freeconvert.com/png-to-webp" target="_blank" rel="noopener">FreeConvert</a>.</p>
       <div class="section-head">
         <span class="section-num">03</span>
         <h2 id="koliko-kb">Koliko KB?</h2>
       </div>
-      <p>Nema jednog pravog broja, ali pomaže zadati granicu. Jedan od izvora predlaže da glavna slika ostane ispod 200 KB. Ne podešavaj kvalitetu na oko, nego odredi gornju granicu pa komprimiraj dok ne stane.</p>
-      <p>Slika ne smije biti veća nego što je prikazana. Telefon ne treba skidati bannera širine 2000 piksela.</p>
+      <p>Nema jednog pravog broja, ali pomaže zadati granicu. <a href="https://www.sitepoint.com/image-optimization-for-core-web-vitals-in-2026-what-actually-moves-the-needle" target="_blank" rel="noopener">SitePoint</a> u vodiču za optimizaciju slika za 2026. kao primjer proračuna navodi 200 KB za glavnu sliku. Ne podešavaj kvalitetu na oko, nego odredi gornju granicu pa komprimiraj dok ne stane.</p>
+      <p>Slika ne smije biti veća nego što se prikazuje. Ako se na stranici prikazuje u širini od 800 piksela, nema smisla učitavati verziju od 2000 piksela, a mobitel pogotovo ne treba skidati banner te veličine.</p>
       <div class="section-head">
         <span class="section-num">04</span>
         <h2 id="sto-upisati-uz-svaku-sliku">Što upisati uz svaku sliku?</h2>
       </div>
-      <ul><li><strong>Širinu i visinu.</strong> Preglednik tako unaprijed rezervira mjesto, pa se tekst ne pomiče kad se slika učita. To je mjerilo CLS.</li><li><strong>Opisni alt tekst</strong> (za pristupačnost i za pretraživače).</li><li><strong>Za glavnu sliku, <code>fetchpriority="high"</code>.</strong> To govori pregledniku da je slika važna i da je učita prvu.</li><li><strong>Za slike niže na stranici, <code>loading="lazy"</code>.</strong> One se učitavaju tek kad im se približiš.</li></ul>
+      <p>Sve se upisuje u HTML oznaku slike, <code>&lt;img&gt;</code>. Glavna slika na vrhu stranice izgleda ovako:</p>
+      <pre class="kz-code"><code>&lt;img src="/assets/naslovna.webp"
+     alt="Laptop s otvorenim kalendarom objava"
+     width="1600" height="900"
+     fetchpriority="high"&gt;</code></pre>
+      <p>Slika niže na stranici izgleda isto, samo s <code>loading="lazy"</code> umjesto <code>fetchpriority</code>:</p>
+      <pre class="kz-code"><code>&lt;img src="/assets/primjer.webp"
+     alt="Tablica s rasporedom objava"
+     width="1200" height="800"
+     loading="lazy"&gt;</code></pre>
+      <ul><li><strong>Širina i visina (<code>width</code>, <code>height</code>).</strong> To su stvarne dimenzije slike u pikselima, vidiš ih u svojstvima datoteke na računalu. Preglednik tako unaprijed rezervira mjesto, pa se tekst ne pomiče kad se slika učita. To je mjerilo CLS.</li><li><strong>Opisni alt tekst (<code>alt</code>).</strong> Jedna rečenica o tome što je na slici. Koristi pristupačnosti i pretraživačima.</li><li><strong>Samo za glavnu sliku, <code>fetchpriority="high"</code>.</strong> To govori pregledniku da je slika važna i da je učita prvu.</li><li><strong>Za sve slike ispod, <code>loading="lazy"</code>.</strong> One se učitavaju tek kad im se približiš.</li></ul>
+      <p>Ako stranicu radiš u alatu poput WordPressa, Wixa ili Shopifyja, ne pišeš HTML. Alt tekst i dimenzije su polja u postavkama slike, a odgođeno učitavanje mnogi alati uključe sami. Provjeri samo da nije uključeno i na glavnoj slici.</p>
       <div class="section-head">
         <span class="section-num">05</span>
         <h2 id="najcesca-greska-odgoda-glavne-slike">Najčešća greška: odgoda glavne slike</h2>
       </div>
-      <p>Odgodu učitavanja ne stavljaj na sliku koja je odmah vidljiva, to jest na glavnu sliku na vrhu. Taj element mjeri LCP, pa mu odgoda učitavanja samo usporava prikaz. Jedan izvor navodi da to radi dio mobilnih stranica.</p>
+      <p>Odgodu učitavanja ne stavljaj na sliku koja je odmah vidljiva, to jest na glavnu sliku na vrhu. Taj element mjeri LCP, pa mu odgoda učitavanja samo usporava prikaz. SitePoint to ubraja među najčešće greške koje stranica sama sebi nanosi.</p>
       <p>Pravilo je jednostavno: što je vidljivo bez skrolanja, učitaj odmah. Sve ispod, odgodi.</p>
       <div class="section-head">
         <span class="section-num">06</span>
