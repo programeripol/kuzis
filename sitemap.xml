@@ -519,4 +519,10 @@
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
 </url>
+<url>
+<loc>https://kuzis.hr/blog/claude-for-small-business-hrvatska</loc>
+<lastmod>2026-12-03</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+</url>
 </urlset>
