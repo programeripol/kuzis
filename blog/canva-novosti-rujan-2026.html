@@ -202,9 +202,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
   <h1>Sto novosti u Canvi: koje ti stvarno trebaju</h1>
   <div class="article-meta">
     <time datetime="2026-09-06">6. ruj 2026.</time>
-    <span>·</span>
-    <span>6 min čitanja</span>
-  <span>·</span><span>Dora Šušković Stipanović</span></div>
+    <span>6 min čitanja</span><span>Dora Šušković Stipanović</span></div>
 </header>
 
 <div class="hero-wrap">
@@ -509,7 +507,7 @@ var alt = String(p.title).replace(/"/g, '&quot;');
 return '<a class="related-card" href="' + p.href + '">' +
 '<div class="thumb"><img src="' + p.img + '" alt="' + alt + '" loading="lazy"></div>' +
 '<div class="rc-body"><div class="rc-badge" data-cat="' + p.category + '">' + p.category + '</div><h3>' + p.title + '</h3>' +
-'<div class="rc-meta">' + p.date + ' · ' + p.readingTime + ' min čitanja</div></div></a>';
+'<div class="rc-meta">' + p.date + '&ensp;&ensp;' + p.readingTime + ' min čitanja</div></div></a>';
 }).join('');
 }).catch(function () {});
 })();
