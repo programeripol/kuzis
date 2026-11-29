@@ -444,12 +444,18 @@
       (sib && sib.parentNode ? sib.parentNode : colSocial).appendChild(link);
     }
 
-    /* Instagram i LinkedIn jos ne postoje. Dok ne postoje, ne smiju biti
+    /* Instagram je zivi (kuzis.hr). LinkedIn jos ne postoji pa ne smije biti
        poveznice koje vode nikamo - ostaje ime i oznaka "uskoro" sa strane. */
     var soc = colSocial.querySelectorAll('a');
     for (var s3 = 0; s3 < soc.length; s3++) {
       var sa = soc[s3];
       var stx = (sa.textContent || '').trim();
+      if (/^instagram$/i.test(stx)) {
+        sa.setAttribute('href', 'https://www.instagram.com/kuzis.hr/');
+        sa.setAttribute('target', '_blank');
+        sa.setAttribute('rel', 'noopener');
+        continue;
+      }
       if (!/^(instagram|linkedin)$/i.test(stx)) continue;
       var sp = document.createElement('span');
       sp.setAttribute('data-kz-soon', '1');
