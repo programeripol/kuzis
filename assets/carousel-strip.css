@@ -1,4 +1,4 @@
-.kz-ig{max-width:440px;margin:0 auto;background:#FFFFFF;border:2.5px solid #171412;border-radius:16px;overflow:hidden;box-shadow:7px 7px 0 #FFD048;text-align:left}
+.kz-ig{width:100%;max-width:340px;margin:0 auto;background:#FFFFFF;border:2.5px solid #171412;border-radius:16px;overflow:hidden;box-shadow:7px 7px 0 #FFD048;text-align:left}
 .kz-ig-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#FFFFFF}
 .kz-ig-head a{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 .kz-ig-head img{width:38px;height:38px;border-radius:50%;border:2px solid #171412;display:block;flex:none;background:#fff}
@@ -28,3 +28,5 @@
 .kz-ig-cap a{color:inherit;text-decoration:none}
 .kz-ig-cap b{font-weight:700}
 .kz-ig-cap .kz-ig-more{display:inline-block;margin-top:2px;font-weight:600;color:rgba(23,20,18,.6);text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:600px){.kz-ig{max-width:260px;box-shadow:5px 5px 0 #FFD048}.kz-ig-cap{font-size:12px}.kz-ig-head img{width:30px;height:30px}}
