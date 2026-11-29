@@ -213,3 +213,6 @@ html body div[style*="overflow-x: hidden"]{
   overflow-x:clip!important;
   overflow-y:visible!important;
 }
+
+/* 29.11.2026: traka napretka čitanja ne smije prekrivati navigaciju. Premještena na dno ekrana (isti izgled, ista logika). */
+.progress-bar{top:auto!important;bottom:0!important}
