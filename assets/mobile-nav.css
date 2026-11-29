@@ -214,5 +214,5 @@ html body div[style*="overflow-x: hidden"]{
   overflow-y:visible!important;
 }
 
-/* 29.11.2026: traka napretka čitanja ne smije prekrivati navigaciju. Premještena na dno ekrana (isti izgled, ista logika). */
-.progress-bar{top:auto!important;bottom:0!important}
+/* 29.11.2026: traka napretka čitanja sjedi na donjem rubu sticky navigacije (ispod nava, ne preko riječi). */
+.progress-bar{top:calc(var(--kz-header-h,74px) - 3px)!important;bottom:auto!important;height:3px!important;z-index:70!important}
