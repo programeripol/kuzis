@@ -134,7 +134,7 @@ html{scroll-behavior:smooth}
 #kz-lp .btn.inv{box-shadow:6px 6px 0 rgba(255,252,242,.3)}
 #kz-lp .btn.inv:hover{box-shadow:9px 9px 0 rgba(255,252,242,.3)}
 /* ---------- valoviti razdjelnici ---------- */
-#kz-lp .wave{display:block;width:100%;height:26px}
+#kz-lp .wave{display:block;width:100%;height:36px}
 #kz-lp .wave path{stroke:var(--ink);stroke-width:2.6;fill:none;stroke-linecap:round}
 /* ---------- traka dokaza ---------- */
 #kz-lp .proof{background:var(--deep);padding:13px 0;overflow:hidden}
@@ -304,6 +304,28 @@ html{scroll-behavior:smooth}
 #kz-lp .rv{opacity:1}
 
 @media (prefers-reduced-motion:reduce){#kz-lp .scr path{animation:none;stroke-dashoffset:0}#kz-lp .bub.ai li{opacity:1;animation:none}html{scroll-behavior:auto}}
+/* kz-prijava-polja */
+#prijava-forma input[type=text],#prijava-forma input[type=email],#prijava-forma textarea{width:100%;box-sizing:border-box;padding:15px 16px;background:#FFFCF2;color:#171412;border:2.5px solid #171412;border-radius:10px;font:500 16px/1.4 Inter,sans-serif;outline:none;box-shadow:3px 3px 0 rgba(23,20,18,.18);transition:box-shadow .15s ease,background .15s ease,transform .15s ease;-webkit-appearance:none;appearance:none}
+#prijava-forma textarea{min-height:110px;resize:vertical}
+#prijava-forma input::placeholder,#prijava-forma textarea::placeholder{color:rgba(23,20,18,.5);font:400 16px/1.4 Inter,sans-serif;opacity:1}
+#prijava-forma input:focus,#prijava-forma textarea:focus{background:#FFFFFF;box-shadow:4px 4px 0 #FFD048;transform:translateY(-1px)}
+#prijava-forma .kz-pf{display:flex;flex-direction:column;gap:7px}
+#prijava-forma .kz-pf label{font:700 15px/1.3 Inter,sans-serif;color:#171412}
+#prijava-forma .kz-pf label span{font-weight:400;color:rgba(23,20,18,.55)}
+#kz-form-wrap .kz-badge{display:inline-block;margin:0 0 14px;padding:6px 14px;background:#FFD048;color:#171412;border:2px solid #171412;border-radius:999px;font:700 13px/1 Inter,sans-serif;letter-spacing:.02em}
+#kz-form-wrap .kz-intro{margin:0 0 16px;font:400 16.5px/1.65 Inter,sans-serif;color:rgba(23,20,18,.8)}
+#kz-form-wrap .kz-checks{list-style:none;margin:0 0 24px;padding:0;display:flex;flex-direction:column;gap:9px}
+#kz-form-wrap .kz-checks li{display:flex;align-items:center;gap:10px;font:500 15px/1.4 Inter,sans-serif;color:#171412}
+#kz-form-wrap .kz-checks li i{flex:none;width:22px;height:22px;border-radius:50%;background:#FFD048;border:2px solid #171412;display:flex;align-items:center;justify-content:center}
+#kz-form-wrap .kz-note{margin:22px 0 0;padding-top:16px;border-top:2px dashed rgba(23,20,18,.2);font:400 14px/1.6 Inter,sans-serif;color:rgba(23,20,18,.68)}
+#kz-form-wrap .kz-note a{color:#171412;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#prijava[style*="#171412"] .kz-pf label{color:#fff}
+#prijava[style*="#171412"] .kz-pf label span{color:rgba(255,255,255,.6)}
+.wave path.wf{fill:#FFFFFF;stroke:none}#kz-lp .wave path.wf{fill:#FFFFFF;stroke:none}.wave{overflow:visible}#kz-lp .step{display:flex;flex-direction:column}
+#kz-lp .step .pic{width:100%;max-width:none;height:176px;object-fit:contain;margin:2px auto 14px}
+#kz-lp .step>p:nth-of-type(2){margin-bottom:0}
+#kz-lp .step .out{margin-top:auto}
+#kz-lp .step>p:nth-of-type(2){padding-bottom:16px}
 </style>
 </helmet>
 
@@ -338,7 +360,7 @@ html{scroll-behavior:smooth}
 <div class="w hero"><div class="hero-grid">
   <div>
     <span class="pill">Online tečaj &middot; 6 sati</span>
-    <h1>Za šest sati Claude prestaje biti čudo s interneta i postaje <span class="scr">netko tko ti radi<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 70 4, 140 18, 205 9 S 330 5, 396 12"></path></svg></span></h1>
+    <h1>Za šest sati Claude prestaje biti čudo s interneta i počinje <span class="scr">raditi za tebe<svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 70 4, 140 18, 205 9 S 330 5, 396 12"></path></svg></span></h1>
     <p class="sub">Bez tehničkog predznanja. Radiš na svojim stvarnim zadacima, a s tečaja odlaziš s postavljenim radnim prostorom, vlastitim asistentom i jednom automatizacijom koja se vrti bez tebe.</p>
     <a class="btn" href="#prijava">Želim svoje mjesto
       </a>
@@ -393,15 +415,15 @@ html{scroll-behavior:smooth}
   </div>
 </div></section>
 
-<svg class="wave" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C 100 4, 200 4, 300 18 S 500 32, 600 18 S 800 4, 900 18 S 1100 32, 1200 18"></path></svg>
+<svg class="wave" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true"><path class="wf" d="M0 18 C 100 4, 200 4, 300 18 S 500 32, 600 18 S 800 4, 900 18 S 1100 32, 1200 18 L1200 36 L0 36 Z"></path><path d="M0 18 C 100 4, 200 4, 300 18 S 500 32, 600 18 S 800 4, 900 18 S 1100 32, 1200 18"></path></svg>
 
 <!-- ============ PRIGOVOR ============ -->
 <section class="band"><div class="w narrow">
   <h2>„Ma to je za mlade i programere"</h2>
-  <p>Nije. Za Claude ne treba znati kodirati - piše se običnim rečenicama, na hrvatskom.</p>
-  <p>Ali evo poštenog dijela: samo otvoriti Claude i pitati ga nešto <b>nije</b> to. Tako ćeš dobiti tekst koji zvuči kao svaki drugi tekst s interneta i odustati nakon tri dana.</p>
-  <p>Razlika je u tome što se postavi <b>oko</b> razgovora. Kad Claude ima tvoje dokumente, tvoj ton i tvoje upute stalno pred sobom, prestaje pogađati. Kad mu jednom zapišeš kako odgovaraš klijentima, više to ne moraš objašnjavati. Kad postaviš zadatak da se izvršava sam svaki ponedjeljak, izvještaj te čeka i kad si bila na godišnjem.</p>
-  <p class="quote">To nije trik iz videa od 30 sekundi. To je pola dana posla - i onda radi mjesecima.</p>
+  <p>Nije. Za Claude ne treba znati kodirati. Piše se običnim rečenicama, na hrvatskom.</p>
+  <p>Ali evo poštenog dijela: ako samo otvoriš Claude i pitaš ga nešto, to <b>nije</b> dovoljno. Dobit ćeš tekst koji zvuči kao svaki drugi tekst s interneta i odustat ćeš nakon tri dana.</p>
+  <p>Razlika je u onome što postaviš <b>oko</b> razgovora. Kad Claude ima tvoje dokumente, tvoj ton i tvoje upute stalno pred sobom, prestaje pogađati. Kad mu jednom zapišeš kako odgovaraš klijentima, više to ne moraš objašnjavati. Kad postaviš zadatak da se izvršava sam svaki ponedjeljak, izvještaj te čeka i kad si na godišnjem.</p>
+  <p class="quote">To nije trik iz videa od 30 sekundi. To je pola dana posla, a onda radi mjesecima.</p>
   <p style="margin-bottom:0">Točno to radimo na ovom tečaju. Ne gledaš prezentaciju o umjetnoj inteligenciji. Postavljaš svoj sustav, na svojim stvarnim zadacima, dok ja gledam preko ramena.</p>
 </div></section>
 
@@ -411,12 +433,12 @@ html{scroll-behavior:smooth}
   <ul class="ticks">
     <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span>&hellip;svaki dan pišeš slične mailove i ponude, pa svaki put ispočetka</span></li>
     <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span>&hellip;imaš mapu dokumenata koje nitko nema vremena pročitati</span></li>
-    <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span>&hellip;radiš sama i nemaš kome delegirati sitne, ponavljajuće poslove</span></li>
-    <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span>&hellip;probala si ChatGPT, dobila nešto općenito i zaključila da nije za tebe</span></li>
+    <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span>&hellip;radiš bez tima i nemaš kome delegirati sitne, ponavljajuće poslove</span></li>
+    <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span>&hellip;ChatGPT ti je dao nešto općenito pa si zaključio da AI nije za tebe</span></li>
     <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span>&hellip;vodiš tim i želiš da ljudi prestanu gubiti sate na prepisivanje podataka</span></li>
     <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span>&hellip;stalno slušaš da AI mijenja sve, a nemaš pojma odakle bi počela</span></li>
   </ul>
-  <p style="margin-bottom:0">Svejedno je jesi li potpuni početnik koji nikad nije otvorio nijedan AI alat, netko tko „zna nešto oko kompjutera", ili si probala pa ti se učinilo prekomplicirano.</p>
+  <p style="margin-bottom:0">Svejedno je jesi li potpuni početnik koji nikad nije otvorio nijedan AI alat, netko tko „zna nešto oko kompjutera", ili ti se dosad činilo da je to prekomplicirano.</p>
 </div></section>
 
 <!-- ============ PROGRAM ============ -->
@@ -432,7 +454,7 @@ html{scroll-behavior:smooth}
       <img class="pic" src="/assets/claude/korak-1-razgovor.png" alt="Ilustracija prozora s razgovorom">
       <h3>Claude od nule</h3>
       <p class="min">90 minuta</p>
-      <p>Registracija i pristup s računala, mobitela i preglednika. Besplatni plan, Pro i Max - što se stvarno isplati. Kako se piše upit koji daje upotrebljiv odgovor: kontekst, cilj, ton, format. Projekti - prostor u kojem Claude uvijek ima tvoje dokumente pred sobom.</p>
+      <p>Registracija i pristup s računala, mobitela i preglednika. Besplatni plan, Pro i Max: što se stvarno isplati. Kako se piše upit koji daje upotrebljiv odgovor: kontekst, cilj, ton, format. Projekti su prostor u kojem Claude uvijek ima tvoje dokumente pred sobom.</p>
       <p class="out">Nakon susreta imaš: postavljen račun i prvi Projekt s dokumentima svog posla.</p>
     </div>
     <div class="card step rv">
@@ -440,7 +462,7 @@ html{scroll-behavior:smooth}
       <img class="pic" src="/assets/claude/korak-2-mapa.png" alt="Ilustracija mape s dokumentima">
       <h3>Dokumenti i konektori</h3>
       <p class="min">90 minuta</p>
-      <p>Ubaciš PDF, Word, Excel ili sliku i dobiješ sažetak, izvučene podatke ili pročitan skenirani račun. Artefakti - tablica ili kalkulator koji nastane u razgovoru, pa ga uređuješ i preuzmeš. Konektori na Gmail, Drive i Kalendar, bez ručnog kopiranja.</p>
+      <p>Ubaciš PDF, Word, Excel ili sliku i dobiješ sažetak, izvučene podatke ili pročitan skenirani račun. Artefakti su tablice ili kalkulatori koji nastanu u razgovoru, pa ih uređuješ i preuzmeš. Konektori na Gmail, Drive i Kalendar rade bez ručnog kopiranja.</p>
       <p class="out">Nakon susreta imaš: spojen barem jedan konektor i jedan gotov Artefakt.</p>
     </div>
     <div class="card step rv">
@@ -448,7 +470,7 @@ html{scroll-behavior:smooth}
       <img class="pic" src="/assets/claude/korak-3-skill.png" alt="Ilustracija kartice s popisom zadataka">
       <h3>Vlastiti Skill</h3>
       <p class="min">90 minuta</p>
-      <p>Skill je zapisan postupak koji Claude sam prepozna kad zatreba - pa ne objašnjavaš svaki put iznova. Recimo: „ovako odgovaram na upite", „ovako pišem opis usluge", „ovako izgleda moj tjedni raspored". Gradimo ga zajedno, korak po korak, i odmah testiramo.</p>
+      <p>Skill je zapisan postupak koji Claude sam prepoznaje kad zatreba, pa ne objašnjavaš svaki put iznova. Recimo: „ovako odgovaram na upite", „ovako pišem opis usluge", „ovako izgleda moj tjedni raspored". Gradimo ga zajedno, korak po korak, i odmah testiramo.</p>
       <p class="out">Nakon susreta imaš: vlastiti Skill za zadatak koji ti se stalno ponavlja.</p>
     </div>
     <div class="card step rv">
@@ -456,7 +478,7 @@ html{scroll-behavior:smooth}
       <img class="pic" src="/assets/claude/korak-4-kalendar.png" alt="Ilustracija kalendara sa satom">
       <h3>Automatizacija</h3>
       <p class="min">90 minuta</p>
-      <p>Razlika između razgovora i agenta koji sam odradi više koraka do cilja. Planirani zadaci: postaviš jednom, izvršava se svaki dan ili tjedan - i kad je računalo ugašeno. Jutarnji pregled upita, tjedni izvještaj, praćenje recenzija, prijedlog objave svakog ponedjeljka.</p>
+      <p>Razlika između razgovora i agenta koji sam odradi više koraka do cilja. Planirani zadaci: postaviš jednom, izvršava se svaki dan ili tjedan, čak i kad je računalo ugašeno. Jutarnji pregled upita, tjedni izvještaj, praćenje recenzija, prijedlog objave svakog ponedjeljka.</p>
       <p class="out">Nakon susreta imaš: jednu automatizaciju koja se vrti bez tebe.</p>
     </div>
   </div>
@@ -465,13 +487,13 @@ html{scroll-behavior:smooth}
 <!-- ============ KAKO IZGLEDA ============ -->
 <section><div class="w narrow">
   <h2>Kako izgleda tečaj</h2>
-  <p>Četiri susreta po 90 minuta, uživo preko Zooma. Nije snimljeni tečaj koji gledaš sama i odustaneš na trećoj lekciji.</p>
+  <p>Četiri susreta po 90 minuta, uživo preko Zooma. Nije snimljeni tečaj koji odustaneš gledati na trećoj lekciji.</p>
   <ul class="ticks">
     <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span><b>Grupa do 10 ljudi.</b> Svatko stigne postaviti pitanje i podijeliti ekran kad zapne.</span></li>
     <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span><b>Radiš na svome.</b> Ne na izmišljenim primjerima iz prezentacije, nego na svojim mailovima, dokumentima i tablicama.</span></li>
     <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span><b>Projekt sata.</b> Svaki susret ima konkretan zadatak koji dovršiš na satu, ne domaću zadaću „za kasnije".</span></li>
     <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span><b>WhatsApp grupa.</b> Između susreta pitaš kad zapne, ne čekaš sljedeći termin.</span></li>
-    <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span><b>Snimke ostaju tebi.</b> Sve se snima, pa ako propustiš susret ili se želiš vratiti na jedan korak - snimka te čeka.</span></li>
+    <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span><b>Snimke ostaju tebi.</b> Sve se snima, pa ako propustiš susret ili se želiš vratiti na jedan korak, snimka te čeka.</span></li>
     <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span><b>PDF materijali</b> uz svaki susret, da se poslije ne oslanjaš na pamćenje.</span></li>
     <li><span class="chip"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></span><span><b>Potvrda o završenom tečaju</b> na kraju.</span></li>
   </ul>
@@ -503,7 +525,7 @@ html{scroll-behavior:smooth}
   <div class="narrow" style="text-align:center;margin-bottom:38px">
     <span class="pill">Dojmovi polaznika</span>
     <h2 style="margin-top:18px">Kako je bilo onima koji su već sjedili na satu</h2>
-    <p style="margin-bottom:0">Ocjene su iz ankete nakon radionice „Canva za promotore mikro lokalne baštine" (2026.). Drugi alat, isti način rada - i isti razlog zašto ljudi ostanu do kraja.</p>
+    <p style="margin-bottom:0">Ocjene su iz ankete nakon radionice „Canva za promotore mikro lokalne baštine" (2026.). Drugi alat, isti način rada i isti razlog zašto ljudi ostanu do kraja.</p>
   </div>
 
   <div class="stats">
@@ -543,14 +565,14 @@ html{scroll-behavior:smooth}
   </div>
 </div></section>
 
-<svg class="wave" viewBox="0 0 1200 26" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18 C 100 4, 200 4, 300 18 S 500 32, 600 18 S 800 4, 900 18 S 1100 32, 1200 18"></path></svg>
+<svg class="wave" viewBox="0 0 1200 36" preserveAspectRatio="none" aria-hidden="true"><path class="wf" d="M0 18 C 100 4, 200 4, 300 18 S 500 32, 600 18 S 800 4, 900 18 S 1100 32, 1200 18 L1200 36 L0 36 Z"></path><path d="M0 18 C 100 4, 200 4, 300 18 S 500 32, 600 18 S 800 4, 900 18 S 1100 32, 1200 18"></path></svg>
 
 <!-- ============ CIJENA ============ -->
 <section class="band"><div class="w">
   <div class="narrow" style="text-align:center;margin-bottom:36px">
     <span class="pill">Cijena</span>
-    <h2 style="margin-top:18px">Koliko vrijedi šest sati koji ti vrate tjedan?</h2>
-    <p style="margin-bottom:0">Jedna automatizacija koja ti štedi sat tjedno vraća se u prvom mjesecu.</p>
+    <h2 style="margin-top:18px">Koliko vrijedi šest sati koji ti kasnije štede sate?</h2>
+    <p style="margin-bottom:0">Jedna automatizacija koja ti štedi sat tjedno vraća ti više od četiri sata svakog mjeseca.</p>
   </div>
 
   <div class="price rv">
@@ -580,7 +602,7 @@ html{scroll-behavior:smooth}
       </div>
       <div>
         <h3 style="margin-bottom:8px">Prvi susret je tvoj test</h3>
-        <p style="margin-bottom:0">Dođi na prvi susret. Ako vidiš da ovo nije za tebe - napiši mi i vraćam ti cijeli iznos. Bez objašnjavanja, bez uvjeta i bez nagovaranja da ostaneš. Držim male grupe i ne želim nikoga tko sjedi ondje protiv volje.</p>
+        <p style="margin-bottom:0">Dođi na prvi susret. Ako vidiš da ovo nije za tebe, napiši mi i vraćam ti cijeli iznos. Bez objašnjavanja, bez uvjeta i bez nagovaranja da ostaneš. Držim male grupe i ne želim nikoga tko sjedi ondje protiv volje.</p>
       </div>
     </div>
   </div>
@@ -591,7 +613,7 @@ html{scroll-behavior:smooth}
   <h2>Česta pitanja</h2>
   <details><summary>Moram li znati programirati?</summary>
     <p>Ne. S Claudeom se razgovara običnim rečenicama, na hrvatskom. Ne piše se nijedna linija koda.</p></details>
-  <details><summary>Nikad nisam koristila nijedan AI alat.</summary>
+  <details><summary>Nemam nikakvog iskustva s AI alatima.</summary>
     <p>To je i pretpostavka tečaja. Prvi susret kreće od registracije računa, a ne od naprednih trikova.</p></details>
   <details><summary>Trebam li plaćeni Claude račun?</summary>
     <p>Za prvi susret ne. Za Projekte, konektore i automatizacije treba Pro plan, oko 20 € mjesečno. Reći ću ti unaprijed kad ga uključiti da ne plaćaš prije nego što zatreba.</p></details>
@@ -600,17 +622,17 @@ html{scroll-behavior:smooth}
   <details><summary>Dobivam li potvrdu o završenom tečaju?</summary>
     <p>Da, potvrdu dobivaš na kraju programa.</p></details>
   <details><summary>Što ako mi se ne svidi?</summary>
-    <p>Dođi na prvi susret. Ako vidiš da nije za tebe, napiši mi i vraćam cijeli iznos - bez objašnjavanja i bez uvjeta.</p></details>
+    <p>Dođi na prvi susret. Ako vidiš da nije za tebe, napiši mi i vraćam cijeli iznos, bez objašnjavanja i bez uvjeta.</p></details>
   <details><summary>Radim u firmi - može li za cijeli tim?</summary>
     <p>Može. Program se drži i kao interna edukacija, s primjerima iz vaše djelatnosti. Javi se za prijedlog i cijenu za grupu.</p></details>
   <details><summary>Kada je sljedeći termin?</summary>
-    <p>Još ga objavljujemo. Ostavi prijavu i javljam ti se čim bude poznat - prijavljeni imaju prednost pri upisu.</p></details>
+    <p>Još ga nismo objavili. Ostavi prijavu i javljam ti se čim bude poznat. Prijavljeni imaju prednost pri upisu.</p></details>
 </div></section>
 
 
 </div>
 
-<section id="prijava" style="background:#FFFCF2;padding:clamp(56px,8vw,88px) 24px"><div style="max-width:640px;margin:0 auto" id="kz-form-wrap"><div class="kz-card" style="padding:clamp(26px,4vw,40px)"><h2 class="kz-h2" style="font-size:clamp(23px,3.4vw,30px)">Prijavi se na Claude AI u svakodnevnom poslu</h2><p style="margin:0 0 22px;font:400 16px/1.65 Inter;color:rgba(23,20,18,.72)">Termin još objavljujemo. Ostavi prijavu i javljamo ti se čim bude poznat - prijavljeni imaju prednost pri upisu.</p><form id="prijava-forma" style="display:flex;flex-direction:column;gap:13px;text-align:left"><input type="hidden" name="tecaj" value="Claude AI u svakodnevnom poslu"><input name="ime" type="text" required="required" placeholder="Ime i prezime"><input name="email" type="email" required="required" placeholder="ime@gmail.com"><textarea name="poruka" rows="3" placeholder="Pitanje ili napomena (neobavezno)" style="resize:vertical"></textarea><button type="submit" style="width:100%;padding:16px;background:#FFD048;color:#171412;border:2.5px solid #171412;border-radius:10px;font:800 16px Inter;cursor:pointer;box-shadow:5px 5px 0 #171412;transition:transform .2s ease" style-hover="transform:translateY(-2px)">Prijavi se</button></form><div id="prijava-hvala" style="display:none;text-align:center;padding:10px 0"><div style="width:60px;height:60px;margin:0 auto 14px;border-radius:50%;background:#FFD048;border:2.5px solid #171412;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></div><h3 style="margin:0 0 8px;font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:23px;color:#171412">Hvala! Prijava je zaprimljena.</h3><p style="margin:0;font:400 15.5px/1.6 Inter;color:rgba(23,20,18,.72)">Sve detalje šaljemo na tvoj mail. Javljamo se u pravilu isti ili sljedeći radni dan.</p></div><p style="margin:16px 0 0;font:400 13px/1.55 Inter;color:rgba(23,20,18,.55)">Podatke koristimo samo da ti odgovorimo i pošaljemo informacije o edukaciji. Više u <a href="/privatnost" style="color:#171412">Politici privatnosti</a>.</p></div></div></section><section style="background:#FFD048;padding:clamp(52px,7vw,80px) 24px"><div style="max-width:720px;margin:0 auto;text-align:center"><h2 style="margin:0 0 14px;font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:clamp(25px,3.8vw,34px);line-height:1.18;letter-spacing:-.01em;color:#171412">Radiš u timu?</h2><p style="margin:0 0 24px;font:400 16.5px/1.65 Inter;color:rgba(23,20,18,.75)">Program se drži i kao interna edukacija za tvoj tim ili organizaciju, s primjerima iz vaše djelatnosti.</p><a href="/za-tvrtke" style="display:inline-flex;align-items:center;justify-content:center;padding:15px 34px;background:#171412;color:#FFD048;border:2.5px solid #171412;border-radius:10px;font:700 16px Inter;text-decoration:none;box-shadow:5px 5px 0 rgba(23,20,18,.25);transition:transform .2s ease" style-hover="transform:translateY(-2px)">Zatražite prijedlog</a></div></section><!-- NEWSLETTER -->
+<section id="prijava" style="background:#FFFCF2;padding:clamp(56px,8vw,88px) 24px"><div style="max-width:640px;margin:0 auto" id="kz-form-wrap"><div class="kz-card" style="padding:clamp(26px,4vw,40px)"><span class="kz-badge">Termin uskoro</span><h2 class="kz-h2" style="font-size:clamp(23px,3.4vw,30px)">Prijavi se na Claude AI u svakodnevnom poslu</h2><p class="kz-intro">Termin još nije objavljen. Prijavi se i javit ćemo ti ga među prvima, prijavljeni imaju prednost pri upisu.</p><ul class="kz-checks"><li><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></i>Prijava te ni na što ne obvezuje</li><li><i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></i>Javljamo se u pravilu isti ili sljedeći radni dan</li></ul><form id="prijava-forma" style="display:flex;flex-direction:column;gap:13px;text-align:left"><input type="hidden" name="tecaj" value="Claude AI u svakodnevnom poslu"><div class="kz-pf"><label for="pf-ime">Ime i prezime</label><input id="pf-ime" name="ime" type="text" required="required" autocomplete="name" placeholder="npr. Ana Horvat"></div><div class="kz-pf"><label for="pf-email">E-mail</label><input id="pf-email" name="email" type="email" required="required" autocomplete="email" placeholder="ime@gmail.com"></div><div class="kz-pf"><label for="pf-poruka">Pitanje ili napomena <span>(neobavezno)</span></label><textarea id="pf-poruka" name="poruka" rows="3" placeholder="Što te zanima ili što ti treba?" style="resize:vertical"></textarea></div><button type="submit" style="width:100%;padding:16px;background:#FFD048;color:#171412;border:2.5px solid #171412;border-radius:10px;font:800 16px Inter;cursor:pointer;box-shadow:5px 5px 0 #171412;transition:transform .2s ease" style-hover="transform:translateY(-2px)">Prijavi se</button></form><div id="prijava-hvala" style="display:none;text-align:center;padding:10px 0"><div style="width:60px;height:60px;margin:0 auto 14px;border-radius:50%;background:#FFD048;border:2.5px solid #171412;display:flex;align-items:center;justify-content:center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg></div><h3 style="margin:0 0 8px;font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:23px;color:#171412">Hvala! Prijava je zaprimljena.</h3><p style="margin:0;font:400 15.5px/1.6 Inter;color:rgba(23,20,18,.72)">Sve detalje šaljemo na tvoj mail. Javljamo se u pravilu isti ili sljedeći radni dan.</p></div><p class="kz-note">Tvoje podatke koristimo samo da ti odgovorimo i pošaljemo informacije o edukaciji. Više u <a href="/privatnost">Politici privatnosti</a>.</p></div></div></section><section style="background:#FFD048;padding:clamp(52px,7vw,80px) 24px"><div style="max-width:720px;margin:0 auto;text-align:center"><h2 style="margin:0 0 14px;font-family:'Baloo 2',Inter,sans-serif;font-weight:800;font-size:clamp(25px,3.8vw,34px);line-height:1.18;letter-spacing:-.01em;color:#171412">Radiš u timu?</h2><p style="margin:0 0 24px;font:400 16.5px/1.65 Inter;color:rgba(23,20,18,.75)">Program se drži i kao interna edukacija za tvoj tim ili organizaciju, s primjerima iz vaše djelatnosti.</p><a href="/za-tvrtke" style="display:inline-flex;align-items:center;justify-content:center;padding:15px 34px;background:#171412;color:#FFD048;border:2.5px solid #171412;border-radius:10px;font:700 16px Inter;text-decoration:none;box-shadow:5px 5px 0 rgba(23,20,18,.25);transition:transform .2s ease" style-hover="transform:translateY(-2px)">Zatražite prijedlog</a></div></section><!-- NEWSLETTER -->
 <section style="padding:clamp(48px,7vw,72px) 24px;background:#171412;text-align:center">
 <div style="max-width:520px;margin:0 auto">
 <h2 style="margin:0 0 10px;font-weight:800;font-size:clamp(22px,3vw,28px);line-height:1.25;font-family:Inter;color:#FFFFFF;letter-spacing:-.01em">Ne propustite nijedan članak</h2>
