@@ -989,6 +989,11 @@
       this.toggleAttribute('data-attribution-error', attrError);
       if (url && !attrError) {
         if (this._img.getAttribute('src') !== url) {
+          // lazy samo za slike ispod prvog ekrana (ili izvan vidljivog dijela slidera); gornje ostaju eager
+          try {
+            const r = this.getBoundingClientRect();
+            this._img.loading = (r.top > window.innerHeight * 1.1 || r.left > window.innerWidth) ? 'lazy' : 'eager';
+          } catch (e) {}
           this._img.src = url;
           this._ghost.src = url;
         }
