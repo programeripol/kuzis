@@ -705,9 +705,9 @@
     "category": "Canva",
     "date": "8. srp 2026.",
     "iso": "2026-07-08",
-    "readingTime": 1,
+    "readingTime": 5,
     "img": "/assets/canva-photo-editor-vodic.webp",
-    "excerpt": "Canva Photo Editor radi 80% onoga za što bi prije trebao Photoshop - u pregledniku, besplatno. Pročitaj što točno umije i kad ga koristiti."
+    "excerpt": "Koji Canvin alat za fotografije koristiti za koji posao: uklanjanje pozadine, brisanje predmeta, promjena dijela slike i nova pozadina, uz ograničenja."
   },
   {
     "href": "/blog/canva-video-suite-vodic",
@@ -715,9 +715,9 @@
     "category": "Canva",
     "date": "8. srp 2026.",
     "iso": "2026-07-08",
-    "readingTime": 1,
+    "readingTime": 4,
     "img": "/assets/canva-video-suite-vodic.webp",
-    "excerpt": "Canva Video Suite ima timeline, AI titlove i Beat Sync - sve što treba za profesionalan video bez Premierea. Vodič kroz alate koji se isplate."
+    "excerpt": "Timeline, Highlights, Magic Video, Beat Sync i titlovi u Canvi: kako od sirovog snimka doći do kratkog videa za Reels ili YouTube Shorts."
   },
   {
     "href": "/blog/canva-vodic-kompletan-pregled",
@@ -741,13 +741,13 @@
   },
   {
     "href": "/blog/canva-za-tvrtke-profesionalno",
-    "title": "Canva nije samo za amatere: kako je tvrtke i agencije stvarno koriste",
+    "title": "Canva nije samo za amatere: kako je koriste tvrtke i agencije",
     "category": "Canva",
     "date": "8. srp 2026.",
     "iso": "2026-07-08",
-    "readingTime": 1,
+    "readingTime": 4,
     "img": "/assets/canva-za-tvrtke-profesionalno.webp",
-    "excerpt": "„Canva je za amatere“ je zastarjela predrasuda. Pročitaj kako je agencije i ozbiljne tvrtke stvarno koriste, i zašto to nije sramota nego pametan izbor."
+    "excerpt": "Gdje Canva u tvrtki ima smisla, a gdje su Adobe i Figma bolji: Brand Templates, zaključani elementi, potvrda dizajna i razlike među paketima."
   },
   {
     "href": "/blog/canva-za-udruge-izvjestaji",
@@ -755,9 +755,9 @@
     "category": "Canva",
     "date": "8. srp 2026.",
     "iso": "2026-07-08",
-    "readingTime": 1,
+    "readingTime": 4,
     "img": "/assets/canva-za-udruge-izvjestaji.webp",
-    "excerpt": "Udruge i kulturne ustanove trebaju izgledati profesionalno s nula budžeta za dizajn. Pročitaj kako u Canvi napraviti izvještaj koji uvjerava."
+    "excerpt": "Struktura izvještaja koji donatori stvarno prelistaju, predlošci za udruge, grafikoni iz tablice i besplatni Canva Pro za registrirane neprofitne organizacije."
   },
   {
     "href": "/blog/redizajn-identiteta-canva",
@@ -765,8 +765,8 @@
     "category": "Canva",
     "date": "8. srp 2026.",
     "iso": "2026-07-08",
-    "readingTime": 1,
+    "readingTime": 4,
     "img": "/assets/redizajn-identiteta-canva.webp",
-    "excerpt": "Mijenjaš logo ili boje brenda? Pročitaj kako to napraviti u Canvi bez gubljenja prepoznatljivosti kod postojećih klijenata i pratitelja."
+    "excerpt": "Postupni prijelaz umjesto promjene svega odjednom: što zadržati, kako urediti Brand Kit i predloške te kako tim prestaje koristiti stari izgled."
   }
 ]
