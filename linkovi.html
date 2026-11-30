@@ -26,6 +26,15 @@ h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;line-height:1
 .btn.g{background:#D6E9BC}
 .btn.b{background:#CBECFF}
 .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:2px solid #171412;border-radius:999px;padding:2px 10px;background:#fff;margin-bottom:6px}
+.btn.c small{opacity:.8}
+h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1.1;margin:30px 0 14px;text-align:left}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.card{display:flex;flex-direction:column;text-decoration:none;color:#171412;background:#fff;border:3px solid #171412;border-radius:16px;box-shadow:4px 4px 0 #171412;overflow:hidden;text-align:left;transition:transform .12s,box-shadow .12s}
+.card:hover,.card:focus-visible{transform:translate(2px,2px);box-shadow:2px 2px 0 #171412}
+.card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-bottom:3px solid #171412;background:#FFD048}
+.card .ct{display:flex;flex-direction:column;align-items:flex-start;padding:10px 12px 13px;gap:6px}
+.card .tag{margin:0;font-size:11px;padding:1px 8px}
+.card .tt{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:16px;line-height:1.2}
 .foot{margin-top:26px;font-size:14px;opacity:.7}
 .foot a{color:#171412}
 </style>
@@ -42,10 +51,10 @@ h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;line-height:1
     <small>Animirani carousel u Canvi, 40 minuta. Termin uskoro.</small>
   </a>
 
-  <a class="btn c" href="/blog/canva-chronically-online-gen-z">
-    <span class="tag">Novi članak</span><br>
-    Canva sad priča Gen Z
-    <small>Što je "chronically online" engleski i kako ga uključiti</small>
+  <a class="btn c" href="/blog/canva-magic-switch-jedan-dizajn-svi-formati">
+    <span class="tag">Korak po korak</span><br>
+    Jedan dizajn, svi formati
+    <small>Kako Canva sama prilagodi veličinu i prevede objavu</small>
   </a>
 
   <a class="btn g" href="/edukacije">
@@ -57,9 +66,40 @@ h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:34px;line-height:1
     Svi webinari
   </a>
 
+  <h2>Blog</h2>
+  <div class="grid">
+    <a class="card" href="/blog/canva-chronically-online-gen-z">
+      <img src="/assets/lnk-canva-chronically-online-gen-z.webp" width="400" height="225" alt="" loading="lazy">
+      <span class="ct">
+        <span class="tag">Canva</span>
+        <span class="tt">Canva sad priča Gen Z</span>
+      </span>
+    </a>
+    <a class="card" href="/blog/canva-forms-obrazac-prijave">
+      <img src="/assets/lnk-canva-forms-obrazac-prijave.webp" width="400" height="225" alt="" loading="lazy">
+      <span class="ct">
+        <span class="tag">Canva</span>
+        <span class="tt">Canva Forms: obrazac za prijave bez dodatnog alata</span>
+      </span>
+    </a>
+    <a class="card" href="/blog/claude-for-small-business-hrvatska">
+      <img src="/assets/lnk-claude-for-small-business-hrvatska.webp" width="400" height="225" alt="" loading="lazy">
+      <span class="ct">
+        <span class="tag">Claude</span>
+        <span class="tt">Claude for Small Business: treba li ti u Hrvatskoj</span>
+      </span>
+    </a>
+    <a class="card" href="/blog/excel-padajuci-izbornik-pocetnici">
+      <img src="/assets/lnk-excel-padajuci-izbornik-pocetnici.webp" width="400" height="225" alt="" loading="lazy">
+      <span class="ct">
+        <span class="tag">Excel</span>
+        <span class="tt">Padajući izbornik u Excelu: stupac Status bez grešaka</span>
+      </span>
+    </a>
+  </div>
   <a class="btn" href="/blog">
-    Blog
-    <small>Praktični savjeti o Canvi, Excelu, webu, SEO-u i Claudeu</small>
+    Svi članci
+    <small>Canva, Excel, web, SEO i Claude</small>
   </a>
 
   <p class="foot"><a href="/">kuzis.hr</a></p>
