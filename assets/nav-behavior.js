@@ -511,7 +511,7 @@
       /* Naslov na OBA prozora govori isto: ovo je prijava na novosti.
          Bodovi i pohvala su sporedni pa idu u mali kicker iznad. */
       var praise = score >= 12 ? 'ozbiljno dobro' : (score >= 6 ? 'solidno' : 'idemo ponovo?');
-      var kick = score > 0 ? 'Bodovi: ' + score + ' &middot; ' + praise : 'Novosti &middot; 1&times; tjedno';
+      var kick = score > 0 ? 'Bodovi: ' + score + ', ' + praise : 'Novosti, 1&times; tjedno';
       card.innerHTML =
         '<button class="kz-nl-x" aria-label="Zatvori">&times;</button>' +
         '<div class="kz-nl-kicker">' + kick + '</div>' +
@@ -550,7 +550,7 @@
 
       card.innerHTML =
         '<button class="kz-nl-x" aria-label="Zatvori">&times;</button>' +
-        '<div class="kz-nl-kicker">Novosti &middot; 1&times; tjedno</div>' +
+        '<div class="kz-nl-kicker">Novosti, 1&times; tjedno</div>' +
         '<h3 class="kz-nl-h">Prijavi se na novosti</h3>' +
         '<p class="kz-nl-p">Jednom tjedno šaljemo savjete za Canvu, Claude, Excel i Google Sheets, SEO i web dizajn. Prijavi se odmah ili prvo zaigraj, pa onda.</p>' +
         '<canvas class="kz-nl-cv" width="' + W + '" height="' + H + '"></canvas>' +

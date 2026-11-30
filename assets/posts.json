@@ -147,7 +147,7 @@
     "iso": "2026-09-14",
     "readingTime": 6,
     "img": "/assets/canva-stranica-google-seo.webp",
-    "excerpt": "Canva ima naslov, opis i adresu za svaku podstranicu, samo su dobro skriveni. Evo gdje su i zašto te besplatna domena drži izvan Googlea."
+    "excerpt": "Canva ima naslov, opis i adresu za svaku podstranicu, samo su dobro skriveni. Pročitaj gdje su i zašto te besplatna domena drži izvan Googlea."
   },
   {
     "href": "/blog/claude-ili-chatgpt-mali-biznis",
@@ -177,7 +177,7 @@
     "iso": "2026-09-06",
     "readingTime": 6,
     "img": "/assets/seo-ai-botovi-robots-txt.webp",
-    "excerpt": "GPTBot, ClaudeBot i Google-Extended nisu isti bot. Jedni uče modele, drugi odlučuju hoćeš li se pojaviti u AI odgovorima. Evo koga blokirati."
+    "excerpt": "GPTBot, ClaudeBot i Google-Extended nisu isti bot. Jedni uče modele, drugi odlučuju hoćeš li se pojaviti u AI odgovorima. Pročitaj koga blokirati."
   },
   {
     "href": "/blog/web-dizajn-pristupacnost-zakon",
@@ -257,7 +257,7 @@
     "iso": "2026-08-23",
     "readingTime": 5,
     "img": "/assets/web-dizajn-koliko-kosta-web-stranica.webp",
-    "excerpt": "Cijena web stranice ne ovisi o broju podstranica. Evo iz čega se slaže, koji se troškovi zaborave i što obavezno mora pisati u ponudi prije nego potpišeš."
+    "excerpt": "Cijena web stranice ne ovisi o broju podstranica. Pročitaj iz čega se slaže, koji se troškovi zaborave i što obavezno mora pisati u ponudi prije nego potpišeš."
   },
   {
     "href": "/blog/claude-provjeri-odgovor-greske",
@@ -287,17 +287,17 @@
     "iso": "2026-08-08",
     "readingTime": 5,
     "img": "/assets/google-search-console-indeksiranje-vodic.webp",
-    "excerpt": "Spojila si domenu, objavila kod, web stranica radi - ali je nema na Googleu. Evo rješenja u 3 koraka, istih kojima to rješavam za svaku stranicu koju pokrenem."
+    "excerpt": "Spojila si domenu, objavila kod, web stranica radi - ali je nema na Googleu. Rješenje ima 3 koraka, istih kojima to rješavam za svaku stranicu koju pokrenem."
   },
   {
     "href": "/blog/search-console-ai-izvjestaj-vidljivost",
-    "title": "Google Search Console sad mjeri AI vidljivost - evo kako provjeriti imaš li već taj izvještaj",
+    "title": "Google Search Console sad mjeri AI vidljivost: kako provjeriti imaš li već taj izvještaj",
     "category": "SEO",
     "date": "8. kol 2026.",
     "iso": "2026-08-08",
     "readingTime": 4,
     "img": "/assets/search-console-ai-izvjestaj-vidljivost.webp",
-    "excerpt": "Google je u Search Console dodao izvještaj o AI Overviews vidljivosti - ali ga još nema svatko. Evo gdje ga tražiti i što raditi dok čekaš pristup."
+    "excerpt": "Google je u Search Console dodao izvještaj o AI Overviews vidljivosti - ali ga još nema svatko. Pročitaj gdje ga tražiti i što raditi dok čekaš pristup."
   },
   {
     "href": "/blog/google-preferred-sources-objasnjeno",
@@ -307,7 +307,7 @@
     "iso": "2026-08-08",
     "readingTime": 5,
     "img": "/assets/google-preferred-sources-objasnjeno.webp",
-    "excerpt": "Google na I/O 2026 pustio je značajku koja izvorima koje ljudi označe kao omiljene daje dvostruko više klikova. Evo što je to i kako je iskoristiti i za mali biznis."
+    "excerpt": "Google na I/O 2026 pustio je značajku koja izvorima koje ljudi označe kao omiljene daje dvostruko više klikova. Pročitaj što je to i kako je iskoristiti i za mali biznis."
   },
   {
     "href": "/blog/canva-chronically-online-gen-z",
@@ -447,7 +447,7 @@
     "iso": "2026-07-27",
     "readingTime": 3,
     "img": "/assets/claude-sto-je-claude-ustedi-vrijeme.webp",
-    "excerpt": "Claude je AI chat koji ti piše emailove, sažima tekst i pomaže u organizaciji za par sekundi. Evo kako napisati prvu poruku i odmah dobiti gotov rezultat."
+    "excerpt": "Claude je AI chat koji ti piše emailove, sažima tekst i pomaže u organizaciji za par sekundi. Pročitaj kako napisati prvu poruku i odmah dobiti gotov rezultat."
   },
   {
     "href": "/blog/canva-brand-intelligence",
@@ -627,7 +627,7 @@
     "iso": "2026-07-18",
     "readingTime": 3,
     "img": "/assets/web-dizajn-hero-sekcija.webp",
-    "excerpt": "Hero sekcija je prvo što posjetitelj vidi na tvojoj stranici - evo što mora sadržavati, česta greška i trendovi 2026."
+    "excerpt": "Hero sekcija je prvo što posjetitelj vidi na tvojoj stranici: što mora sadržavati, česta greška i trendovi 2026."
   },
   {
     "href": "/blog/canva-learn-grid-diferencirana-nastava",
@@ -647,7 +647,7 @@
     "iso": "2026-07-16",
     "readingTime": 2,
     "img": "/assets/canva-sheets-ai-tablice.webp",
-    "excerpt": "Canva Sheets AI gradi gotovu, popunjenu tablicu iz jedne rečenice - bez formula i ručnog unosa. Evo kako je koristiti i kad je bolja od Excela."
+    "excerpt": "Canva Sheets AI gradi gotovu, popunjenu tablicu iz jedne rečenice - bez formula i ručnog unosa. Pročitaj kako je koristiti i kad je bolja od Excela."
   },
   {
     "href": "/blog/canva-code-web-stranica-bez-programiranja",
@@ -687,7 +687,7 @@
     "iso": "2026-07-08",
     "readingTime": 1,
     "img": "/assets/canva-kampanje-aktivizam.webp",
-    "excerpt": "Kampanja za udrugu ili inicijativu ne treba veliki budžet, treba jasnu poruku. Evo kako u Canvi napraviti dizajn koji stvarno potiče na akciju."
+    "excerpt": "Kampanja za udrugu ili inicijativu ne treba veliki budžet, treba jasnu poruku. Pročitaj kako u Canvi napraviti dizajn koji stvarno potiče na akciju."
   },
   {
     "href": "/blog/canva-novosti-2026",
@@ -707,7 +707,7 @@
     "iso": "2026-07-08",
     "readingTime": 1,
     "img": "/assets/canva-photo-editor-vodic.webp",
-    "excerpt": "Canva Photo Editor radi 80% onoga za što bi prije trebao Photoshop - u pregledniku, besplatno. Evo što točno umije i kad ga koristiti."
+    "excerpt": "Canva Photo Editor radi 80% onoga za što bi prije trebao Photoshop - u pregledniku, besplatno. Pročitaj što točno umije i kad ga koristiti."
   },
   {
     "href": "/blog/canva-video-suite-vodic",
@@ -747,7 +747,7 @@
     "iso": "2026-07-08",
     "readingTime": 1,
     "img": "/assets/canva-za-tvrtke-profesionalno.webp",
-    "excerpt": "„Canva je za amatere“ je zastarjela predrasuda. Evo kako je agencije i ozbiljne tvrtke stvarno koriste - i zašto to nije sramota nego pametan izbor."
+    "excerpt": "„Canva je za amatere“ je zastarjela predrasuda. Pročitaj kako je agencije i ozbiljne tvrtke stvarno koriste, i zašto to nije sramota nego pametan izbor."
   },
   {
     "href": "/blog/canva-za-udruge-izvjestaji",
@@ -757,7 +757,7 @@
     "iso": "2026-07-08",
     "readingTime": 1,
     "img": "/assets/canva-za-udruge-izvjestaji.webp",
-    "excerpt": "Udruge i kulturne ustanove trebaju izgledati profesionalno s nula budžeta za dizajn. Evo kako u Canvi napraviti izvještaj koji uvjerava."
+    "excerpt": "Udruge i kulturne ustanove trebaju izgledati profesionalno s nula budžeta za dizajn. Pročitaj kako u Canvi napraviti izvještaj koji uvjerava."
   },
   {
     "href": "/blog/redizajn-identiteta-canva",
@@ -767,6 +767,6 @@
     "iso": "2026-07-08",
     "readingTime": 1,
     "img": "/assets/redizajn-identiteta-canva.webp",
-    "excerpt": "Mijenjaš logo ili boje brenda? Evo kako to napraviti u Canvi bez gubljenja prepoznatljivosti kod postojećih klijenata i pratitelja."
+    "excerpt": "Mijenjaš logo ili boje brenda? Pročitaj kako to napraviti u Canvi bez gubljenja prepoznatljivosti kod postojećih klijenata i pratitelja."
   }
 ]
