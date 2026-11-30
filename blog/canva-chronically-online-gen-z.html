@@ -95,6 +95,10 @@ article.post-body .lead { margin:0 0 22px; font-weight:500; font-size:19px; line
 article.post-body p { margin:0 0 18px; font:400 16px/1.75 Inter; color:rgba(23,18,15,.8); }
 article.post-body ul { margin:0 0 18px; padding-left:22px; font:400 16px/1.85 Inter; color:rgba(23,18,15,.8); }
 article.post-body li { margin-bottom:6px; }
+figure.step-video { margin:24px auto; max-width:440px; }
+figure.step-video video { display:block; width:100%; height:auto; aspect-ratio:4/5; border-radius:14px; border:2px solid #171412; background:#FFF9EC; }
+figure.step-video figcaption { font:400 14px/1.6 Inter; color:rgba(23,18,15,.65); text-align:center; margin-top:10px; }
+@media (max-width:640px) { figure.step-video { max-width:none; margin-left:-24px; margin-right:-24px; } figure.step-video video { border-radius:0; border-left:0; border-right:0; } figure.step-video figcaption { padding:0 24px; } }
 .pull-quote { margin:28px 0; padding:22px 24px; background:color-mix(in srgb, var(--accent) 18%, white); border-radius:14px; border-left:4px solid var(--accent); }
 .pull-quote p { margin:0 !important; font:500 16px/1.6 Inter; font-style:italic; color:#171412 !important; }
 .faq-block { margin:40px 0 0; }
@@ -231,7 +235,10 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <li>Otvori padajući popis i odaberi <strong>English (chronically online)</strong></li>
         <li>Sučelje se odmah prebaci; za povratak istim putem odaberi svoj stari jezik</li>
       </ul>
-      <p style="text-align:center;margin:8px 0 22px"><img src="/assets/canva-chronically-online-koraci.gif" alt="Koraci u Canvi: profilna sličica, Your account, polje Language i odabir English (chronically online)" width="360" height="640" loading="lazy" style="max-width:280px;width:100%;height:auto;border-radius:14px;border:2px solid #171412"></p>
+      <figure class="step-video">
+<video muted="muted" loop="loop" playsinline="playsinline" preload="none" poster="/assets/co-koraci.webp" width="720" height="900" aria-label="Koraci u Canvi: profilna sličica, Your account, polje Language i odabir English (chronically online)" data-kz-video="1"><source src="/assets/co-koraci.mp4" type="video/mp4"></video>
+<figcaption>Tri koraka: Your account, polje Language i odabir English (chronically online).</figcaption>
+</figure>
       <p>Upute postoje i u <a href="https://www.canva.com/help/enable-chronically-online/" target="_blank" rel="noopener">službenom Canva centru za pomoć</a>. Postavka vrijedi samo za tvoj račun, pa kolege na zajedničkom timu i dalje vide svoj jezik.</p>
       <div class="section-head">
         <span class="section-num">03</span>
@@ -488,6 +495,17 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
         '<div class="rc-meta">' + p.date + '&ensp;&ensp;' + p.readingTime + ' min čitanja</div></div></a>';
     }).join('');
   }).catch(function () {});
+})();
+</script>
+<script>
+(function(){
+var v=[].slice.call(document.querySelectorAll('video[data-kz-video]'));
+if(!v.length)return;
+var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+v.forEach(function(x){x.muted=true;if(rm)x.setAttribute('controls','controls');});
+if(rm||!('IntersectionObserver' in window)){v.forEach(function(x){x.setAttribute('controls','controls');});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p&&p.catch)p.catch(function(){x.setAttribute('controls','controls');});}else{x.pause();}});},{threshold:0.5});
+v.forEach(function(x){io.observe(x);});
 })();
 </script>
 </body>
