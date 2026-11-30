@@ -170,6 +170,10 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
     #kz-nav-toggle:checked ~ .kz-hamb span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
     header.site-header img[alt="Kužiš"]{height:35px!important;margin:-12px 0!important}
   }
+figure.step-video { margin:24px auto; max-width:440px; }
+figure.step-video video { display:block; width:100%; height:auto; aspect-ratio:4/5; border-radius:14px; border:2px solid #171412; background:#FFF9EC; }
+figure.step-video figcaption { font:400 14px/1.6 Inter; color:rgba(23,18,15,.65); text-align:center; margin-top:10px; }
+@media (max-width:640px) { figure.step-video { max-width:none; margin-left:-24px; margin-right:-24px; } figure.step-video video { border-radius:0; border-left:0; border-right:0; } figure.step-video figcaption { padding:0 24px; } }
 </style>
 <link rel="stylesheet" href="/assets/mobile-nav.css">
 <script defer src="/assets/nav-behavior.js"></script>
@@ -220,6 +224,10 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
       </div>
       <p>Prva generacija Canva AI-ja odgovarala je na jedan upit i izbacila rezultat. Verzija 2.0, prema <a href="https://www.canva.com/help/using-canva-ai/" target="_blank" rel="noopener">Canvinim uputama</a>, radi kao suradnik u uređivaču: vidi dizajn, može promijeniti pojedine elemente, fontove ili cijeli izgled i prilagođava se komentarima.</p>
       <p>Počneš s ciljem, ne s predloškom. Opišeš prezentaciju, objavu ili izvještaj, Canva napravi cijeli dizajn, a ti ga dotjeruješ pisanjem: „stavi veći naslov“, „prebaci na naše boje“, „skrati tekst na drugom slajdu“. Iz otvorenog dizajna AI možeš pozvati gumbom Ask Canva u traci uređivača, koji otvara bočnu ploču s Canva AI-jem.</p>
+<figure class="step-video">
+<video muted="muted" loop="loop" playsinline="playsinline" preload="none" poster="/assets/cn-razgovor.webp" width="720" height="900" aria-label="Animirani prikaz: klik na Canva AI, upis zahtjeva i dizajn koji dobiva božićnu pozadinu bez promjene teksta i rasporeda" data-kz-video="1"><source src="/assets/cn-razgovor.mp4" type="video/mp4"></video>
+<figcaption>Canva AI 2.0 u uređivaču: otvoriš Canva AI, napišeš što želiš promijeniti, a tekst i raspored ostaju na mjestu.</figcaption>
+</figure>
       <div class="section-head">
         <span class="section-num">02</span>
         <h2 id="promjena-jednog-elementa">Zašto promjena jednog elementa više ne kvari ostatak dizajna</h2>
@@ -227,6 +235,10 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
       <p>Najveća praktična razlika je u tome kako je dizajn složen. Canva tvrdi da AI 2.0 sve gradi od zasebnih, uređivih objekata, a ne od jedne slike koju je nemoguće dirati. Kad zatražiš promjenu naslova, mijenja se naslov, a slika, raspored i ostali tekst ostaju kako jesu.</p>
       <div class="pull-quote"><p>Najveća ušteda vremena nije novi gumb, nego to što zbog jedne izmjene više ne moraš popravljati cijeli dizajn.</p></div>
       <p>Isto vrijedi i za gotove, spljoštene slike: Canvin model može ih razdvojiti u slojeve, pa se tekst na slici može promijeniti bez ponovnog izrađivanja cijele grafike. Nakon svake izmjene ipak pogledaj cijeli dizajn, jer AI ponekad zahvati više nego što si tražio.</p>
+<figure class="step-video">
+<video muted="muted" loop="loop" playsinline="playsinline" preload="none" poster="/assets/cn-slojevi.webp" width="720" height="900" aria-label="Animirani prikaz: Edit, Magic Layers i slika razdvojena u zasebne slojeve" data-kz-video="1"><source src="/assets/cn-slojevi.mp4" type="video/mp4"></video>
+<figcaption>Magic Layers: odaberi sliku, klikni Edit, pa Magic Layers i svaki element postaje poseban sloj.</figcaption>
+</figure>
       <div class="section-head">
         <span class="section-num">03</span>
         <h2 id="memory-library-about-me">Kako Memory Library pamti stil da ga ne objašnjavaš svaki put</h2>
@@ -582,6 +594,17 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
         '<div class="rc-meta">' + p.date + '&ensp;&ensp;' + p.readingTime + ' min \u010ditanja</div></div></a>';
     }).join('');
   }).catch(function () {});
+})();
+</script>
+<script>
+(function(){
+var v=[].slice.call(document.querySelectorAll('video[data-kz-video]'));
+if(!v.length)return;
+var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+v.forEach(function(x){x.muted=true;if(rm)x.setAttribute('controls','controls');});
+if(rm||!('IntersectionObserver' in window)){v.forEach(function(x){x.setAttribute('controls','controls');});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var x=e.target;if(e.isIntersecting){var p=x.play();if(p&&p.catch)p.catch(function(){x.setAttribute('controls','controls');});}else{x.pause();}});},{threshold:0.5});
+v.forEach(function(x){io.observe(x);});
 })();
 </script>
 </body>
