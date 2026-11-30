@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 <url>
 <loc>https://kuzis.hr/</loc>
 <changefreq>weekly</changefreq>
@@ -40,372 +40,434 @@
 <lastmod>2026-09-06</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-affinity-besplatan.webp</image:loc><image:title>Affinity je besplatan: zamjena za Photoshop i Illustrator</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-novosti-rujan-2026</loc>
 <lastmod>2026-09-06</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-novosti-rujan-2026.webp</image:loc><image:title>Sto novosti u Canvi: koje ti stvarno trebaju</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/web-dizajn-pristupacnost-zakon</loc>
 <lastmod>2026-09-06</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/web-dizajn-pristupacnost-zakon.webp</image:loc><image:title>Mora li tvoja web stranica biti pristupačna?</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/seo-ai-botovi-robots-txt</loc>
 <lastmod>2026-09-06</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/seo-ai-botovi-robots-txt.webp</image:loc><image:title>AI botovi na tvojoj stranici: blokirati ili pustiti?</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-skills-nauci-kako-radis</loc>
 <lastmod>2026-09-06</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-skills-nauci-kako-radis.webp</image:loc><image:title>Claude Skills: nauči Claudea kako ti radiš</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-ili-chatgpt-mali-biznis</loc>
 <lastmod>2026-09-06</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-ili-chatgpt-mali-biznis.webp</image:loc><image:title>Claude ili ChatGPT: koji plaćati za mali biznis?</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/excel-sheets-ai-funkcija</loc>
 <lastmod>2026-09-06</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-sheets-ai-funkcija.webp</image:loc><image:title>AI u Excelu i Google Sheetsu: što radi, a što ne</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-grafike-ai-trazilice</loc>
 <lastmod>2026-09-06</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-grafike-ai-trazilice.webp</image:loc><image:title>Grafike iz Canve koje AI tražilice mogu citirati</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-magic-switch-jedan-dizajn-svi-formati</loc>
 <lastmod>2026-08-23</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-magic-switch-jedan-dizajn-svi-formati.webp</image:loc><image:title>Jedan dizajn, svi formati: kako Canva sama prilagodi i prevede objavu</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/excel-if-funkcija-pocetnici</loc>
 <lastmod>2026-08-23</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-if-funkcija-pocetnici.webp</image:loc><image:title>Kako da tablica sama donese odluku: IF funkcija za apsolutne početnike</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/web-dizajn-koliko-kosta-web-stranica</loc>
 <lastmod>2026-08-23</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/web-dizajn-koliko-kosta-web-stranica.webp</image:loc><image:title>Koliko košta web stranica i o čemu cijena zapravo ovisi</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-provjeri-odgovor-greske</loc>
 <lastmod>2026-08-23</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-provjeri-odgovor-greske.webp</image:loc><image:title>Kako prepoznati kad Claude griješi i što napraviti da se to rjeđe događa</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/seo-meta-naslovi-opisi-alt-tekstovi</loc>
 <lastmod>2026-08-23</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/seo-meta-naslovi-opisi-alt-tekstovi.webp</image:loc><image:title>Meta naslovi, meta opisi i alt tekstovi: što tražilica stvarno čita na tvojoj stranici</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/google-search-console-indeksiranje-vodic</loc>
 <lastmod>2026-08-08</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/google-search-console-indeksiranje-vodic.webp</image:loc><image:title>Zašto web stranica ne postoji na Googlu čim je objaviš - rješenje u 3 koraka</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/search-console-ai-izvjestaj-vidljivost</loc>
 <lastmod>2026-08-08</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/search-console-ai-izvjestaj-vidljivost.webp</image:loc><image:title>Google Search Console sad mjeri AI vidljivost: kako provjeriti imaš li već taj izvještaj</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/google-preferred-sources-objasnjeno</loc>
 <lastmod>2026-08-08</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/google-preferred-sources-objasnjeno.webp</image:loc><image:title>Google Preferred Sources: kako da te kupci označe kao omiljeni izvor (i udvostruče ti klikove)</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-chronically-online-gen-z</loc>
-<lastmod>2026-08-01</lastmod>
+<lastmod>2026-11-30</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-chronically-online-gen-z.webp</image:loc><image:title>Canva sad priča Gen Z: uključi chronically online engleski</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-konektori-gmail-slack-drive</loc>
 <lastmod>2026-07-31</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-konektori-gmail-slack-drive.webp</image:loc><image:title>Canva konektori: poveži Gmail, Slack i Drive pa dizajn nastaje sam</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/excel-uvjetno-oblikovanje-pocetnici</loc>
 <lastmod>2026-07-31</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-uvjetno-oblikovanje-pocetnici.webp</image:loc><image:title>Uvjetno oblikovanje: neka tablica sama oboji ono što je važno</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/web-dizajn-mobile-first</loc>
 <lastmod>2026-07-31</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/web-dizajn-mobile-first.webp</image:loc><image:title>Mobile-first dizajn: tvoj web većina ljudi gleda na mobitelu</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/seo-lokalni-seo-objasnjeno</loc>
 <lastmod>2026-07-31</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/seo-lokalni-seo-objasnjeno.webp</image:loc><image:title>Lokalni SEO: kako te pronađu ljudi iz tvog grada</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-projects-razgovori-na-jednom-mjestu</loc>
 <lastmod>2026-07-31</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-projects-razgovori-na-jednom-mjestu.webp</image:loc><image:title>Claude Projects: svi razgovori o istom klijentu na jednom mjestu</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-kako-postaviti-pitanje</loc>
 <lastmod>2026-07-28</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-kako-postaviti-pitanje.webp</image:loc><image:title>Kako postaviti pitanje da dobiješ točno ono što trebaš</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-pisi-emailove-kupcima</loc>
 <lastmod>2026-07-28</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-pisi-emailove-kupcima.webp</image:loc><image:title>Piši emailove i poruke kupcima brže uz Claude</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-organiziraj-svoj-dan</loc>
 <lastmod>2026-07-28</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-organiziraj-svoj-dan.webp</image:loc><image:title>Organiziraj svoj dan i zadatke uz Claude</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-sazmi-duge-dokumente</loc>
 <lastmod>2026-07-28</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-sazmi-duge-dokumente.webp</image:loc><image:title>Sažmi duge dokumente i ugovore u par rečenica</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-kalkulator-artifacts</loc>
 <lastmod>2026-07-28</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-kalkulator-artifacts.webp</image:loc><image:title>Napravi jednostavan kalkulator ili grafikon bez da znaš kodirati</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-scheduled-tasks-automatizacija</loc>
 <lastmod>2026-07-28</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-scheduled-tasks-automatizacija.webp</image:loc><image:title>Neka Claude sam obavlja ponavljajuće zadatke</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-mcp-konektori-gmail-kalendar</loc>
 <lastmod>2026-07-28</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-mcp-konektori-gmail-kalendar.webp</image:loc><image:title>Poveži Claude s Gmailom, kalendarom i drugim alatima za pravu automatizaciju</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-sto-je-claude-ustedi-vrijeme</loc>
 <lastmod>2026-07-27</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-sto-je-claude-ustedi-vrijeme.webp</image:loc><image:title>Što je Claude i kako ti štedi vrijeme svaki dan</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-brand-intelligence</loc>
 <lastmod>2026-07-25</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-brand-intelligence.webp</image:loc><image:title>Canva Brand Intelligence: kako tvoj brend ostaje dosljedan u svakom dizajnu</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/excel-pivot-tablice-pocetnici</loc>
 <lastmod>2026-07-25</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-pivot-tablice-pocetnici.webp</image:loc><image:title>Pivot tablice u Excelu i Google Sheetsu: sažetak od 1000 redaka za 5 minuta</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/web-dizajn-prije-poslije-primjer</loc>
 <lastmod>2026-07-25</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/web-dizajn-prije-poslije-primjer.webp</image:loc><image:title>Prije i poslije: web stranica frizerskog salona koja ne prodaje (i ona koja prodaje)</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/seo-sto-je-eeat-objasnjeno</loc>
 <lastmod>2026-07-25</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/seo-sto-je-eeat-objasnjeno.webp</image:loc><image:title>Što je E-E-A-T i zašto Google (i AI) nekim stranicama vjeruje više nego drugima</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-raspored-objava-drustvene-mreze</loc>
 <lastmod>2026-07-24</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-raspored-objava-drustvene-mreze.webp</image:loc><image:title>Canva raspored objava: isplaniraj mjesec društvenih mreža u jednom sjedenju</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/excel-vlookup-xlookup-pocetnici</loc>
 <lastmod>2026-07-24</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-vlookup-xlookup-pocetnici.webp</image:loc><image:title>Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP i XLOOKUP za apsolutne početnike)</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/web-dizajn-ux-pojmovi-recnik</loc>
 <lastmod>2026-07-24</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/web-dizajn-ux-pojmovi-recnik.webp</image:loc><image:title>5 UX pojmova koje ćeš čuti kad naručuješ web stranicu (i što zapravo znače)</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/seo-schema-markup-objasnjeno</loc>
 <lastmod>2026-07-24</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/seo-schema-markup-objasnjeno.webp</image:loc><image:title>Što je schema markup i kako pomaže da te Google i ChatGPT bolje razumiju</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/excel-countif-brojanje-pocetnici</loc>
 <lastmod>2026-07-23</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-countif-brojanje-pocetnici.webp</image:loc><image:title>Kako brojati ćelije po uvjetu u Excelu i Google Sheetsu (COUNTIF za apsolutne početnike)</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/web-dizajn-greske-male-firme</loc>
 <lastmod>2026-07-23</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/web-dizajn-greske-male-firme.webp</image:loc><image:title>7 grešaka na webu koje tjeraju klijente kod konkurencije</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/seo-sto-je-aeo-objasnjeno</loc>
 <lastmod>2026-07-23</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/seo-sto-je-aeo-objasnjeno.webp</image:loc><image:title>Što je AEO i kako pisati odgovore koje Google i ChatGPT odmah preuzmu</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-grow-oglasi</loc>
 <lastmod>2026-07-19</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-grow-oglasi.webp</image:loc><image:title>Canva Grow 2.0: AI koji ti sam radi i pušta oglase</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/excel-average-prosjek-pocetnici</loc>
 <lastmod>2026-07-19</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-average-prosjek-pocetnici.webp</image:loc><image:title>Kako izračunati prosjek u Excelu i Google Sheetsu (AVERAGE za apsolutne početnike)</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/seo-sto-je-geo-objasnjeno</loc>
 <lastmod>2026-07-19</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/seo-sto-je-geo-objasnjeno.webp</image:loc><image:title>Što je GEO i zašto je važniji od klasičnog SEO-a u 2026.</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/web-dizajn-trendovi-2026</loc>
 <lastmod>2026-07-19</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/web-dizajn-trendovi-2026.webp</image:loc><image:title>Web dizajn trendovi 2026: što stvarno podiže konverzije (a što je hype)</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/excel-sum-formula-pocetnici</loc>
 <lastmod>2026-07-18</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-sum-formula-pocetnici.webp</image:loc><image:title>Kako zbrojiti brojeve u Excelu i Google Sheetsu (SUM formula za apsolutne početnike)</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/seo-osnove-sto-je-seo</loc>
 <lastmod>2026-07-18</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/seo-osnove-sto-je-seo.webp</image:loc><image:title>Što je SEO i kako zapravo djeluje</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/web-dizajn-hero-sekcija</loc>
 <lastmod>2026-07-18</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/web-dizajn-hero-sekcija.webp</image:loc><image:title>Hero sekcija: 5 sekundi koje odlučuju hoće li posjetitelj ostati</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-learn-grid-diferencirana-nastava</loc>
 <lastmod>2026-07-18</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-learn-grid-diferencirana-nastava.webp</image:loc><image:title>Canva Learn Grid: kako za 10 minuta napraviti tri razine iste lekcije</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-sheets-ai-tablice</loc>
 <lastmod>2026-07-16</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-sheets-ai-tablice.webp</image:loc><image:title>Ilustracija: Canva Sheets AI generira tablicu s kanalom, iznosom i ROI stupcima iz opisa</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-code-web-stranica-bez-programiranja</loc>
 <lastmod>2026-07-14</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-code-web-stranica-bez-programiranja.webp</image:loc><image:title>Canva Code 2.0: besplatna izrada web stranice bez ijednog reda koda</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-print-shop</loc>
 <lastmod>2026-07-13</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-print-shop.webp</image:loc><image:title>Canva sad i tiska: kako naručiti posjetnice, letke i još 60-ak proizvoda izravno iz dizajna</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-offline-nacin-rada</loc>
 <lastmod>2026-07-12</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-offline-nacin-rada.webp</image:loc><image:title>Canva offline: kako dizajnirati bez interneta</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-kampanje-aktivizam</loc>
 <lastmod>2026-07-08</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-kampanje-aktivizam.webp</image:loc><image:title>Vizual kampanje s jednom porukom, kontrastnim bojama i QR kodom za akciju</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-novosti-2026</loc>
 <lastmod>2026-07-08</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-novosti-2026.webp</image:loc><image:title>Canva AI Photo Editor prije i poslije uređivanja fotografije</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-photo-editor-vodic</loc>
 <lastmod>2026-07-08</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-photo-editor-vodic.webp</image:loc><image:title>Fotografija prije i poslije Canva Magic Eraser uklanjanja objekta</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-video-suite-vodic</loc>
 <lastmod>2026-07-08</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-video-suite-vodic.webp</image:loc><image:title>Canva Video Suite timeline s Beat Sync oznakama na glazbenom ritmu</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-vodic-kompletan-pregled</loc>
 <lastmod>2026-07-08</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-vodic-kompletan-pregled.webp</image:loc><image:title>Canva Brand Kit panel s bojama i fontovima brenda</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-za-pocetnike-7-dana</loc>
 <lastmod>2026-07-08</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-za-pocetnike-7-dana.webp</image:loc><image:title>Vizualni prikaz plana učenja Canve kroz 7 dana</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-za-tvrtke-profesionalno</loc>
 <lastmod>2026-07-08</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-za-tvrtke-profesionalno.webp</image:loc><image:title>Marketinški tim surađuje na dizajnu u Canvi u stvarnom vremenu</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-za-udruge-izvjestaji</loc>
 <lastmod>2026-07-08</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-za-udruge-izvjestaji.webp</image:loc><image:title>Naslovnica godišnjeg izvještaja udruge napravljena u Canvi s istaknutom brojkom rezultata</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/redizajn-identiteta-canva</loc>
 <lastmod>2026-07-08</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/redizajn-identiteta-canva.webp</image:loc><image:title>Kako redizajnirati vizualni identitet u Canvi bez gubljenja prepoznatljivosti</image:title></image:image>
 </url>
   <url>
     <loc>https://kuzis.hr/canva-ai-tecaj</loc>
@@ -440,89 +502,104 @@
 <lastmod>2026-09-14</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-stranica-google-seo.webp</image:loc><image:title>Canva stranica i Google: zašto te nitko ne nalazi</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/seo-promet-pada-pozicije-stoje</loc>
 <lastmod>2026-09-15</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/seo-promet-pada-pozicije-stoje.webp</image:loc><image:title>Zašto ti promet pada, a pozicije stoje</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/excel-datumi-rokovi-racuni</loc>
 <lastmod>2026-09-15</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-datumi-rokovi-racuni.webp</image:loc><image:title>Koliko dana kasni taj račun: datumi u Excelu</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/web-dizajn-obavezni-podaci-obrt</loc>
 <lastmod>2026-09-15</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/web-dizajn-obavezni-podaci-obrt.webp</image:loc><image:title>Što po zakonu mora pisati na stranici obrta</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-racuni-u-tablicu</loc>
 <lastmod>2026-09-15</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-racuni-u-tablicu.webp</image:loc><image:title>Slikaj račun, Claude ga prepiše u tablicu</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-ai-kontrole-iskljuci-generativni-ai</loc>
 <lastmod>2026-11-29</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-ai-kontrole-iskljuci-generativni-ai.webp</image:loc><image:title>Canva sad može isključiti AI: gdje je prekidač i što ostaje</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-cowork-spojen-u-claude</loc>
 <lastmod>2026-11-29</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-cowork-spojen-u-claude.webp</image:loc><image:title>Cowork je ušao u Claude: što se promijenilo i što trebaš ti</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/excel-sumif-sumifs-pocetnici</loc>
 <lastmod>2026-11-29</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-sumif-sumifs-pocetnici.webp</image:loc><image:title>SUMIF i SUMIFS: zbroji u Excelu samo ono što trebaš</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/seo-google-core-update-studeni-2026</loc>
 <lastmod>2026-11-29</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/seo-google-core-update-studeni-2026.webp</image:loc><image:title>Google core update u studenom 2026: što raditi, a što ne</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/web-dizajn-brzina-core-web-vitals</loc>
 <lastmod>2026-11-29</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/web-dizajn-brzina-core-web-vitals.webp</image:loc><image:title>Brzina stranice i Core Web Vitals: što popraviti prvo</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/canva-forms-obrazac-prijave</loc>
 <lastmod>2026-12-03</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-forms-obrazac-prijave.webp</image:loc><image:title>Canva Forms: obrazac za prijave bez dodatnog alata</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/excel-padajuci-izbornik-pocetnici</loc>
 <lastmod>2026-12-03</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-padajuci-izbornik-pocetnici.webp</image:loc><image:title>Padajući izbornik u Excelu: stupac Status bez grešaka</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/seo-iskljuci-stranicu-iz-google-ai-odgovora</loc>
 <lastmod>2026-12-03</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/seo-iskljuci-stranicu-iz-google-ai-odgovora.webp</image:loc><image:title>Treba li isključiti stranicu iz Googleovih AI odgovora?</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/web-dizajn-slike-format-velicina</loc>
 <lastmod>2026-12-03</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/web-dizajn-slike-format-velicina.webp</image:loc><image:title>Slike na stranici: format, veličina i što ne odgađati</image:title></image:image>
 </url>
 <url>
 <loc>https://kuzis.hr/blog/claude-for-small-business-hrvatska</loc>
 <lastmod>2026-12-03</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/claude-for-small-business-hrvatska.webp</image:loc><image:title>Claude for Small Business: što je i treba li ti u Hrvatskoj</image:title></image:image>
 </url>
 </urlset>
