@@ -97,6 +97,22 @@ body.embed .item .qr{box-shadow:0 6px 18px rgba(30,40,80,.35)}
 .ui.top{align-items:center}
 .ui.top .pill.mkbtn{background:#17120F!important;color:#fff!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;font:700 13px Inter,sans-serif!important;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;box-shadow:0 8px 22px rgba(23,18,15,.22)}
 .ui.top .pill.mkbtn:active{transform:scale(.97)}
+.sheet:focus,.sheet .x:focus{outline:none}
+.sheet .x{padding:4px 10px!important;background:none!important;box-shadow:none!important;font:300 34px/1 Inter,sans-serif!important;color:#6C6A8C!important;border-radius:12px}
+.sheet .x:focus-visible{outline:2px solid #8D86C9}
+.sheet{padding:12px 10px calc(14px + env(safe-area-inset-bottom))!important}
+.mbar{margin:0 8px;min-height:44px;flex:0 0 auto}
+.mstage{margin:auto auto 0;width:100%;max-width:640px;display:grid;grid-template-columns:30px minmax(0,1fr) 30px;align-items:center;flex:0 0 auto}
+.mstage .mimg{display:block;justify-self:center;margin:0;width:min(100%,520px,max(220px,calc(100svh - 410px)))}
+.side{background:none;border:0;color:#6C6A8C;font:300 44px/1 Inter,sans-serif;padding:0 0 6px;height:64px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.side:active{color:#2C2A48}
+.sheet h2{height:1.25em;line-height:1.25!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:14px 8px 4px!important;flex:0 0 auto}
+.sheet p{height:62px;margin:0 auto 12px!important;padding:0 8px;flex:0 0 auto}
+.mlinks{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:8px;margin:0 auto auto!important;width:100%;max-width:360px;flex:0 0 auto}
+.sheet .mlinks .go{display:flex!important;align-items:center;justify-content:center;width:100%;height:48px;margin:0!important;padding:0 16px!important;border-radius:999px;font:600 15px Inter,sans-serif!important;text-align:center;box-sizing:border-box;border:1.5px solid #2C2A48!important;background:#2C2A48!important;color:#fff!important}
+.sheet .mlinks .go.mk2{background:#fff!important;color:#2C2A48!important}
+.sheet .mlinks .go.buy{background:#FFE9A8!important;color:#2C2A48!important;border-color:#FFE9A8!important}
+.sheet .mlinks .go[hidden]{display:none!important}
 </style>
 </head>
 <body><script>try{if(window.self!==window.top)document.body.classList.add("framed")}catch(e){document.body.classList.add("framed")}if(/[?&]embed=(1|go)/.test(location.search))document.body.classList.add("embed");if(/[?&]embed=go/.test(location.search))document.body.classList.add("go")</script>
@@ -106,14 +122,13 @@ body.embed .item .qr{box-shadow:0 6px 18px rgba(30,40,80,.35)}
 </div>
 <main id="stage" aria-label="Lebdeći QR kodovi umjetnika"></main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
-  <div class="sheet" id="sheet">
-    <div class="mbar"><span class="mcount" id="mCount"></span><button class="x" id="mClose" aria-label="Zatvori">Zatvori &times;</button></div>
-    <div class="mimg"><img id="mImg" alt="" width="300" height="300"></div>
+  <div class="sheet" id="sheet" tabindex="-1">
+    <div class="mbar"><span class="mcount" id="mCount"></span><button class="x" id="mClose" aria-label="Zatvori">&times;</button></div>
+    <div class="mstage"><button type="button" class="side" id="mPrev" aria-label="Prethodni">&lsaquo;</button><a class="mimg" id="mImgLink" target="_blank" rel="noopener noreferrer" aria-label="Otvori stranicu umjetnika"><img id="mImg" alt="" width="300" height="300"></a><button type="button" class="side" id="mNext" aria-label="Sljedeći">&rsaquo;</button></div>
     <h2 id="mName"></h2>
     <span class="tg" id="mTag"></span>
     <p id="mBio"></p>
-    <div class="mnav"><button type="button" class="mstep" id="mPrev">&larr; Prethodni</button><a class="go mk2" id="mMake" href="/aplikacije/qr-atelje#napravi" target="_top">Napravi svoj QR kod</a><button type="button" class="mstep" id="mNext">Sljedeći &rarr;</button></div>
-    <div class="mlinks"><a class="go" id="mGo" target="_blank" rel="noopener noreferrer">Otvori stranicu umjetnika</a><a class="go buy" id="mBuy" target="_blank" rel="noopener noreferrer" hidden>Kupi sliku</a></div>
+    <div class="mlinks"><a class="go" id="mGo" target="_blank" rel="noopener noreferrer">Otvori stranicu umjetnika</a><a class="go mk2" id="mMake" href="/aplikacije/qr-atelje#napravi" target="_top">Napravi svoj QR kod</a><a class="go buy" id="mBuy" target="_blank" rel="noopener noreferrer" hidden>Kupi sliku</a></div>
   </div>
 </div>
 <noscript><p style="position:fixed;top:50%;left:0;right:0;text-align:center;padding:18px">Za lebdeće kodove treba uključiti JavaScript. Svi umjetnici su na <a href="/linkovi">kuzis.hr/linkovi</a>.</p></noscript>
@@ -145,7 +160,7 @@ var cam={x:0,y:0},vel={x:0,y:0};
 var items=[];
 function rnd(i,k){var s=Math.sin(i*127.1+k*311.7)*43758.5453;return s-Math.floor(s)}
 var NARROW=window.innerWidth<700&&!/[?&]embed=/.test(location.search);
-var LIST=NARROW?ARTISTS.concat(ARTISTS):ARTISTS,ROWS=Math.ceil(LIST.length/5);
+ARTISTS.sort(function(x,y){return x.name.localeCompare(y.name,"hr")});var LIST=NARROW?ARTISTS.concat(ARTISTS):ARTISTS,ROWS=Math.ceil(LIST.length/5);
 LIST.forEach(function(a,i){
   var el=document.createElement("button");
   el.className="item";el.type="button";
@@ -251,9 +266,9 @@ function open(a,btn){
   document.getElementById("mName").textContent=a.name;
   var _t=document.getElementById("mTag"),_c=/^(Pula|Rijeka|Zagreb|Split|Samobor)$/.test(a.tag||"");_t.textContent=_c?"":a.tag;_t.style.display=(_c||!a.tag)?"none":"";
   document.getElementById("mBio").textContent=a.bio;
-  document.getElementById("mGo").href=a.url;
+  document.getElementById("mGo").href=a.url;document.getElementById("mImgLink").href=a.url;
   var bb=document.getElementById("mBuy");if(a.buy){bb.href=a.buy;bb.hidden=false}else{bb.hidden=true}
-  modal.classList.add("open");document.getElementById("mClose").focus();
+  modal.classList.add("open");document.getElementById("sheet").focus({preventScroll:true});
 }
 function close(){modal.classList.remove("open");if(lastFocus)lastFocus.focus()}
 document.getElementById("mClose").addEventListener("click",close);
