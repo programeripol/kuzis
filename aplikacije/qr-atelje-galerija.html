@@ -19,10 +19,12 @@ body{background:#B9C4DE;color:#fff;font-family:Inter,system-ui,sans-serif;-webki
   background-color:#B9C4DE;background-image:url(/assets/nebo-tile.webp);background-repeat:repeat;
   background-size:1800px auto;background-position:0 0}
 #stage.drag{cursor:grabbing}
+body.embed #stage{background-size:620px auto}
+body.embed .item .qr{box-shadow:0 6px 18px rgba(30,40,80,.35)}
 #stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(40,50,90,0) 45%,rgba(40,50,90,.28) 100%);pointer-events:none;z-index:900}
 .item{position:absolute;left:0;top:0;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:center;
   will-change:transform;transform-style:preserve-3d;outline-offset:6px}
-.item .qr{display:block;width:100%;aspect-ratio:1;border:0;border-radius:18px;background:#fff;
+.item .qr{display:block;width:100%;aspect-ratio:1;border:0;border-radius:9%;background:#fff;
   box-shadow:0 14px 40px rgba(30,40,80,.35);overflow:hidden;will-change:transform;transition:box-shadow .2s}
 .item .qr img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .item .tag{display:inline-block;margin-top:12px;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:14px;line-height:1;color:#0D0B1E;
