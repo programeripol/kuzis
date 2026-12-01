@@ -92,12 +92,17 @@ body.embed .item .qr{box-shadow:0 6px 18px rgba(30,40,80,.35)}
 .mlinks .go{display:inline-block!important;margin:0!important;padding:9px 16px!important;background:rgba(255,255,255,.8)!important;color:#3B3963!important;font-size:14px!important;font-weight:600}
 .mlinks .buy{background:#FFE9A8!important}
 .sheet .go[hidden]{display:none!important}
+.ui.top .brand{background:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important;color:#17120F!important;font:600 13px Inter,sans-serif!important;letter-spacing:.16em;text-transform:uppercase}
+.ui.top .brand i{display:none!important}
+.ui.top{align-items:center}
+.ui.top .pill.mkbtn{background:#17120F!important;color:#fff!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;font:700 13px Inter,sans-serif!important;letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;box-shadow:0 8px 22px rgba(23,18,15,.22)}
+.ui.top .pill.mkbtn:active{transform:scale(.97)}
 </style>
 </head>
 <body><script>try{if(window.self!==window.top)document.body.classList.add("framed")}catch(e){document.body.classList.add("framed")}if(/[?&]embed=(1|go)/.test(location.search))document.body.classList.add("embed");if(/[?&]embed=go/.test(location.search))document.body.classList.add("go")</script>
 <div class="ui top">
   <a class="brand" href="/aplikacije/qr-atelje" target="_top"><i></i>QR Atelje</a>
-  <a class="pill" href="/aplikacije/qr-atelje" target="_top">O alatu</a>
+  <a class="pill mkbtn" id="mkTop" href="/aplikacije/qr-atelje#napravi" target="_top">Napravi svoj</a>
 </div>
 <main id="stage" aria-label="Lebdeći QR kodovi umjetnika"></main>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
@@ -262,5 +267,5 @@ layout();requestAnimationFrame(frame);
 })();
 </script>
 <script>(function(){var md=document.getElementById("modal");if(md&&window.MutationObserver)new MutationObserver(function(){try{parent.postMessage(md.classList.contains("open")?"kz-modal-open":"kz-modal-close",location.origin)}catch(x){}}).observe(md,{attributes:true,attributeFilter:["class"]});var m=document.getElementById("mMake");if(!m)return;m.addEventListener("click",function(e){if(document.body.classList.contains("framed")){e.preventDefault();try{parent.postMessage("kz-make",location.origin)}catch(x){m.target="_top";location.href=m.href}var c=document.getElementById("mClose");if(c)c.click()}})})();</script>
-</body>
+<script>(function(){var b=document.getElementById("mkTop");if(!b)return;b.addEventListener("click",function(e){if(document.body.classList.contains("framed")){e.preventDefault();try{parent.postMessage("kz-make",location.origin)}catch(x){location.href=b.href}}})})()</script></body>
 </html>
