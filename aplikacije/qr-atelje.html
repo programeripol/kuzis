@@ -416,7 +416,7 @@ function renderCode(c,px,o,q){
         var ratio=o.prot+(o.subj-o.prot)*m;
         dot(g,x,y,unit,ratio,o.shape,col);
       } else if(dk){
-        dot(g,x,y,unit,o.shape==="square"?1:0.94,o.shape,col);
+        dot(g,x,y,unit,o.prot,o.shape,col);
       }
     }
   }
