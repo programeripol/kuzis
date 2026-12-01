@@ -344,6 +344,38 @@
     else nav.insertBefore(w, links[1] || null);
   }
 
+  /* Aplikacije: besplatni alati (QR Atelje...). Umece se ispred Bloga. */
+  function navAplikacije() {
+    var nav = document.querySelector('.kz-nav') || document.querySelector('header.site-header nav') || document.querySelector('header nav');
+    if (!nav || nav.querySelector('.kz-nav-apps')) return;
+    var links = nav.querySelectorAll('a');
+    var model = null, blog = null, cta = null;
+    for (var i = 0; i < links.length; i++) {
+      var hh = (links[i].getAttribute('href') || '').replace(/\.html$/, '').replace(/\/$/, '');
+      if (hh === '/aplikacije') return;
+      if (links[i].classList.contains('kz-nav-cta') || links[i].classList.contains('cta')) { cta = links[i]; continue; }
+      model = links[i];
+      if (hh === '/blog') blog = links[i];
+    }
+    if (!model) return;
+    var a = model.cloneNode(false);
+    a.className = ((model.className || '') + ' kz-nav-apps').trim();
+    a.classList.remove('active');
+    a.removeAttribute('aria-current');
+    a.setAttribute('href', '/aplikacije');
+    a.style.color = 'rgba(23,18,15,.72)';
+    a.style.fontWeight = '500';
+    a.textContent = 'Aplikacije';
+    if ((location.pathname || '').replace(/\.html$/, '').indexOf('/aplikacije') === 0) {
+      a.classList.add('active');
+      a.style.color = '';
+    }
+    var ref = blog || cta;
+    if (ref && ref.parentNode === nav) nav.insertBefore(a, ref);
+    else if (ref && ref.parentNode) ref.parentNode.insertBefore(a, ref);
+    else nav.appendChild(a);
+  }
+
   function footerExtra() {
     var f = document.querySelector('footer');
     if (!f || f.querySelector('.kz-f-web')) return;
@@ -891,14 +923,14 @@
   }
 
   window.kzOpenNewsletter = function () { popup(true); };
-  function init() { footerForm(); legalLinks(); footerExtra(); navExtra(); navWebinari(); navActive(); homeCards(); arm(); }
+  function init() { footerForm(); legalLinks(); footerExtra(); navExtra(); navWebinari(); navAplikacije(); navActive(); homeCards(); arm(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
-  window.addEventListener('load', function () { footerForm(); legalLinks(); footerExtra(); navExtra(); navWebinari(); navActive(); homeCards(); });
+  window.addEventListener('load', function () { footerForm(); legalLinks(); footerExtra(); navExtra(); navWebinari(); navAplikacije(); navActive(); homeCards(); });
   /* Template runtime zna prerenderati footer nakon nasih poziva - guard je
      data-kz-footer atribut na <footer>, pa ponovni pozivi nisu skupi. */
-  function kzFooterAll() { footerForm(); legalLinks(); footerExtra(); navExtra(); navWebinari(); navActive(); homeCards(); }
-  try { new MutationObserver(function () { navExtra(); navWebinari(); navActive(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
+  function kzFooterAll() { footerForm(); legalLinks(); footerExtra(); navExtra(); navWebinari(); navAplikacije(); navActive(); homeCards(); }
+  try { new MutationObserver(function () { navExtra(); navWebinari(); navAplikacije(); navActive(); }).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {}
   setTimeout(kzFooterAll, 1200);
   setTimeout(kzFooterAll, 3000);
   setTimeout(kzFooterAll, 6000);
