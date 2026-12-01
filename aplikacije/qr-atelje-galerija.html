@@ -52,7 +52,7 @@ body{background:#FFFCF2;color:#171412;font-family:Inter,system-ui,sans-serif;-we
 .x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:3px solid #171412;background:#fff;font-size:20px;font-weight:700;line-height:1;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (max-width:520px){.top img{width:88px}.pill{font-size:13px;padding:6px 12px}.item .tag{font-size:13px}}
-.framed .top{display:none}.fullbtn{display:none;position:fixed;right:10px;bottom:10px;z-index:5;font:800 13px Inter,sans-serif;color:#171412;background:#fff;border:3px solid #171412;border-radius:999px;box-shadow:3px 3px 0 #171412;padding:6px 12px;text-decoration:none}.framed .fullbtn{display:inline-block}</style>
+.sheet .mk2{background:#fff}.framed .top{display:none}.fullbtn{display:none;position:fixed;right:10px;top:10px;z-index:5;font:800 13px Inter,sans-serif;color:#171412;background:#fff;border:3px solid #171412;border-radius:999px;box-shadow:3px 3px 0 #171412;padding:6px 12px;text-decoration:none}.framed .fullbtn{display:inline-block}</style>
 </head>
 <body><a class="fullbtn" href="/aplikacije/qr-atelje-galerija" target="_top">Cijeli zaslon</a><script>try{if(window.self!==window.top)document.body.classList.add("framed")}catch(e){document.body.classList.add("framed")}</script>
 <div class="ui top">
@@ -72,6 +72,7 @@ body{background:#FFFCF2;color:#171412;font-family:Inter,system-ui,sans-serif;-we
     <span class="tg" id="mTag"></span>
     <p id="mBio"></p>
     <a class="go" id="mGo" target="_blank" rel="noopener noreferrer">Otvori stranicu umjetnika</a>
+    <a class="go mk2" id="mMake" href="/aplikacije/qr-atelje#napravi" target="_top">Napravi svoj QR kod</a>
     <p class="note">Možeš i skenirati kod s drugog uređaja.</p>
   </div>
 </div>
@@ -215,5 +216,6 @@ window.addEventListener("resize",layout);
 layout();requestAnimationFrame(frame);
 })();
 </script>
+<script>(function(){var md=document.getElementById("modal");if(md&&window.MutationObserver)new MutationObserver(function(){try{parent.postMessage(md.classList.contains("open")?"kz-modal-open":"kz-modal-close",location.origin)}catch(x){}}).observe(md,{attributes:true,attributeFilter:["class"]});var m=document.getElementById("mMake");if(!m)return;m.addEventListener("click",function(e){if(document.body.classList.contains("framed")){e.preventDefault();try{parent.postMessage("kz-make",location.origin)}catch(x){m.target="_top";location.href=m.href}var c=document.getElementById("mClose");if(c)c.click()}})})();</script>
 </body>
 </html>
