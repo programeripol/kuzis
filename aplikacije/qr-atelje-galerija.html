@@ -24,7 +24,7 @@ body{background:#B9C4DE;color:#fff;font-family:Inter,system-ui,sans-serif;-webki
   will-change:transform;transform-style:preserve-3d;outline-offset:6px}
 .item .qr{display:block;width:100%;aspect-ratio:1;border:0;border-radius:18px;background:#fff;
   box-shadow:0 14px 40px rgba(30,40,80,.35);overflow:hidden;will-change:transform;transition:box-shadow .2s}
-.item .qr img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.13);pointer-events:none;-webkit-user-drag:none;user-select:none}
+.item .qr img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;user-select:none}
 .item .tag{display:inline-block;margin-top:12px;font-family:'Space Grotesk',Inter,sans-serif;font-weight:600;font-size:14px;line-height:1;color:#0D0B1E;
   border:0;border-radius:999px;padding:7px 13px;background:#C8FF4D;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none}
 .item:hover .qr{box-shadow:0 18px 46px rgba(30,40,80,.45)}.item:focus{outline:none}.item:focus-visible .qr{box-shadow:0 0 0 2px rgba(255,255,255,.5)}
@@ -56,12 +56,12 @@ body{background:#B9C4DE;color:#fff;font-family:Inter,system-ui,sans-serif;-webki
 .framed .fullbtn{display:inline-block}
 .framedbrand{display:none}.framed .framedbrand{display:inline-flex;position:fixed;left:12px;top:12px;z-index:5}
 .framed .top{display:none}
-.embed #stage{touch-action:pan-y}
+.embed #stage{touch-action:pan-y}.go #stage{cursor:pointer}
 @media(max-height:620px){.sheet{padding:12px 14px 14px}.sheet img{width:130px;margin-bottom:8px}.sheet h2{font-size:22px}.sheet .tg{margin:6px 0}.sheet p{font-size:14px;margin-bottom:8px}.sheet .go{padding:10px 14px;margin-bottom:8px}}
 @media (max-width:520px){.brand{font-size:17px}.pill{font-size:13px;padding:7px 12px}.item .tag{font-size:13px}}
 .item .tag{display:none!important}</style>
 </head>
-<body><script>try{if(window.self!==window.top)document.body.classList.add("framed")}catch(e){document.body.classList.add("framed")}if(/[?&]embed=1/.test(location.search))document.body.classList.add("embed")</script>
+<body><script>try{if(window.self!==window.top)document.body.classList.add("framed")}catch(e){document.body.classList.add("framed")}if(/[?&]embed=(1|go)/.test(location.search))document.body.classList.add("embed");if(/[?&]embed=go/.test(location.search))document.body.classList.add("go")</script>
 <div class="ui top">
   <a class="brand" href="/aplikacije/qr-atelje" target="_top"><i></i>QR Atelje</a>
   <a class="pill" href="/aplikacije/qr-atelje" target="_top">O alatu</a>
@@ -186,6 +186,7 @@ function endDrag(e){
   var wasTap=moved<8;stage.classList.remove("drag");
   var cx=e.clientX,cy=e.clientY;drag=null;
   if(performance.now()-last>120){vel.x=0;vel.y=0}
+  if(wasTap&&document.body.classList.contains("go")){try{parent.postMessage("kz-go",location.origin)}catch(x){}return}
   if(wasTap){
     var el=document.elementFromPoint(cx,cy);var b=el&&el.closest&&el.closest(".item");
     if(b){vel.x=0;vel.y=0;open(items[Array.prototype.indexOf.call(stage.querySelectorAll(".item"),b)].a,b)}
