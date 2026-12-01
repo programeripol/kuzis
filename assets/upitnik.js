@@ -218,9 +218,6 @@
       h('h2', { class: 'kzu-q', text: 'Kako ti je najlakše?' }),
       h('p', { class: 'kzu-hint', text: 'Pitanja se prilagođavaju tvojim odgovorima, pa ne dobiješ ona koja te se ne tiču.' }),
       h('div', { class: 'kzu-mode' }, [
-        h('button', { type: 'button', onclick: function () { start('poruka'); } }, [
-          h('b', { text: 'Samo poruka' }), h('span', { text: 'Ime, e-mail i pitanje. Pola minute.' })
-        ]),
         h('button', { type: 'button', onclick: function () { start('kratko'); } }, [
           h('b', { text: 'Kratki upit' }), h('span', { text: 'Pet pitanja, oko minutu. Dovoljno da ti se javimo.' })
         ]),
