@@ -20,6 +20,7 @@ body{background:#B9C4DE;color:#fff;font-family:Inter,system-ui,sans-serif;-webki
   background-size:1800px auto;background-position:0 0}
 #stage.drag{cursor:grabbing}
 body.embed #stage{background-size:620px auto}
+@media(max-width:700px){#stage{background-size:640px auto}body.embed #stage{background-size:620px auto}}
 body.embed .item .qr{box-shadow:0 6px 18px rgba(30,40,80,.35)}
 #stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(40,50,90,0) 45%,rgba(40,50,90,.28) 100%);pointer-events:none;z-index:900}
 .item{position:absolute;left:0;top:0;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:center;
@@ -110,7 +111,9 @@ var vw=0,vh=0,base=150,W=0,H=0;
 var cam={x:0,y:0},vel={x:0,y:0};
 var items=[];
 function rnd(i,k){var s=Math.sin(i*127.1+k*311.7)*43758.5453;return s-Math.floor(s)}
-ARTISTS.forEach(function(a,i){
+var NARROW=window.innerWidth<700&&!/[?&]embed=/.test(location.search);
+var LIST=NARROW?ARTISTS.concat(ARTISTS):ARTISTS,ROWS=Math.ceil(LIST.length/5);
+LIST.forEach(function(a,i){
   var el=document.createElement("button");
   el.className="item";el.type="button";
   el.setAttribute("aria-label","Otvori: "+a.name);
@@ -124,14 +127,14 @@ ARTISTS.forEach(function(a,i){
   var d=0.8+rnd(i,1)*0.45;
   items.push({a:a,el:el,qr:qr,col:col,row:row,
     u:(col+(row%2?0.5:0)+(rnd(i,2)-0.5)*0.35)/5,
-    v:(row+0.5+(rnd(i,3)-0.5)*0.35)/3,
+    v:(row+0.5+(rnd(i,3)-0.5)*0.35)/ROWS,
     d:d,spin:(rnd(i,4)*10+7)*(i%2?1:-1),ph:rnd(i,5)*6.28,tx:0,ty:0,x:0,y:0});
 });
 function layout(){
   vw=window.innerWidth;vh=window.innerHeight;
-  base=Math.max(document.body.classList.contains("embed")?54:112,Math.min(190,Math.min(vw,vh)*0.27));
-  var cw=base*2.45,ch=base*2.55;
-  W=Math.max(5*cw,vw+base*2.4);H=Math.max(3*ch,vh+base*2.6);
+  base=Math.max(document.body.classList.contains("embed")?54:(vw<700?88:112),Math.min(190,Math.min(vw,vh)*0.27));
+  var cw=base*(NARROW?1.8:2.45),ch=base*(NARROW?1.9:2.55);
+  W=Math.max(5*cw,vw+base*2.4);H=Math.max(ROWS*ch,vh+base*2.6);
   items.forEach(function(it){it.el.style.width=base+"px"});
 }
 function mod(a,n){return((a%n)+n)%n}
