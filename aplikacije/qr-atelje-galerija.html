@@ -62,13 +62,9 @@ body{background:#0D0B1E;color:#fff;font-family:Inter,system-ui,sans-serif;-webki
 <body><a class="brand framedbrand" href="/aplikacije/qr-atelje" target="_top"><i></i>QR Atelje</a><a class="fullbtn" href="/aplikacije/qr-atelje-galerija" target="_top">Cijeli zaslon</a><script>try{if(window.self!==window.top)document.body.classList.add("framed")}catch(e){document.body.classList.add("framed")}</script>
 <div class="ui top">
   <a class="brand" href="/aplikacije/qr-atelje" target="_top"><i></i>QR Atelje</a>
-  <a class="pill" href="/aplikacije/qr-atelje#napravi" target="_top">Napravi svoj</a>
+  <a class="pill" href="/aplikacije/qr-atelje" target="_top">O alatu</a>
 </div>
 <main id="stage" aria-label="Lebdeći QR kodovi umjetnika"></main>
-<div class="title">
-  <h1>Skeniraj i upoznaj umjetnike</h1>
-  <p id="hint">Povuci u bilo kojem smjeru, skroliraj ili klikni na kod</p>
-</div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
   <div class="sheet">
     <button class="x" id="mClose" aria-label="Zatvori">&times;</button>
@@ -102,7 +98,7 @@ var ARTISTS=[
  {id:"vedran-klemens",name:"Vedran Klemens",tag:"Zagreb",url:"https://www.instagram.com/klemensovo/",bio:"Slobodni ilustrator iz Zagreba.",c:"#FFD048",ph:1},
  {id:"iz-ptica",name:"Iz Ptica",tag:"Zagreb",url:"https://www.izptica.com/",bio:"Slobodna ilustratorica iz Zagreba, uglavnom slikovnice za djecu.",c:"#CBECFF",ph:1}
 ];
-var stage=document.getElementById("stage"),hint=document.getElementById("hint");
+var stage=document.getElementById("stage"),hint=document.getElementById("hint")||{classList:{add:function(){}}};
 var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var vw=0,vh=0,base=150,W=0,H=0;
 var cam={x:0,y:0},vel={x:0,y:0};
