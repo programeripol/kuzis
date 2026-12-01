@@ -216,3 +216,8 @@ html body div[style*="overflow-x: hidden"]{
 
 /* 29.11.2026: traka napretka čitanja sjedi na donjem rubu sticky navigacije (ispod nava, ne preko riječi). */
 .progress-bar{top:calc(var(--kz-header-h,74px) - 3px)!important;bottom:auto!important;height:3px!important;z-index:70!important}
+
+/* 1.12.2026: srednja crtica hamburgera potpuno nestaje kad je meni otvoren (inace su se vidjele tockice sa strana X-a). */
+@media (max-width:860px){
+  html body #kz-nav-toggle:checked ~ .kz-hamb span:nth-child(2){ opacity:0!important; transform:scaleX(0)!important; visibility:hidden!important; }
+}
