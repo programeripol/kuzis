@@ -207,6 +207,10 @@ details.opt summary{color:#1B1830}
 details p,details li{color:#2C2A48}
 .tagp{background:#fff;color:#1B1830;border:0}
 footer.mini{border-top:0;color:#2C2A48;padding-top:6px;padding-bottom:20px;gap:4px}
+body:not(.maker) footer.mini{position:fixed;left:0;right:0;bottom:0;z-index:4;max-width:none;margin:0;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 16px;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:rgba(233,238,250,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body:not(.maker) .galhero .mk{bottom:64px}
+body:not(.maker) .galhero .dn{bottom:70px}
+
 footer.mini .cr,footer.mini .by{color:#2C2A48}
 footer.mini .by img{filter:none;opacity:.8}
 @media(min-width:900px){
@@ -309,7 +313,7 @@ body:not(.maker) main{padding:0;height:0;overflow:visible}
 </div>
 </div>
 
-</main><footer class="mini"><a class="by" href="https://kuzis.hr/" rel="noopener"><span>Made by</span><img src="/assets/logo.png" alt="Kužiš" width="62" height="26"></a><a class="cr" href="https://proleksis.lzmk.hr/4136/" rel="noopener" target="_blank">Pozadina: slika Anina Lasta-Budor</a></footer><script>window.addEventListener("message",function(e){if(e.origin===location.origin&&(e.data==="kz-modal-open"||e.data==="kz-modal-close")){var k=document.querySelector(".galhero .dn");if(k)k.style.display=e.data==="kz-modal-open"?"none":"";}if(e.origin===location.origin&&e.data==="kz-make"){showMaker(true);}});function showMaker(on){document.body.classList.toggle("maker",on);if(on){if(location.hash!=="#napravi")history.pushState(null,"","#napravi");window.scrollTo(0,0);}else{if(location.hash)history.pushState(null,"",location.pathname);window.scrollTo(0,0);}}function sync(){document.body.classList.toggle("maker",location.hash==="#napravi");}sync();window.addEventListener("popstate",sync);window.addEventListener("hashchange",sync);document.getElementById("mkX").addEventListener("click",function(){showMaker(false)});</script><script src="/assets/js/qrcode.min.js"></script><script src="/assets/js/jsqr.min.js"></script><script>(function(){
+</main><footer class="mini"><a class="by" href="https://kuzis.hr/" rel="noopener"><span>Made by</span><img src="/assets/logo.png" alt="Kužiš" width="62" height="26"></a><a class="cr" href="https://proleksis.lzmk.hr/4136/" rel="noopener" target="_blank">Pozadina: slika Anina Lasta-Budor</a></footer><script>window.addEventListener("message",function(e){if(e.origin===location.origin&&(e.data==="kz-modal-open"||e.data==="kz-modal-close")){var k=document.querySelector(".galhero .dn");if(k)k.style.display=e.data==="kz-modal-open"?"none":"";var ft=document.querySelector("footer.mini");if(ft&&!document.body.classList.contains("maker"))ft.style.visibility=e.data==="kz-modal-open"?"hidden":"";}if(e.origin===location.origin&&e.data==="kz-make"){showMaker(true);}});function showMaker(on){document.body.classList.toggle("maker",on);if(on){if(location.hash!=="#napravi")history.pushState(null,"","#napravi");window.scrollTo(0,0);}else{if(location.hash)history.pushState(null,"",location.pathname);window.scrollTo(0,0);}}function sync(){document.body.classList.toggle("maker",location.hash==="#napravi");}sync();window.addEventListener("popstate",sync);window.addEventListener("hashchange",sync);document.getElementById("mkX").addEventListener("click",function(){showMaker(false)});</script><script src="/assets/js/qrcode.min.js"></script><script src="/assets/js/jsqr.min.js"></script><script>(function(){
 "use strict";
 var $=function(i){return document.getElementById(i)};
 var cv=$("qCanvas"),ctx=cv.getContext("2d",{willReadFrequently:true});
