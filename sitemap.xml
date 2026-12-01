@@ -602,4 +602,11 @@
 <priority>0.6</priority>
 <image:image><image:loc>https://kuzis.hr/assets/claude-for-small-business-hrvatska.webp</image:loc><image:title>Claude for Small Business: što je i treba li ti u Hrvatskoj</image:title></image:image>
 </url>
+<url>
+<loc>https://kuzis.hr/blog/canva-qr-kodovi-vrste-art</loc>
+<lastmod>2026-12-01</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/canva-qr-kodovi-vrste-art.webp</image:loc><image:title>QR kod: tko ga je izmislio i kako ga napraviti u Canvi</image:title></image:image>
+</url>
 </urlset>
