@@ -56,10 +56,12 @@ body{background:#B9C4DE;color:#fff;font-family:Inter,system-ui,sans-serif;-webki
 .framed .fullbtn{display:inline-block}
 .framedbrand{display:none}.framed .framedbrand{display:inline-flex;position:fixed;left:12px;top:12px;z-index:5}
 .framed .top{display:none}
+.embed #stage{touch-action:pan-y}
+@media(max-height:620px){.sheet{padding:12px 14px 14px}.sheet img{width:130px;margin-bottom:8px}.sheet h2{font-size:22px}.sheet .tg{margin:6px 0}.sheet p{font-size:14px;margin-bottom:8px}.sheet .go{padding:10px 14px;margin-bottom:8px}}
 @media (max-width:520px){.brand{font-size:17px}.pill{font-size:13px;padding:7px 12px}.item .tag{font-size:13px}}
 .item .tag{display:none!important}</style>
 </head>
-<body><script>try{if(window.self!==window.top)document.body.classList.add("framed")}catch(e){document.body.classList.add("framed")}</script>
+<body><script>try{if(window.self!==window.top)document.body.classList.add("framed")}catch(e){document.body.classList.add("framed")}if(/[?&]embed=1/.test(location.search))document.body.classList.add("embed")</script>
 <div class="ui top">
   <a class="brand" href="/aplikacije/qr-atelje" target="_top"><i></i>QR Atelje</a>
   <a class="pill" href="/aplikacije/qr-atelje" target="_top">O alatu</a>
@@ -191,7 +193,7 @@ function endDrag(e){
 }
 stage.addEventListener("pointerup",endDrag);stage.addEventListener("pointercancel",endDrag);
 stage.addEventListener("pointerleave",function(){pointer.x=-9999;pointer.y=-9999});
-stage.addEventListener("wheel",function(e){e.preventDefault();touched();
+stage.addEventListener("wheel",function(e){if(document.body.classList.contains("embed"))return;e.preventDefault();touched();
   var m=e.deltaMode===1?32:1;vel.x+=e.deltaX*m*3;vel.y+=e.deltaY*m*3;cam.x+=e.deltaX*m*0.6;cam.y+=e.deltaY*m*0.6;
 },{passive:false});
 window.addEventListener("keydown",function(e){
