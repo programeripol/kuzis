@@ -89,22 +89,25 @@ ul.cl li{margin-bottom:6px}
 .app h3{font-size:28px;margin:46px 0 6px;max-width:80%}
 .app p{max-width:78%;font-size:15px}
 .app .go{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#171412;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
-.apps:has(.appw){grid-template-columns:minmax(0,760px)}
-.appw{padding:0;min-height:0}.appw:hover{transform:none;box-shadow:5px 5px 0 #171412}
-.appw .aw{aspect-ratio:16/9;max-height:70svh;background:#B9C4DE;border-bottom:3px solid #171412}
-.appw iframe{display:block;width:100%;height:100%;border:0}
-.appw .ab{padding:20px}.appw h3{margin:10px 0 6px;max-width:none}.appw p{max-width:none;margin-bottom:14px}
+.apps:has(.win){grid-template-columns:minmax(0,760px)}
+.win{background:#E3D2FE;border:3px solid #171412;border-radius:18px;box-shadow:5px 5px 0 #171412;overflow:hidden;text-align:left}
+.win .wf{aspect-ratio:16/9;max-height:70svh;background:#B9C4DE;border-bottom:3px solid #171412}
+.win iframe{display:block;width:100%;height:100%;border:0}
+.win .wt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;text-decoration:none;color:#171412}
+.win .wt .mono{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.win .wt .tn{display:block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1.15;margin-top:4px}
+.win .wt .td{display:block;font-size:15px;line-height:1.4;font-weight:500;margin-top:4px;opacity:.85}
+.win .wt .go{flex:none;width:46px;height:46px;border-radius:50%;background:#171412;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.win .wt:hover .go,.win .wt:focus-visible .go{background:#FFD048;color:#171412}
 .app img{position:absolute;right:14px;bottom:14px;width:88px;height:88px;border:3px solid #171412;border-radius:12px;background:#fff}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Aplikacije", "url": "https://kuzis.hr/aplikacije", "description": "Besplatne web aplikacije Kužiša koje rade u pregledniku, bez računa. Za sada: QR Atelje, alat koji od tvoje slike radi QR kod koji se skenira.", "inLanguage": "hr", "hasPart": [{"@type": "WebApplication", "name": "QR Atelje", "url": "https://kuzis.hr/aplikacije/qr-atelje"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kužiš", "item": "https://kuzis.hr/"}, {"@type": "ListItem", "position": 2, "name": "Aplikacije", "item": "https://kuzis.hr/aplikacije"}]}</script></head><body><header class="hd"><a class="lg" href="/" aria-label="Kužiš, početna stranica"><img src="/assets/logo.png" alt="Kužiš logo" width="104" height="44"></a><input type="checkbox" id="nt"><label for="nt" class="hb" aria-label="Izbornik"><span></span><span></span><span></span></label><nav class="nv" aria-label="Glavni izbornik"><a href="/">Početna</a><a href="/edukacije">Edukacije</a><a href="/webinari">Webinari</a><a href="/za-tvrtke">Za tvrtke</a><a href="/mentorstvo">Mentorstvo</a><a href="/izrada-web-stranica">Web stranice</a><a href="/o-nama">O nama</a><a href="/aplikacije" class="on" aria-current="page">Aplikacije</a><a href="/blog">Blog</a><a href="/kontakt" class="cta">Pošaljite upit</a></nav></header><main>
 <span class="tagp">Besplatno</span>
 <h1>Aplikacije</h1>
 <p class="lead">Mali besplatni alati koji rade u pregledniku, bez računa i bez instalacije. Napravljeni da ti uštede vrijeme kad radiš dizajn, objave i materijale.</p>
-<div class="apps">
- <div class="app appw">
-  <div class="aw"><iframe src="/aplikacije/qr-atelje-galerija?embed=1" title="Galerija lebdećih QR kodova umjetnika" loading="lazy"></iframe></div>
-  <div class="ab"><span class="mono">Aplikacija</span><h3>QR Atelje</h3><p>QR kod može biti art. Napravi svoj art QR kod besplatno.</p><a class="btn" href="/aplikacije/qr-atelje">Otvori QR Atelje</a></div>
- </div>
-</div>
+<div class="apps"><div class="win">
+ <div class="wf"><iframe src="/aplikacije/qr-atelje-galerija?embed=go" title="Galerija lebdećih QR kodova umjetnika" loading="lazy"></iframe></div>
+ <a class="wt" href="/aplikacije/qr-atelje"><span><span class="mono">Aplikacija</span><span class="tn">QR Atelje</span><span class="td">QR kod može biti art. Napravi svoj art QR kod besplatno.</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
+</div></div>
 <h2>Koje aplikacije dolaze?</h2>
 <p class="lead">Za sada je tu QR Atelje. Nove alate dodajemo kad ih sami zatrebamo za posao, a javit ćemo ih u newsletteru i na Instagramu.</p>
 </main><footer style="padding:64px 24px 32px;background:#171412;border-top:1px solid rgba(255,255,255,.1)">
