@@ -44,6 +44,14 @@ h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1
 .tool .go{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;background:#171412;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
 .tool .go.soon{background:#FFD048;color:#171412;width:auto;height:auto;border-radius:999px;border:2px solid #171412;padding:3px 10px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;font-weight:800}
 .tool:hover,.tool:focus-visible{transform:translate(2px,2px);box-shadow:2px 2px 0 #171412}.tool svg.qrd{position:absolute;right:14px;bottom:14px;width:74px;height:74px}
+.win{background:#E3D2FE;border:3px solid #171412;border-radius:16px;box-shadow:4px 4px 0 #171412;margin-bottom:16px;overflow:hidden;text-align:left}
+.win .wf{height:420px;background:#B9C4DE;border-bottom:3px solid #171412}
+.win iframe{display:block;width:100%;height:100%;border:0}
+.win .wt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;text-decoration:none;color:#171412}
+.win .wt .mono{display:block;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.win .wt .tn{display:block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:21px;line-height:1.15;margin-top:4px}
+.win .wt .go{flex:none;width:42px;height:42px;border-radius:50%;background:#171412;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.win .wt:hover .go,.win .wt:focus-visible .go{background:#FFD048;color:#171412}
 .foot{margin-top:26px;font-size:14px;opacity:.7}
 .foot a{color:#171412}
 </style>
@@ -59,13 +67,10 @@ h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1
     <small>Animirani carousel u Canvi, 40 minuta. Termin uskoro.</small>
   </a>
 
-  <a class="tool" href="/aplikacije/qr-atelje">
-    <span class="mono">Besplatni alat</span>
-    <span class="go" aria-hidden="true">&rarr;</span>
-    <div class="tn">QR Atelje: QR kod od tvoje slike</div>
-    <div class="td">Napravi QR kod koji izgleda kao tvoj, a ne kao svi ostali. Besplatno, u pregledniku.</div>
-    <svg class="qrd" viewBox="0 0 76 76" aria-hidden="true"><rect x="0" y="0" width="76" height="76" rx="10" fill="#FFD048" stroke="#171412" stroke-width="3"/><g fill="#171412"><rect x="3" y="3" width="9" height="9" rx="3"/><rect x="13" y="3" width="9" height="9" rx="3"/><rect x="23" y="3" width="9" height="9" rx="3"/><rect x="43" y="3" width="9" height="9" rx="3"/><rect x="53" y="3" width="9" height="9" rx="3"/><rect x="63" y="3" width="9" height="9" rx="3"/><rect x="3" y="13" width="9" height="9" rx="3"/><rect x="23" y="13" width="9" height="9" rx="3"/><rect x="43" y="13" width="9" height="9" rx="3"/><rect x="63" y="13" width="9" height="9" rx="3"/><rect x="3" y="23" width="9" height="9" rx="3"/><rect x="13" y="23" width="9" height="9" rx="3"/><rect x="23" y="23" width="9" height="9" rx="3"/><rect x="43" y="23" width="9" height="9" rx="3"/><rect x="53" y="23" width="9" height="9" rx="3"/><rect x="63" y="23" width="9" height="9" rx="3"/><rect x="33" y="33" width="9" height="9" rx="3"/><rect x="3" y="43" width="9" height="9" rx="3"/><rect x="13" y="43" width="9" height="9" rx="3"/><rect x="33" y="43" width="9" height="9" rx="3"/><rect x="43" y="43" width="9" height="9" rx="3"/><rect x="63" y="43" width="9" height="9" rx="3"/><rect x="13" y="53" width="9" height="9" rx="3"/><rect x="23" y="53" width="9" height="9" rx="3"/><rect x="53" y="53" width="9" height="9" rx="3"/><rect x="3" y="63" width="9" height="9" rx="3"/><rect x="23" y="63" width="9" height="9" rx="3"/><rect x="43" y="63" width="9" height="9" rx="3"/><rect x="53" y="63" width="9" height="9" rx="3"/><rect x="63" y="63" width="9" height="9" rx="3"/></g></svg>
-  </a>
+  <div class="win">
+    <div class="wf"><iframe src="/aplikacije/qr-atelje-galerija?embed=1" title="Galerija lebdećih QR kodova umjetnika" loading="lazy"></iframe></div>
+    <a class="wt" href="/aplikacije/qr-atelje"><span><span class="mono">Besplatni alat</span><span class="tn">QR Atelje: QR kod od tvoje slike</span></span><span class="go" aria-hidden="true">&rarr;</span></a>
+  </div>
 
   <a class="btn g" href="/edukacije">
     Sve edukacije
@@ -142,5 +147,6 @@ h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1
 
   <p class="foot"><a href="/">kuzis.hr</a></p>
 </main>
+<script>window.addEventListener("message",function(e){if(e.origin===location.origin&&e.data==="kz-make")location.href="/aplikacije/qr-atelje#napravi"});</script>
 </body>
 </html>

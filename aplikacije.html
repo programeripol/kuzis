@@ -89,13 +89,21 @@ ul.cl li{margin-bottom:6px}
 .app h3{font-size:28px;margin:46px 0 6px;max-width:80%}
 .app p{max-width:78%;font-size:15px}
 .app .go{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#171412;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.apps:has(.appw){grid-template-columns:minmax(0,760px)}
+.appw{padding:0;min-height:0}.appw:hover{transform:none;box-shadow:5px 5px 0 #171412}
+.appw .aw{height:min(520px,70svh);background:#B9C4DE;border-bottom:3px solid #171412}
+.appw iframe{display:block;width:100%;height:100%;border:0}
+.appw .ab{padding:20px}.appw h3{margin:10px 0 6px;max-width:none}.appw p{max-width:none;margin-bottom:14px}
 .app img{position:absolute;right:14px;bottom:14px;width:88px;height:88px;border:3px solid #171412;border-radius:12px;background:#fff}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Aplikacije", "url": "https://kuzis.hr/aplikacije", "description": "Besplatne web aplikacije Kužiša koje rade u pregledniku, bez računa. Za sada: QR Atelje, alat koji od tvoje slike radi QR kod koji se skenira.", "inLanguage": "hr", "hasPart": [{"@type": "WebApplication", "name": "QR Atelje", "url": "https://kuzis.hr/aplikacije/qr-atelje"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kužiš", "item": "https://kuzis.hr/"}, {"@type": "ListItem", "position": 2, "name": "Aplikacije", "item": "https://kuzis.hr/aplikacije"}]}</script></head><body><header class="hd"><a class="lg" href="/" aria-label="Kužiš, početna stranica"><img src="/assets/logo.png" alt="Kužiš logo" width="104" height="44"></a><input type="checkbox" id="nt"><label for="nt" class="hb" aria-label="Izbornik"><span></span><span></span><span></span></label><nav class="nv" aria-label="Glavni izbornik"><a href="/">Početna</a><a href="/edukacije">Edukacije</a><a href="/webinari">Webinari</a><a href="/za-tvrtke">Za tvrtke</a><a href="/mentorstvo">Mentorstvo</a><a href="/izrada-web-stranica">Web stranice</a><a href="/o-nama">O nama</a><a href="/aplikacije" class="on" aria-current="page">Aplikacije</a><a href="/blog">Blog</a><a href="/kontakt" class="cta">Pošaljite upit</a></nav></header><main>
 <span class="tagp">Besplatno</span>
 <h1>Aplikacije</h1>
 <p class="lead">Mali besplatni alati koji rade u pregledniku, bez računa i bez instalacije. Napravljeni da ti uštede vrijeme kad radiš dizajn, objave i materijale.</p>
 <div class="apps">
- <a class="app" href="/aplikacije/qr-atelje"><span class="mono">Besplatni alat</span><span class="go" aria-hidden="true">&#8599;</span><h3>QR Atelje</h3><p>Napravi QR kod od svoje slike i pogledaj lebdeću galeriju umjetnika.</p><img src="/assets/qr/zombijana-1.webp" alt="" width="88" height="88" loading="lazy"></a>
+ <div class="app appw">
+  <div class="aw"><iframe src="/aplikacije/qr-atelje-galerija?embed=1" title="Galerija lebdećih QR kodova umjetnika" loading="lazy"></iframe></div>
+  <div class="ab"><span class="mono">Besplatni alat</span><h3>QR Atelje</h3><p>Napravi QR kod od svoje slike i pogledaj lebdeću galeriju umjetnika. Povuci kodove po nebu.</p><a class="btn" href="/aplikacije/qr-atelje">Otvori QR Atelje</a></div>
+ </div>
 </div>
 <h2>Koje aplikacije dolaze?</h2>
 <p class="lead">Za sada je tu QR Atelje. Nove alate dodajemo kad ih sami zatrebamo za posao, a javit ćemo ih u newsletteru i na Instagramu.</p>
@@ -139,4 +147,4 @@ ul.cl li{margin-bottom:6px}
 <a href="#" style="text-decoration:none;color:inherit;transition:color .2s ease" class="fh">Privatnost</a>
 </span>
 </div>
-</footer><script src="/assets/nav-behavior.js" defer></script></body></html>
+</footer><script>window.addEventListener("message",function(e){if(e.origin===location.origin&&e.data==="kz-make")location.href="/aplikacije/qr-atelje#napravi"});</script><script src="/assets/nav-behavior.js" defer></script></body></html>
