@@ -223,10 +223,10 @@ article.post-body ol { margin:0 0 18px; padding-left:22px; font:400 16px/1.85 In
       <p>Prije QR koda koristio se obični linearni barkod, one okomite crtice na proizvodima. U njega stane samo dvadesetak slova i brojki, mora se poravnati sa skenerom i ne zna zapisati japanske znakove. Tvornicama autodijelova to nije bilo dovoljno. Trebao im je kod koji stane više podataka, uključujući japanske znakove, i koji se čita brzo čak i kad je prljav ili iskrivljen.</p>
       <p>Hara je projekt započeo s jednim kolegom i radio na njemu oko godinu i pol. Rezultat iz 1994. mogao je zapisati oko 7000 znamenki i japanske znakove, a čitao se više od deset puta brže od drugih kodova. Denso je velika japanska tvrtka koja proizvodi dijelove za automobile i dio je Toyotine grupe. Denso Wave bio je njezin odjel koji je pravio čitače barkodova.</p>
       <p>Tvornički skeneri bili su jedini koji su QR kod čitali sve do 2002. Tada je u Japanu izašao prvi mobitel s kamerom koji ga je znao pročitati. Većina ljudi kod nas počela ga je skenirati običnom kamerom tek 2017., kad je Apple to ugradio u kameru na iPhoneu.</p>
-      <p>Za uzorak koda Hara kaže da mu je ideja došla uz Go. To je stara japanska igra u kojoj dvoje igrača slaže crne i bijele kamenčiće na ploču s mrežom crta. Na takvoj ploči na svakom se sjecištu jasno vidi je li tamo kamenčić ili nije. Taj ga je pogled naveo na zamisao da se podaci zapišu kao mreža sitnih polja, a svako je ili crno ili bijelo.</p>
-      <figure class="qr-fig"><img src="/assets/qr-go-ploca.webp" alt="Go ploča s crnim i bijelim kamenčićima pored dijela QR koda: u obje mreže svako mjesto ima svoju boju" width="1600" height="900" loading="lazy"><figcaption>Na Go ploči kamenčić stoji na točno određenom sjecištu. U QR kodu svako polje u mreži ima svoje mjesto i svoju boju.</figcaption></figure>
+      <p>Za uzorak koda Hara kaže da mu je ideja došla uz Go. To je stara japanska igra u kojoj dvoje igrača slaže crne i bijele kamenčiće na ploču s mrežom crta. Na takvoj ploči na svakom se sjecištu jasno vidi je li tamo kamenčić ili nije. Taj ga je pogled naveo na zamisao da se podaci zapišu kao mreža sitnih kvadrata, a svaki je ili crn ili bijel. Stručni naziv za jedan takav kvadrat je modul.</p>
+      <figure class="qr-fig"><img src="/assets/qr-go-ploca.webp" alt="Go ploča s crnim i bijelim kamenčićima pored dijela QR koda: u obje mreže svako mjesto ima svoju boju" width="1600" height="900" loading="lazy"><figcaption>Na Go ploči kamenčić stoji na točno određenom sjecištu. U QR kodu svaki modul u mreži ima svoje mjesto i svoju boju.</figcaption></figure>
       <p>Drugi detalj je još bolji. Tri velika kvadrata u kutovima zovu se tražila. Preko njih kamera zna gdje kod počinje i kako je okrenut. Kad kroz sredinu tražila povučeš crtu, uvijek dobiješ isti ritam: malo crno, malo bijelo, široko crno, malo bijelo, malo crno. Zapisano brojevima, to je 1:1:3:1:1. Tim je odabrao baš taj ritam jer se na plakatima i ambalaži rijetko pojavi slučajno. Zato kamera tražilo gotovo nikad ne pobrka s nečim drugim. I zato što je ritam isti u svakom smjeru, kod možeš skenirati koso, pa čak i naopako.</p>
-      <figure class="qr-fig"><img src="/assets/qr-trazilo-omjer.webp" alt="QR kod s označena tri tražila i crta kroz sredinu jednog tražila koja pokazuje ritam crno 1, bijelo 1, crno 3, bijelo 1, crno 1" width="1600" height="860" loading="lazy"><figcaption>Crta kroz sredinu tražila uvijek siječe isti ritam polja.</figcaption></figure>
+      <figure class="qr-fig"><img src="/assets/qr-trazilo-omjer.webp" alt="QR kod s označena tri tražila i crta kroz sredinu jednog tražila koja pokazuje ritam crno 1, bijelo 1, crno 3, bijelo 1, crno 1" width="1600" height="860" loading="lazy"><figcaption>Crta kroz sredinu tražila uvijek siječe isti ritam modula.</figcaption></figure>
       <p>I još jedna odluka koja ga je proširila svijetom. Denso Wave zadržao je patent na QR kod, ali ga ne koristi za naplatu, a specifikacije je objavio. Zato QR kod smije izraditi i koristiti svatko, besplatno.</p>
       <div class="section-head">
         <span class="section-num">02</span>
@@ -234,15 +234,15 @@ article.post-body ol { margin:0 0 18px; padding-left:22px; font:400 16px/1.85 In
       </div>
       <ul>
         <li><strong>Ime znači "brzi odgovor".</strong> QR je kratica od engleskog "Quick Response". Tako su ga nazvali Masahiro Hara i njegov tim u tvrtki Denso Wave, jer im je najvažnije bilo da se kod čita što brže.</li>
-        <li><strong>Postoji 40 veličina.</strong> QR kod je mreža sitnih crnih i bijelih polja. Najmanji ima 21 x 21 polja, najveći 177 x 177. Što je sadržaj duži, treba više polja, pa su ona sitnija i kod se teže čita s udaljenosti.</li>
+        <li><strong>Postoji 40 veličina.</strong> QR kod je mreža sitnih crnih i bijelih modula, a modul je jedan takav sitni kvadrat. Najmanji ima 21 x 21 modula, najveći 177 x 177. Što je sadržaj duži, treba više modula, pa su oni sitniji i kod se teže čita s udaljenosti.</li>
       </ul>
-      <figure class="qr-fig"><img src="/assets/qr-velicine.webp" alt="Najmanji QR kod od 21 x 21 polja pored najvećeg od 177 x 177 polja" width="1600" height="1000" loading="lazy"><figcaption>Najmanji i najveći QR kod, isti prostor na papiru.</figcaption></figure>
+      <figure class="qr-fig"><img src="/assets/qr-velicine.webp" alt="Najmanji QR kod od 21 x 21 modula pored najvećeg od 177 x 177 modula" width="1600" height="1000" loading="lazy"><figcaption>Najmanji i najveći QR kod, isti prostor na papiru.</figcaption></figure>
       <ul>
         <li><strong>Stane puno.</strong> U najveći kod stane do 7089 brojeva ili oko 2950 znakova običnog teksta. Za jedan link ti ne treba ni približno toliko.</li>
         <li><strong>Kod radi i kad je djelomično oštećen.</strong> U njega je ugrađen rezervni zapis, kao kad u rečenici fale slova, a ti je ipak pročitaš. Postoje četiri razine zaštite: L podnosi oko 7 % oštećenja, M oko 15 %, Q oko 25 % i H oko 30 %. Zato na kod možeš staviti logo u sredinu i zato rade art kodovi.</li>
-        <li><strong>Prazan rub nije dekoracija.</strong> Oko koda mora ostati prazan bijeli okvir širine četiri polja. Zove se tiha zona. Ako kod zalijepiš uz rub ambalaže ili ga stisneš uz tekst, kamera ne zna gdje kod počinje.</li>
+        <li><strong>Prazan rub nije dekoracija.</strong> Oko koda mora ostati prazan bijeli okvir širine četiri modula. Zove se tiha zona. Ako kod zalijepiš uz rub ambalaže ili ga stisneš uz tekst, kamera ne zna gdje kod počinje.</li>
       </ul>
-      <figure class="qr-fig"><img src="/assets/qr-tiha-zona.webp" alt="Dva QR koda: lijevi s praznim okvirom od četiri polja i desni zalijepljen uz tamni rub" width="1600" height="1000" loading="lazy"><figcaption>Lijevo kod ima tihu zonu. Desno je zalijepljen uz rub i kamera ga može promašiti.</figcaption></figure>
+      <figure class="qr-fig"><img src="/assets/qr-tiha-zona.webp" alt="Dva QR koda: lijevi s praznim okvirom od četiri modula i desni zalijepljen uz tamni rub" width="1600" height="1000" loading="lazy"><figcaption>Lijevo kod ima tihu zonu. Desno je zalijepljen uz rub i kamera ga može promašiti.</figcaption></figure>
       <ul>
         <li><strong>Ne mora biti kvadrat.</strong> Od 2022. postoji i pravokutni QR kod, zove se rMQR. Širi je nego viši, pa stane tamo gdje kvadrat ne stane, na primjer na cijev, na naljepnicu na kabelu ili na usku etiketu.</li>
       </ul>
@@ -255,14 +255,14 @@ article.post-body ol { margin:0 0 18px; padding-left:22px; font:400 16px/1.85 In
       <p>Ako nešto dizajniraš oko koda, ovo su dijelovi koje ne smiješ dirati:</p>
       <ul>
         <li><strong>Tri tražila u kutovima</strong> govore kameri gdje je kod i kako je okrenut. Ne mijenjaj im omjer i ne stavljaj preko njih logo.</li>
-        <li><strong>Crtice između tražila</strong> (na slici plave) pomažu čitaču izmjeriti razmak između polja.</li>
+        <li><strong>Crtice između tražila</strong> (na slici plave) pomažu čitaču izmjeriti razmak između modula.</li>
         <li><strong>Pomoćno tražilo</strong> (manji kvadrat dolje desno, ima ga svaki kod veći od najmanjeg) ispravlja iskrivljenje kad je kod na zakrivljenoj površini.</li>
         <li><strong>Tiha zona</strong> je prazan rub. Ostavi ga uvijek, i na tamnoj podlozi.</li>
-        <li><strong>Kontrast.</strong> Tamna polja moraju biti jasno tamniji od pozadine. Svijetli kod na tamnoj podlozi neki stariji čitači uopće ne prepoznaju.</li>
+        <li><strong>Kontrast.</strong> Tamni moduli moraju biti jasno tamniji od pozadine. Svijetli kod na tamnoj podlozi neki stariji čitači uopće ne prepoznaju.</li>
         <li><strong>Veličina.</strong> Što je kod dalje od oka, veći mora biti. Za tisak provjeri s tiskarom veličinu prije velike narudžbe.</li>
       </ul>
-<figure class="qr-fig"><img src="/assets/qr-galerija.webp" alt="Isti link u četiri izgleda: običan, žuta podloga s okruglim poljima, s logom i preblijedo" width="1600" height="760" loading="lazy"><figcaption>Isti link u četiri izgleda.</figcaption></figure>
-      <p>Svi kodovi na slici vode na isti link. Običan crni je najpouzdaniji. Možeš ga obojati u brend boje i zaobliti polja, što pomaže da se uklopi u dizajn, ali kontrast mora ostati velik. Kod s logom u sredini radi zato što koristi razinu ispravljanja H, pa ga gradiš tako da logo zauzme najviše petinu širine. Preblijed kod (žuto na bijelom) može proći na jednom telefonu, a pasti na drugom ili na papiru koji malo sjaji.</p>
+<figure class="qr-fig"><img src="/assets/qr-galerija.webp" alt="Isti link u četiri izgleda: običan, žuta podloga s okruglim modulima, s logom i preblijedo" width="1600" height="760" loading="lazy"><figcaption>Isti link u četiri izgleda.</figcaption></figure>
+      <p>Svi kodovi na slici vode na isti link. Običan crni je najpouzdaniji. Možeš ga obojati u brend boje i zaobliti module, što pomaže da se uklopi u dizajn, ali kontrast mora ostati velik. Kod s logom u sredini radi zato što koristi razinu ispravljanja H, pa ga gradiš tako da logo zauzme najviše petinu širine. Preblijed kod (žuto na bijelom) može proći na jednom telefonu, a pasti na drugom ili na papiru koji malo sjaji.</p>
       <div class="section-head">
         <span class="section-num">04</span>
         <h2 id="koje-vrste-qr-kodova-postoje">Koje vrste QR kodova postoje?</h2>
@@ -274,7 +274,7 @@ article.post-body ol { margin:0 0 18px; padding-left:22px; font:400 16px/1.85 In
         <span class="section-num">05</span>
         <h2 id="sto-je-art-qr-kod">Što je art QR kod i kako je nastao?</h2>
       </div>
-      <p>Art QR kod izgleda kao slika (pejzaž, ilustracija, tekstura), a telefon ga i dalje čita. Počelo je u lipnju 2023., kad je korisnik Reddita pod imenom nhciao objavio niz kodova u stilu animea i tradicionalnih kineskih uzoraka koji su se stvarno skenirali. Napravljeni su alatom Stable Diffusion uz dodatak ControlNet, koji drži raspored polja dok umjetna inteligencija crta sliku oko njih. Cijela stvar radi zato što QR ima ugrađeno ispravljanje grešaka: slika "pojede" dio uzorka, a kod se ipak da pročitati.</p>
+      <p>Art QR kod izgleda kao slika (pejzaž, ilustracija, tekstura), a telefon ga i dalje čita. Počelo je u lipnju 2023., kad je korisnik Reddita pod imenom nhciao objavio niz kodova u stilu animea i tradicionalnih kineskih uzoraka koji su se stvarno skenirali. Napravljeni su alatom Stable Diffusion uz dodatak ControlNet, koji drži raspored modula dok umjetna inteligencija crta sliku oko njih. Cijela stvar radi zato što QR ima ugrađeno ispravljanje grešaka: slika "pojede" dio uzorka, a kod se ipak da pročitati.</p>
       <p>Cijena je pouzdanost. Što je slika slobodnija, veća je šansa da neki telefon ne prepozna kod. Zato svaki art kod testiraš prije tiska.</p>
       <div class="section-head">
         <span class="section-num">06</span>
@@ -315,7 +315,7 @@ article.post-body ol { margin:0 0 18px; padding-left:22px; font:400 16px/1.85 In
         <span class="section-num">09</span>
         <h2 id="ukratko">Ukratko</h2>
       </div>
-      <p>QR kod je izmišljen da bi stroj bez muke prepoznao dio u tvornici, a ostao je jer je besplatan i otporan na greške. Za tvoj posao pravila su jednostavna: dinamički kod za sve što se tiska, velik kontrast, prazan rub i test na više telefona. Ako ti treba pomoć da to složiš u dizajn za plakat, ponudu ili vizitku, pogledaj <a href="/edukacije">Canva edukacije</a>, a za priču kako poruku učiniti jasnom i na plakatu pročitaj <a href="/blog/canva-kampanje-aktivizam">Canva za udruge i kampanje</a>.</p>
+      <p>QR kod je izmišljen da bi stroj bez muke prepoznao dio u tvornici, a ostao je jer je besplatan i otporan na greške. Za tvoj posao pravila su jednostavna: dinamički kod za sve što se tiska, velik kontrast, prazan rub i test na više telefona. Ako ti treba pomoć da to složiš u dizajn za plakat, ponudu ili vizitku, pogledaj <a href="/edukacije">Canva edukacije</a>, a za priču kako poruku učiniti jasnom i na plakatu pročitaj <a href="/blog/canva-za-udruge-besplatna-za-neprofitne-organizacije">Canva za udruge i kampanje</a>.</p>
       <div class="tip-box"><p>Izvori (provjereno 1. 12. 2026.): Japanski ured za patente; Masahiro Hara, Synthesiology 2019.; NEC, opis nagrade timu QR koda; Adweek, Decrypt i Digiday o Coinbaseovu oglasu; Marketing Dive, Adweek i Clio o Coca-Coli; Ars Technica i Anthony Fu o nhciao i ControlNetu.</p></div>
       <div class="faq-block" id="faq">
         <h2>Najčešća pitanja</h2>
