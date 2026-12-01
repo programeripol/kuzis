@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kužiš - QR galerija umjetnika</title>
+<meta name="description" content="Lebdeći QR kodovi umjetnika. Povuci, okreni i skeniraj ili klikni da upoznaš njihov rad.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://kuzis.hr/aplikacije/qr-atelje-galerija">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{background:#FFFCF2;color:#171412;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+#stage{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;perspective:1100px;
+  background-color:#FFFCF2;
+  background-image:radial-gradient(circle,#171412 1.4px,transparent 1.6px);
+  background-size:34px 34px;background-position:0 0}
+#stage.drag{cursor:grabbing}
+#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,252,242,0) 35%,rgba(255,252,242,.9) 100%);pointer-events:none;z-index:900}
+.item{position:absolute;left:0;top:0;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:center;
+  will-change:transform;transform-style:preserve-3d;outline-offset:6px}
+.item .qr{display:block;width:100%;aspect-ratio:1;border:3px solid #171412;border-radius:18px;background:#fff;
+  box-shadow:5px 5px 0 #171412;overflow:hidden;will-change:transform;transition:box-shadow .15s}
+.item .qr img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.item .tag{display:inline-block;margin-top:12px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:15px;line-height:1;
+  border:2.5px solid #171412;border-radius:999px;padding:5px 12px 4px;background:#FFD048;white-space:nowrap;box-shadow:3px 3px 0 #171412;pointer-events:none}
+.item:hover .qr,.item:focus-visible .qr{box-shadow:8px 8px 0 #171412}
+.ui{position:fixed;left:0;right:0;z-index:1000;pointer-events:none;padding:0 18px}
+.top{top:max(16px,env(safe-area-inset-top));display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.top a{pointer-events:auto;display:block;line-height:0}
+.top img{width:104px;height:auto;display:block}
+.pill{pointer-events:auto;display:inline-block;text-decoration:none;color:#171412;background:#fff;border:3px solid #171412;border-radius:999px;box-shadow:3px 3px 0 #171412;
+  padding:7px 14px;font-weight:700;font-size:14px;line-height:1.2}
+.title{position:fixed;left:18px;right:18px;bottom:max(20px,env(safe-area-inset-bottom));z-index:1000;pointer-events:none;text-align:center}
+.title h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(26px,5vw,44px);line-height:1.05;
+  display:inline-block;background:#fff;border:3px solid #171412;border-radius:18px;box-shadow:4px 4px 0 #171412;padding:10px 18px 8px;max-width:100%}
+.title p{margin-top:12px;font-size:14px;font-weight:600;opacity:.85;transition:opacity .6s}
+.title p.gone{opacity:0}
+.modal{position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(23,20,18,.45)}
+.modal.open{display:flex}
+.sheet{position:relative;width:100%;max-width:420px;max-height:calc(100% - 20px);overflow:auto;background:#FFFCF2;border:3px solid #171412;border-radius:22px;box-shadow:6px 6px 0 #171412;padding:18px 18px 20px;text-align:center}
+.sheet img{display:block;width:min(100%,300px);aspect-ratio:1;margin:0 auto 14px;border:3px solid #171412;border-radius:16px;background:#fff}
+.sheet h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:28px;line-height:1.1}
+.sheet .tg{display:inline-block;margin:8px 0 10px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:2px solid #171412;border-radius:999px;padding:2px 10px;background:#FFD048}
+.sheet p{font-size:15px;line-height:1.5;margin-bottom:14px}
+.sheet .go{display:block;text-decoration:none;color:#171412;background:#FFD048;border:3px solid #171412;border-radius:14px;box-shadow:4px 4px 0 #171412;padding:12px 16px;font-weight:800;font-size:16px;margin-bottom:12px}
+.sheet .note{font-size:13px;opacity:.7;margin-bottom:0}
+.x{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;border:3px solid #171412;background:#fff;font-size:20px;font-weight:700;line-height:1;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:520px){.top img{width:88px}.pill{font-size:13px;padding:6px 12px}.item .tag{font-size:13px}}
+.framed .top{display:none}.fullbtn{display:none;position:fixed;right:10px;bottom:10px;z-index:5;font:800 13px Inter,sans-serif;color:#171412;background:#fff;border:3px solid #171412;border-radius:999px;box-shadow:3px 3px 0 #171412;padding:6px 12px;text-decoration:none}.framed .fullbtn{display:inline-block}</style>
+</head>
+<body><a class="fullbtn" href="/aplikacije/qr-atelje-galerija" target="_top">Cijeli zaslon</a><script>try{if(window.self!==window.top)document.body.classList.add("framed")}catch(e){document.body.classList.add("framed")}</script>
+<div class="ui top">
+  <a href="/" aria-label="Kužiš, početna stranica"><img src="/assets/logo.png" width="104" height="44" alt="Kužiš"></a>
+  <a class="pill" href="/aplikacije/qr-atelje" target="_top" id="backPill">Natrag na alat</a>
+</div>
+<main id="stage" aria-label="Lebdeći QR kodovi umjetnika"></main>
+<div class="title">
+  <h1>Skeniraj i upoznaj umjetnike</h1>
+  <p id="hint">Povuci u bilo kojem smjeru, skroliraj ili klikni na kod</p>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="sheet">
+    <button class="x" id="mClose" aria-label="Zatvori">&times;</button>
+    <img id="mImg" alt="" width="300" height="300">
+    <h2 id="mName"></h2>
+    <span class="tg" id="mTag"></span>
+    <p id="mBio"></p>
+    <a class="go" id="mGo" target="_blank" rel="noopener noreferrer">Otvori stranicu umjetnika</a>
+    <p class="note">Možeš i skenirati kod s drugog uređaja.</p>
+  </div>
+</div>
+<noscript><p style="position:fixed;top:50%;left:0;right:0;text-align:center;padding:18px">Za lebdeće kodove treba uključiti JavaScript. Svi umjetnici su na <a href="/linkovi">kuzis.hr/linkovi</a>.</p></noscript>
+<script>
+(function(){
+"use strict";
+var ARTISTS=[
+ {id:"mirna-1",name:"Mirna Šišul",tag:"Rijeka",url:"https://mirnasisul.com",bio:"Umjetnica iz Rijeke. Boje, sreća i glazba pokreću sve što radi.",c:"#FFD048"},
+ {id:"zombijana-1",name:"Zombijana",tag:"Ilustracija",url:"https://www.instagram.com/zombijana/",bio:"Ilustracije o svakodnevici, odnosima i tijelu, na Instagramu kao zombijana.",c:"#E3D2FE"},
+ {id:"tisja-1",name:"Tisja Kljaković Braić",tag:"Split",url:"https://www.instagram.com/tisjakljakovicart",bio:"Splitska slikarica i karikaturistica, autorica knjige Oni o dalmatinskom paru.",c:"#CBECFF"},
+ {id:"hana-tintor",name:"Hana Tintor",tag:"Zagreb",url:"https://balkans.pictoplasma.com/hana-tintor/",bio:"Ilustratorica i animatorica iz Zagreba. Brze, hrabre i duhovite ilustracije.",c:"#CBECFF",ph:1},
+ {id:"mirna-2",name:"Mirna Šišul",tag:"Rijeka",url:"https://mirnasisul.com",bio:"Umjetnica iz Rijeke. Boje, sreća i glazba pokreću sve što radi.",c:"#FFD048"},
+ {id:"zombijana-2",name:"Zombijana",tag:"Ilustracija",url:"https://www.instagram.com/zombijana/",bio:"Ilustracije o svakodnevici, odnosima i tijelu, na Instagramu kao zombijana.",c:"#E3D2FE"},
+ {id:"ana-zaja-petrak",name:"Ana Zaja Petrak",tag:"Zagreb",url:"https://www.anazajapetrak.com/",bio:"Ilustratorica iz Zagreba. Šarene, jednostavne i hrabre ilustracije, najviše o hrani.",c:"#FFD048",ph:1},
+ {id:"mirna-3",name:"Mirna Šišul",tag:"Rijeka",url:"https://mirnasisul.com",bio:"Umjetnica iz Rijeke. Boje, sreća i glazba pokreću sve što radi.",c:"#FFD048"},
+ {id:"maja-tomljanovic",name:"Maja Tomljanović",tag:"Samobor",url:"https://www.instagram.com/majatomljanovic/",bio:"Ilustratorica iz Samobora. Šarene ilustracije i uzorci.",c:"#FF896D",ph:1},
+ {id:"zombijana-3",name:"Zombijana",tag:"Ilustracija",url:"https://www.instagram.com/zombijana/",bio:"Ilustracije o svakodnevici, odnosima i tijelu, na Instagramu kao zombijana.",c:"#E3D2FE"},
+ {id:"manuel-sumberac",name:"Manuel Šumberac",tag:"Pula",url:"https://www.behance.net/manuelsumberac",bio:"Ilustrator i animator iz Pule. Slojevite ilustracije pune sitnih detalja.",c:"#D6E9BC",ph:1},
+ {id:"mirna-4",name:"Mirna Šišul",tag:"Rijeka",url:"https://mirnasisul.com",bio:"Umjetnica iz Rijeke. Boje, sreća i glazba pokreću sve što radi.",c:"#FFD048"},
+ {id:"vedran-stimac",name:"Vedran Štimac",tag:"Pula",url:"https://www.behance.net/politebastart",bio:"Ilustrator i street artist iz Pule. Nadrealni portreti s portalima na licima.",c:"#E3D2FE",ph:1},
+ {id:"vedran-klemens",name:"Vedran Klemens",tag:"Zagreb",url:"https://www.instagram.com/klemensovo/",bio:"Slobodni ilustrator iz Zagreba.",c:"#FFD048",ph:1},
+ {id:"iz-ptica",name:"Iz Ptica",tag:"Zagreb",url:"https://www.izptica.com/",bio:"Slobodna ilustratorica iz Zagreba, uglavnom slikovnice za djecu.",c:"#CBECFF",ph:1}
+];
+var stage=document.getElementById("stage"),hint=document.getElementById("hint");
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var vw=0,vh=0,base=150,W=0,H=0;
+var cam={x:0,y:0},vel={x:0,y:0};
+var items=[];
+function rnd(i,k){var s=Math.sin(i*127.1+k*311.7)*43758.5453;return s-Math.floor(s)}
+ARTISTS.forEach(function(a,i){
+  var el=document.createElement("button");
+  el.className="item";el.type="button";
+  el.setAttribute("aria-label","Otvori: "+a.name);
+  var qr=document.createElement("span");qr.className="qr";
+  var img=new Image();img.src="/assets/qr/"+a.id+".webp";img.alt="";img.width=400;img.height=400;img.decoding="async";
+  qr.appendChild(img);
+  var tg=document.createElement("span");tg.className="tag";tg.textContent=a.name;tg.style.background=a.c;
+  el.appendChild(qr);el.appendChild(document.createElement("br"));el.appendChild(tg);
+  stage.appendChild(el);
+  var col=i%5,row=Math.floor(i/5);
+  var d=0.8+rnd(i,1)*0.45;
+  items.push({a:a,el:el,qr:qr,col:col,row:row,
+    u:(col+(row%2?0.5:0)+(rnd(i,2)-0.5)*0.35)/5,
+    v:(row+0.5+(rnd(i,3)-0.5)*0.35)/3,
+    d:d,spin:(rnd(i,4)*10+7)*(i%2?1:-1),ph:rnd(i,5)*6.28,tx:0,ty:0,x:0,y:0});
+});
+function layout(){
+  vw=window.innerWidth;vh=window.innerHeight;
+  base=Math.max(112,Math.min(190,Math.min(vw,vh)*0.27));
+  var cw=base*2.45,ch=base*2.55;
+  W=Math.max(5*cw,vw+base*2.4);H=Math.max(3*ch,vh+base*2.6);
+  items.forEach(function(it){it.el.style.width=base+"px"});
+}
+function mod(a,n){return((a%n)+n)%n}
+var spinBoost=0,pointer={x:-9999,y:-9999},last=performance.now(),drag=null,moved=0,interacted=false;
+function frame(now){
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  if(!drag){
+    cam.x+=vel.x*dt;cam.y+=vel.y*dt;
+    var f=Math.pow(0.04,dt);vel.x*=f;vel.y*=f;
+    if(!reduce){cam.x+=11*dt;cam.y+=6*dt}
+  }
+  var speed=Math.min(1,Math.hypot(vel.x,vel.y)/1600);
+  spinBoost+=(speed*220-spinBoost)*Math.min(1,dt*4);
+  var t=now/1000;
+  for(var i=0;i<items.length;i++){
+    var it=items[i];
+    var px=it.u*W-cam.x*it.d,py=it.v*H-cam.y*it.d;
+    var sx=mod(px+base*1.2,W)-base*1.2,sy=mod(py+base*1.4,H)-base*1.4;
+    var bob=reduce?0:Math.sin(t*0.9+it.ph)*8;
+    var s=0.82+(it.d-0.8)*0.62;
+    var cx=sx+base/2,cy=sy+base/2+bob;
+    var dx=(pointer.x-cx)/(base*2.2),dy=(pointer.y-cy)/(base*2.2);
+    dx=Math.max(-1,Math.min(1,dx));dy=Math.max(-1,Math.min(1,dy));
+    var near=Math.max(0,1-Math.hypot(dx,dy));
+    it.tx+=((-dy*16)-it.tx)*Math.min(1,dt*6);
+    it.ty+=((dx*20)-it.ty)*Math.min(1,dt*6);
+    var ang=reduce?0:(it.spin*t*0.35+(it.spin>0?1:-1)*spinBoost*0.4);
+    ang=mod(ang+it.ph*20,360);
+    it.el.style.transform="translate3d("+sx.toFixed(1)+"px,"+(sy+bob).toFixed(1)+"px,0) scale("+(s*(1+near*0.08)).toFixed(3)+")";
+    it.el.style.zIndex=String(Math.round(it.d*100)+(near>0.55?200:0));
+    it.qr.style.transform="rotateX("+it.tx.toFixed(1)+"deg) rotateY("+it.ty.toFixed(1)+"deg) rotateZ("+ang.toFixed(1)+"deg)";
+  }
+  stage.style.backgroundPosition=(-cam.x*0.5).toFixed(1)+"px "+(-cam.y*0.5).toFixed(1)+"px";
+  requestAnimationFrame(frame);
+}
+function touched(){if(!interacted){interacted=true;hint.classList.add("gone")}}
+stage.addEventListener("pointerdown",function(e){
+  if(e.button!==undefined&&e.button>0)return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,lx:e.clientX,ly:e.clientY,lt:performance.now()};moved=0;
+  vel.x=0;vel.y=0;stage.classList.add("drag");
+  try{stage.setPointerCapture(e.pointerId)}catch(_){}
+});
+stage.addEventListener("pointermove",function(e){
+  pointer.x=e.clientX;pointer.y=e.clientY;
+  if(!drag||e.pointerId!==drag.id)return;
+  var now=performance.now(),dx=e.clientX-drag.lx,dy=e.clientY-drag.ly,dts=Math.max(0.001,(now-drag.lt)/1000);
+  cam.x-=dx;cam.y-=dy;
+  vel.x=-dx/dts*0.6+vel.x*0.4;vel.y=-dy/dts*0.6+vel.y*0.4;
+  moved+=Math.abs(dx)+Math.abs(dy);drag.lx=e.clientX;drag.ly=e.clientY;drag.lt=now;
+  if(moved>6)touched();
+});
+function endDrag(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  var wasTap=moved<8;stage.classList.remove("drag");
+  var cx=e.clientX,cy=e.clientY;drag=null;
+  if(performance.now()-last>120){vel.x=0;vel.y=0}
+  if(wasTap){
+    var el=document.elementFromPoint(cx,cy);var b=el&&el.closest&&el.closest(".item");
+    if(b){vel.x=0;vel.y=0;open(items[Array.prototype.indexOf.call(stage.querySelectorAll(".item"),b)].a,b)}
+  }
+}
+stage.addEventListener("pointerup",endDrag);stage.addEventListener("pointercancel",endDrag);
+stage.addEventListener("pointerleave",function(){pointer.x=-9999;pointer.y=-9999});
+stage.addEventListener("wheel",function(e){e.preventDefault();touched();
+  var m=e.deltaMode===1?32:1;vel.x+=e.deltaX*m*3;vel.y+=e.deltaY*m*3;cam.x+=e.deltaX*m*0.6;cam.y+=e.deltaY*m*0.6;
+},{passive:false});
+window.addEventListener("keydown",function(e){
+  if(modal.classList.contains("open")){if(e.key==="Escape")close();return}
+  var k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(k){e.preventDefault();touched();vel.x+=k[0]*700;vel.y+=k[1]*700}
+  if((e.key==="Enter"||e.key===" ")&&document.activeElement&&document.activeElement.classList.contains("item")){
+    e.preventDefault();var idx=Array.prototype.indexOf.call(stage.querySelectorAll(".item"),document.activeElement);open(items[idx].a,document.activeElement)}
+});
+var modal=document.getElementById("modal"),lastFocus=null;
+function open(a,btn){
+  lastFocus=btn;touched();
+  document.getElementById("mImg").src="/assets/qr/"+a.id+".webp";
+  document.getElementById("mImg").alt="QR kod: "+a.name;
+  document.getElementById("mName").textContent=a.name;
+  document.getElementById("mTag").textContent=a.tag;
+  document.getElementById("mBio").textContent=a.bio;
+  document.getElementById("mGo").href=a.url;
+  modal.classList.add("open");document.getElementById("mClose").focus();
+}
+function close(){modal.classList.remove("open");if(lastFocus)lastFocus.focus()}
+document.getElementById("mClose").addEventListener("click",close);
+modal.addEventListener("click",function(e){if(e.target===modal)close()});
+window.addEventListener("resize",layout);
+layout();requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

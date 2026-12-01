@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QR kod od slike: besplatni QR Atelje | Kužiš</title><meta name="description" content="QR Atelje je besplatni alat koji od tvoje slike i linka napravi QR kod koji se skenira. Radi u pregledniku, bez računa. Uz galeriju QR kodova umjetnika."><meta name="robots" content="index,follow"><link rel="canonical" href="https://kuzis.hr/aplikacije/qr-atelje"><link rel="icon" href="/favicon.ico" sizes="any"><meta property="og:type" content="website"><meta property="og:locale" content="hr_HR"><meta property="og:site_name" content="Kužiš"><meta property="og:title" content="QR kod od slike: besplatni QR Atelje | Kužiš"><meta property="og:description" content="QR Atelje je besplatni alat koji od tvoje slike i linka napravi QR kod koji se skenira. Radi u pregledniku, bez računa. Uz galeriju QR kodova umjetnika."><meta property="og:url" content="https://kuzis.hr/aplikacije/qr-atelje"><meta property="og:image" content="https://kuzis.hr/assets/qr/zombijana-2.webp"><meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#FFFCF2;color:#171412;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.55}
+a{color:#171412}
+.hd{position:sticky;top:0;z-index:50;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,48px);background:rgba(255,255,255,.94);backdrop-filter:blur(8px)}
+.hd .lg img{height:44px;margin:-15px 0;display:block}
+#nt{display:none}
+.hb{display:none;cursor:pointer;flex-direction:column;gap:5px;padding:6px}
+.hb span{display:block;width:26px;height:3px;background:#171412;border-radius:2px}
+.nv{display:flex;flex-wrap:wrap;gap:clamp(14px,2.2vw,26px);align-items:center;font:500 14px Inter}
+.nv a{text-decoration:none;color:rgba(23,18,15,.72)}
+.nv a:hover{color:#171412;text-decoration:underline;text-underline-offset:4px}
+.nv a.on{color:#171412;font-weight:700}
+.nv a.cta{display:inline-flex;align-items:center;padding:10px 20px;background:#FFD048;color:#171412;border-radius:8px;font-weight:600;border:2.5px solid #171412}
+@media(max-width:900px){.hb{display:flex}.nv{display:none;width:100%;flex-direction:column;align-items:flex-start;gap:14px;padding:8px 0 6px}#nt:checked~.nv{display:flex}}
+main{max-width:1080px;margin:0 auto;padding:36px clamp(18px,4vw,40px) 56px}
+.tagp{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border:2px solid #171412;border-radius:999px;padding:3px 12px;background:#FFD048}
+h1{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(34px,6vw,58px);line-height:1.05;margin:14px 0 14px}
+h2{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(26px,4vw,34px);line-height:1.1;margin:52px 0 14px}
+h3{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:20px;line-height:1.2;margin-bottom:6px}
+.lead{font-size:clamp(17px,2.2vw,20px);max-width:720px}
+.card{background:#fff;border:3px solid #171412;border-radius:18px;box-shadow:5px 5px 0 #171412;padding:20px}
+.gen{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;margin-top:28px;align-items:start}
+@media(max-width:820px){.gen{grid-template-columns:1fr}}
+.fld{margin-bottom:16px}
+.fld label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.fld small{display:block;font-size:13px;opacity:.72;margin-top:4px}
+.fld input[type=text]{width:100%;font:500 16px Inter;padding:12px 14px;border:3px solid #171412;border-radius:12px;background:#FFFCF2}
+.fld input[type=file]{width:100%;font:500 14px Inter;padding:10px;border:3px dashed #171412;border-radius:12px;background:#FFFCF2}
+.fld input[type=range]{width:100%;accent-color:#171412}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{font:800 16px Inter;color:#171412;background:#FFD048;border:3px solid #171412;border-radius:14px;box-shadow:4px 4px 0 #171412;padding:12px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 #171412}
+.btn.w{background:#fff}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.pv{text-align:center}
+#qCanvas{width:100%;max-width:480px;height:auto;aspect-ratio:1;border:3px solid #171412;border-radius:14px;background:#fff;display:block;margin:0 auto 14px}
+#qStatus{font-weight:700;font-size:15px;padding:10px 14px;border:3px solid #171412;border-radius:12px;background:#fff;text-align:left}
+#qStatus.ok{background:#D6E9BC}#qStatus.warn{background:#FFD048}#qStatus.bad{background:#FF896D}
+.row2{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+details.opt{box-shadow:none;margin-bottom:12px;border-radius:12px}
+details.opt summary{font-size:17px;padding:10px 14px}
+details.opt .inner{padding:4px 14px 8px}
+.hint{font-size:14px;margin-bottom:12px}
+.rad label{display:inline-flex;align-items:center;gap:6px;margin-right:12px;font-weight:600}
+.fld select{width:100%;font:500 16px Inter;padding:10px 12px;border:3px solid #171412;border-radius:12px;background:#FFFCF2}
+.fld input:disabled{opacity:.4}
+#qCanvas{cursor:grab;touch-action:none}#qCanvas.drag{cursor:grabbing}
+#qPrev.drop #qCanvas{outline:4px dashed #171412}
+.smallrow{display:flex;align-items:center;gap:12px;margin-top:14px;text-align:left;font-size:14px}
+#qSmall{width:110px;height:110px;border:3px solid #171412;border-radius:10px;flex:none;background:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:6px}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.steps .card .n{display:inline-flex;width:34px;height:34px;border-radius:50%;border:3px solid #171412;background:#FFD048;align-items:center;justify-content:center;font:800 16px Inter;margin-bottom:10px}
+.gal{position:relative}
+.gal iframe{width:100%;height:min(72vh,640px);min-height:440px;border:3px solid #171412;border-radius:18px;box-shadow:5px 5px 0 #171412;background:#FFFCF2;display:block}
+.gal .btn{margin-top:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+details{background:#fff;border:3px solid #171412;border-radius:14px;box-shadow:4px 4px 0 #171412;margin-bottom:14px}
+summary{cursor:pointer;list-style:none;padding:14px 18px;font-family:'Baloo 2',sans-serif;font-weight:700;font-size:19px;line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";float:right;font-weight:800}
+details[open] summary:after{content:"\2212"}
+details p{padding:0 18px 16px}
+ul.cl{padding-left:20px}
+ul.cl li{margin-bottom:6px}
+.ft{border-top:3px solid #171412;background:#fff;padding:28px clamp(18px,4vw,48px);font-size:14px}
+.ft div{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+.ft nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+.crumb{font-size:14px;opacity:.75;margin-bottom:6px}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:22px;margin-top:26px}
+.app{display:block;text-decoration:none;color:#171412;background:#E3D2FE;border:3px solid #171412;border-radius:18px;box-shadow:5px 5px 0 #171412;padding:20px;position:relative;min-height:230px;overflow:hidden}
+.app:hover{transform:translate(2px,2px);box-shadow:3px 3px 0 #171412}
+.app .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+.app h3{font-size:28px;margin:46px 0 6px;max-width:80%}
+.app p{max-width:78%;font-size:15px}
+.app .go{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#171412;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
+.app img{position:absolute;right:14px;bottom:14px;width:88px;height:88px;border:3px solid #171412;border-radius:12px;background:#fff}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "QR Atelje", "url": "https://kuzis.hr/aplikacije/qr-atelje", "description": "QR Atelje je besplatni alat koji od tvoje slike i linka napravi QR kod koji se skenira. Radi u pregledniku, bez računa. Uz galeriju QR kodova umjetnika.", "applicationCategory": "DesignApplication", "operatingSystem": "Web preglednik", "browserRequirements": "Preglednik s uključenim JavaScriptom", "inLanguage": "hr", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@type": "Organization", "name": "Kužiš", "url": "https://kuzis.hr"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Što je QR Atelje?", "acceptedAnswer": {"@type": "Answer", "text": "QR Atelje je besplatni alat Kužiša koji od linka i tvoje slike napravi QR kod koji izgleda kao slika, a i dalje se skenira. Kod se crta u tvom pregledniku, bez računa i bez instalacije."}}, {"@type": "Question", "name": "Kako napraviti QR kod od slike?", "acceptedAnswer": {"@type": "Answer", "text": "Upiši link, učitaj sliku, pa mijenjaj Zaštitu skeniranja i Prozirnost slike dok alat ne javi da se kod čita. Zatim preuzmi PNG i isprintani kod uvijek testiraj s dva različita mobitela."}}, {"@type": "Question", "name": "Mogu li ga koristiti za svoj posao?", "acceptedAnswer": {"@type": "Answer", "text": "Da, kodovi koje napraviš tvoji su i za komercijalnu upotrebu. Samo pazi da imaš prava na sliku koju stavljaš unutra. Crteži u galeriji pripadaju njihovim autorima (vidi Zasluge)."}}, {"@type": "Question", "name": "Učitavaju li se moje slike negdje?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Tvoja slika i link čitaju se i obrađuju u tvom pregledniku i ne odlaze na poslužitelj. Nema učitavanja slika i nema računa."}}, {"@type": "Question", "name": "Koje slike najbolje rade?", "acceptedAnswer": {"@type": "Answer", "text": "Jasan središnji motiv, dobar kontrast i pozadina koja nije ni potpuno ravna ni previše šarena. Ako alat javi da kod nije čitljiv, povećaj Zaštitu skeniranja ili smanji Prozirnost slike."}}, {"@type": "Question", "name": "Kako znam da će se kod skenirati?", "acceptedAnswer": {"@type": "Answer", "text": "Alat nakon svake promjene provjerava kod čitačem QR kodova i upozorava te kad se teško čita. Ne vidi tvoj pisač ni kameru mobitela, pa isprintani kod uvijek testiraj s dva različita mobitela."}}, {"@type": "Question", "name": "Mogu li promijeniti link nakon tiska?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. To je druga strana iste medalje: nema poslužitelja u sredini, pa je odredište zauvijek zapisano u kod. Prije tiska pažljivo provjeri link i testiraj kod."}}, {"@type": "Question", "name": "Ističe li QR kod?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Link je zapisan izravno u kod i ne prolazi kroz poslužitelj ni preusmjerenje, pa kod radi dok radi stranica na koju vodi. Sam kod ne prati tko ga skenira."}}, {"@type": "Question", "name": "Je li stvarno besplatan?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Nema računa, vodenog žiga, pretplate ni probnog roka koji istječe. Preuzmeš čisti PNG i on je tvoj."}}, {"@type": "Question", "name": "Koliko velik moram isprintati kod?", "acceptedAnswer": {"@type": "Answer", "text": "Art kodovi traže više mjesta od običnih jer sitne točkice moraju ostati čitljive. Isprintaj ga što veći možeš i uvijek ga testiraj. Ako se na maloj veličini ne čita, povećaj Zaštitu skeniranja."}}, {"@type": "Question", "name": "Što ako se kod ne skenira?", "acceptedAnswer": {"@type": "Answer", "text": "Povećaj Zaštitu skeniranja, smanji Prozirnost slike ili odaberi sliku s jasnijim motivom i boljim kontrastom. Provjeri i da je link točan te da je kod dovoljno velik i ravno osvijetljen kad ga skeniraš."}}, {"@type": "Question", "name": "Koji format dobivam?", "acceptedAnswer": {"@type": "Answer", "text": "PNG, otprilike 1200 x 1200 piksela. Za mali tisak, društvene mreže i prezentacije to je dovoljno. Za velike plakate kod prvo isprobaj u stvarnoj veličini jer alat još ne izvozi vektorski SVG."}}, {"@type": "Question", "name": "Mogu li kod koristiti u Canvi?", "acceptedAnswer": {"@type": "Answer", "text": "Da. Preuzmi PNG, učitaj ga u Canvu kao sliku i stavi na dizajn. Nemoj ga previše smanjivati ni rastezati. Detaljnije o QR kodovima u Canvi pročitaj u članku o tome kako je QR kod nastao i kako ga napraviti u Canvi."}}, {"@type": "Question", "name": "Koja je razlika između statičkog i dinamičkog QR koda?", "acceptedAnswer": {"@type": "Answer", "text": "QR Atelje radi statičke kodove: link je zapisan izravno u kod i ne može se mijenjati. Dinamički kod ide preko usluge za preusmjeravanje, pa se odredište može mijenjati i broje se skeniranja, ali radi samo dok ta usluga radi i često se plaća."}}, {"@type": "Question", "name": "Kome pripadaju crteži u galeriji?", "acceptedAnswer": {"@type": "Answer", "text": "Crteži u kodovima pripadaju umjetnicima na čije stranice kodovi vode. Ne koristi ih bez dopuštenja autora. Kodovi označeni kao obični nemaju crtež, samo vode na stranicu umjetnika."}}, {"@type": "Question", "name": "Radi li alat na mobitelu?", "acceptedAnswer": {"@type": "Answer", "text": "Da, radi u pregledniku mobitela i računala. Sliku možeš učitati iz galerije mobitela, a gotov kod preuzeti kao PNG."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Kužiš", "item": "https://kuzis.hr/"}, {"@type": "ListItem", "position": 2, "name": "Aplikacije", "item": "https://kuzis.hr/aplikacije"}, {"@type": "ListItem", "position": 3, "name": "QR Atelje", "item": "https://kuzis.hr/aplikacije/qr-atelje"}]}</script></head><body><header class="hd"><a class="lg" href="/" aria-label="Kužiš, početna stranica"><img src="/assets/logo.png" alt="Kužiš logo" width="104" height="44"></a><input type="checkbox" id="nt"><label for="nt" class="hb" aria-label="Izbornik"><span></span><span></span><span></span></label><nav class="nv" aria-label="Glavni izbornik"><a href="/">Početna</a><a href="/edukacije">Edukacije</a><a href="/webinari">Webinari</a><a href="/za-tvrtke">Za tvrtke</a><a href="/mentorstvo">Mentorstvo</a><a href="/izrada-web-stranica">Web stranice</a><a href="/o-nama">O nama</a><a href="/aplikacije" class="on" aria-current="page">Aplikacije</a><a href="/blog">Blog</a><a href="/kontakt" class="cta">Pošaljite upit</a></nav></header><main>
+<p class="crumb"><a href="/aplikacije">Aplikacije</a> / QR Atelje</p>
+<span class="tagp">Besplatni alat</span>
+<h1>QR Atelje: napravi QR kod od svoje slike</h1>
+<p class="lead">QR Atelje pretvara tvoju sliku i link u QR kod koji izgleda kao crtež, a svaki mobitel ga i dalje skenira. Sve se događa u tvom pregledniku: slika i link nikamo ne odlaze, nema računa, a kod preuzmeš kao čisti PNG bez vodenog žiga.</p>
+
+<section class="gen" aria-label="Izrada QR koda">
+ <form class="card" id="qForm" onsubmit="return false">
+  <div class="fld"><label for="qText">Link ili tekst</label><input type="text" id="qText" value="https://kuzis.hr" autocomplete="off" inputmode="url"><small id="qInfo"></small></div>
+  <div class="fld"><label for="qFile">Tvoja slika</label><input type="file" id="qFile" accept="image/*"><small>Slika ostaje na tvom uređaju. Najbolje rade slike s jasnim motivom i dobrim kontrastom. Možeš je i povući na pregled.</small></div>
+  <div class="row2"><button class="btn" id="qAuto" type="button" disabled>Pametno namjesti</button><button class="btn w" id="qPreset" type="button">Kužiš stil</button></div>
+  <details class="opt" open><summary>Slika</summary><div class="inner">
+   <div class="fld"><label for="qZoom">Zoom: <span id="qZoomV"></span></label><input type="range" id="qZoom" min="100" max="300" value="100"><small>Pomakni sliku povlačenjem po pregledu, zumiraj kotačićem miša.</small></div>
+   <div class="fld"><label for="qBr">Svjetlina: <span id="qBrV"></span></label><input type="range" id="qBr" min="50" max="150" value="100"></div>
+   <div class="fld"><label for="qCt">Kontrast: <span id="qCtV"></span></label><input type="range" id="qCt" min="50" max="180" value="100"></div>
+   <div class="fld"><label for="qSat">Zasićenost: <span id="qSatV"></span></label><input type="range" id="qSat" min="0" max="200" value="100"></div>
+   <div class="fld"><label for="qOp">Prozirnost slike: <span id="qOpV"></span></label><input type="range" id="qOp" min="30" max="100" value="100"><small>Manje je blijeđe i kod se lakše čita.</small></div>
+   <button class="btn w" id="qReset" type="button" disabled>Vrati sliku na početno</button>
+  </div></details>
+  <details class="opt" open><summary>Točkice i zaštita</summary><div class="inner">
+   <div class="fld"><label for="qProt">Zaštita skeniranja: <span id="qProtV"></span></label><input type="range" id="qProt" min="22" max="85" value="40"><small>Veća zaštita znači veće točkice i lakše skeniranje, ali slika je manje vidljiva.</small></div>
+   <div class="fld"><label for="qShape">Oblik točkica</label><select id="qShape"><option value="square">Kvadrat</option><option value="round">Krug</option><option value="diamond">Dijamant</option><option value="heart">Srce</option></select></div>
+   <div class="fld"><label for="qPal">Boja točkica</label><select id="qPal"><option value="bw">Crno-bijela</option><option value="yellow">Crna i žuta</option><option value="violet">Ljubičasta</option><option value="green">Zelena</option></select></div>
+  </div></details>
+  <details class="opt"><summary>Važan dio slike</summary><div class="inner">
+   <p class="hint">Označi dio slike koji mora ostati vidljiv. Tamo točkice postanu sitnije, a drugdje veće pa kod i dalje radi.</p>
+   <div class="fld rad"><label><input type="radio" name="qArea" value="off" checked> Isključeno</label><label><input type="radio" name="qArea" value="oval"> Ovalno</label><label><input type="radio" name="qArea" value="rect"> Pravokutno</label></div>
+   <div class="fld"><label for="qSubj">Točkice na motivu: <span id="qSubjV"></span></label><input type="range" id="qSubj" min="22" max="85" value="30"></div>
+   <div class="fld"><label for="qAx">Položaj vodoravno: <span id="qAxV"></span></label><input type="range" id="qAx" min="0" max="100" value="50"></div>
+   <div class="fld"><label for="qAy">Položaj okomito: <span id="qAyV"></span></label><input type="range" id="qAy" min="0" max="100" value="50"></div>
+   <div class="fld"><label for="qAw">Širina: <span id="qAwV"></span></label><input type="range" id="qAw" min="10" max="100" value="60"></div>
+   <div class="fld"><label for="qAh">Visina: <span id="qAhV"></span></label><input type="range" id="qAh" min="10" max="100" value="60"></div>
+   <div class="fld"><label for="qSoft">Meki rub: <span id="qSoftV"></span></label><input type="range" id="qSoft" min="2" max="100" value="40"></div>
+  </div></details>
+  <details class="opt"><summary>Okvir i natpis</summary><div class="inner">
+   <div class="fld"><label for="qCap">Natpis ispod koda</label><input type="text" id="qCap" maxlength="40" placeholder="npr. Skeniraj me" autocomplete="off"></div>
+   <div class="fld"><label for="qFrame">Okvir</label><select id="qFrame"><option value="none">Bez okvira</option><option value="kuzis">Kužiš okvir</option></select></div>
+  </div></details>
+  <div class="fld"><label for="qSize">Veličina PNG-a</label><select id="qSize"><option value="800">Mala (800 px)</option><option value="1200" selected>Srednja (1200 px)</option><option value="2400">Velika za tisak (2400 px)</option></select></div>
+  <div class="row"><button class="btn" id="qDl" type="button">Preuzmi PNG</button><button class="btn w" id="qClear" type="button" disabled>Ukloni sliku</button></div>
+ </form>
+ <div class="card pv">
+  <div id="qPrev"><canvas id="qCanvas" width="600" height="600" role="img" aria-label="Pregled QR koda"></canvas></div>
+  <div id="qStatus" role="status" aria-live="polite">Učitavam alat</div>
+  <div class="smallrow"><canvas id="qSmall" width="110" height="110" aria-label="Pregled u maloj veličini"></canvas><span>Ovako izgleda kod u maloj veličini, na primjer na vizitki.</span></div>
+ </div>
+</section>
+
+<h2>Kako napraviti QR kod od slike u tri koraka?</h2>
+<div class="steps">
+ <div class="card"><span class="n">1</span><h3>Upiši link</h3><p>Zalijepi adresu stranice na koju kod treba voditi. Provjeri je dvaput, poslije se ne može promijeniti.</p></div>
+ <div class="card"><span class="n">2</span><h3>Učitaj sliku</h3><p>Odaberi sliku s jasnim motivom. Namjesti Zaštitu skeniranja i Prozirnost slike dok alat ne javi da se kod čita.</p></div>
+ <div class="card"><span class="n">3</span><h3>Preuzmi i testiraj</h3><p>Preuzmi PNG, isprintaj ga i isprobaj s dva različita mobitela prije nego ga podijeliš.</p></div>
+</div>
+
+<h2>Galerija: skeniraj i upoznaj umjetnike</h2>
+<p class="lead" style="margin-bottom:18px">Svaki lebdeći kod vodi na stranicu jednog umjetnika. Povuci u bilo kojem smjeru, skroliraj ili klikni na kod. Za cijeli zaslon otvori galeriju zasebno.</p>
+<div class="gal">
+ <iframe src="/aplikacije/qr-atelje-galerija" title="Galerija lebdećih QR kodova umjetnika" loading="lazy"></iframe>
+ <a class="btn" href="/aplikacije/qr-atelje-galerija">Otvori galeriju preko cijelog zaslona</a>
+</div>
+
+<h2>Za što se QR kod od slike koristi?</h2>
+<div class="two">
+ <div class="card"><h3>Plakati, leci i vizitke</h3><p>Kod koji izgleda kao dio dizajna, a ne kao crno-bijeli kvadrat nalijepljen u kut.</p></div>
+ <div class="card"><h3>Udruge i događanja</h3><p>Poveznica na prijavnicu, program ili donacije na pozivnici, majici ili zidnom plakatu.</p></div>
+ <div class="card"><h3>Umjetnici i obrti</h3><p>Kod s vlastitim crtežem koji vodi na portfolio, web trgovinu ili Instagram profil.</p></div>
+ <div class="card"><h3>Ambalaža i jelovnici</h3><p>Kod uklopljen u etiketu ili stolnjak, uz obavezno testiranje na isprintanom primjerku.</p></div>
+</div>
+
+<h2>Što QR Atelje ne radi?</h2>
+<div class="card">
+ <ul class="cl">
+  <li>Ne pravi dinamičke kodove. Link se nakon tiska ne može promijeniti i ne broji skeniranja.</li>
+  <li>Ne jamči da će se isprintani kod skenirati na svakom mobitelu. Provjerava samo ono što vidi u pregledniku, pa uvijek testiraj tiskani primjerak.</li>
+  <li>Ne izvozi vektorski SVG, samo PNG od otprilike 1200 x 1200 piksela.</li>
+  <li>Kod s vrlo šarenom ili tamnom slikom traži veću zaštitu skeniranja, pa slika bude manje vidljiva. To je cijena koju svaki kod od slike plaća.</li>
+ </ul>
+</div>
+
+<h2>Česta pitanja o QR kodu od slike</h2>
+<details open><summary>Što je QR Atelje?</summary><p>QR Atelje je besplatni alat Kužiša koji od linka i tvoje slike napravi QR kod koji izgleda kao slika, a i dalje se skenira. Kod se crta u tvom pregledniku, bez računa i bez instalacije.</p></details><details><summary>Kako napraviti QR kod od slike?</summary><p>Upiši link, učitaj sliku, pa mijenjaj Zaštitu skeniranja i Prozirnost slike dok alat ne javi da se kod čita. Zatim preuzmi PNG i isprintani kod uvijek testiraj s dva različita mobitela.</p></details><details><summary>Mogu li ga koristiti za svoj posao?</summary><p>Da, kodovi koje napraviš tvoji su i za komercijalnu upotrebu. Samo pazi da imaš prava na sliku koju stavljaš unutra. Crteži u galeriji pripadaju njihovim autorima (vidi Zasluge).</p></details><details><summary>Učitavaju li se moje slike negdje?</summary><p>Ne. Tvoja slika i link čitaju se i obrađuju u tvom pregledniku i ne odlaze na poslužitelj. Nema učitavanja slika i nema računa.</p></details><details><summary>Koje slike najbolje rade?</summary><p>Jasan središnji motiv, dobar kontrast i pozadina koja nije ni potpuno ravna ni previše šarena. Ako alat javi da kod nije čitljiv, povećaj Zaštitu skeniranja ili smanji Prozirnost slike.</p></details><details><summary>Kako znam da će se kod skenirati?</summary><p>Alat nakon svake promjene provjerava kod čitačem QR kodova i upozorava te kad se teško čita. Ne vidi tvoj pisač ni kameru mobitela, pa isprintani kod uvijek testiraj s dva različita mobitela.</p></details><details><summary>Mogu li promijeniti link nakon tiska?</summary><p>Ne. To je druga strana iste medalje: nema poslužitelja u sredini, pa je odredište zauvijek zapisano u kod. Prije tiska pažljivo provjeri link i testiraj kod.</p></details><details><summary>Ističe li QR kod?</summary><p>Ne. Link je zapisan izravno u kod i ne prolazi kroz poslužitelj ni preusmjerenje, pa kod radi dok radi stranica na koju vodi. Sam kod ne prati tko ga skenira.</p></details><details><summary>Je li stvarno besplatan?</summary><p>Da. Nema računa, vodenog žiga, pretplate ni probnog roka koji istječe. Preuzmeš čisti PNG i on je tvoj.</p></details><details><summary>Koliko velik moram isprintati kod?</summary><p>Art kodovi traže više mjesta od običnih jer sitne točkice moraju ostati čitljive. Isprintaj ga što veći možeš i uvijek ga testiraj. Ako se na maloj veličini ne čita, povećaj Zaštitu skeniranja.</p></details><details><summary>Što ako se kod ne skenira?</summary><p>Povećaj Zaštitu skeniranja, smanji Prozirnost slike ili odaberi sliku s jasnijim motivom i boljim kontrastom. Provjeri i da je link točan te da je kod dovoljno velik i ravno osvijetljen kad ga skeniraš.</p></details><details><summary>Koji format dobivam?</summary><p>PNG, otprilike 1200 x 1200 piksela. Za mali tisak, društvene mreže i prezentacije to je dovoljno. Za velike plakate kod prvo isprobaj u stvarnoj veličini jer alat još ne izvozi vektorski SVG.</p></details><details><summary>Mogu li kod koristiti u Canvi?</summary><p>Da. Preuzmi PNG, učitaj ga u Canvu kao sliku i stavi na dizajn. Nemoj ga previše smanjivati ni rastezati. Detaljnije o QR kodovima u Canvi pročitaj u članku o tome kako je QR kod nastao i kako ga napraviti u Canvi.</p></details><details><summary>Koja je razlika između statičkog i dinamičkog QR koda?</summary><p>QR Atelje radi statičke kodove: link je zapisan izravno u kod i ne može se mijenjati. Dinamički kod ide preko usluge za preusmjeravanje, pa se odredište može mijenjati i broje se skeniranja, ali radi samo dok ta usluga radi i često se plaća.</p></details><details><summary>Kome pripadaju crteži u galeriji?</summary><p>Crteži u kodovima pripadaju umjetnicima na čije stranice kodovi vode. Ne koristi ih bez dopuštenja autora. Kodovi označeni kao obični nemaju crtež, samo vode na stranicu umjetnika.</p></details><details><summary>Radi li alat na mobitelu?</summary><p>Da, radi u pregledniku mobitela i računala. Sliku možeš učitati iz galerije mobitela, a gotov kod preuzeti kao PNG.</p></details>
+
+<h2>Zasluge</h2>
+<div class="card"><p>Crteži u kodovima iz galerije pripadaju umjetnicima na čije stranice kodovi vode: <a href="https://mirnasisul.com" rel="noopener">Mirna Šišul</a>, <a href="https://www.instagram.com/zombijana/" rel="noopener">Zombijana</a> i <a href="https://www.instagram.com/tisjakljakovicart" rel="noopener">Tisja Kljaković Braić</a>. Ostali umjetnici u galeriji imaju obični kod koji vodi na njihovu stranicu. Alat koristi biblioteke otvorenog koda: <a href="https://github.com/kazuhikoarase/qrcode-generator" rel="noopener">qrcode-generator</a> (MIT) za izradu koda i <a href="https://github.com/cozmo/jsQR" rel="noopener">jsQR</a> (Apache 2.0) za provjeru čitljivosti. QR Code je registrirani žig tvrtke DENSO WAVE INCORPORATED.</p></div>
+
+<h2>Još o QR kodovima</h2>
+<div class="two">
+ <a class="card" style="text-decoration:none" href="/blog/canva-qr-kodovi-vrste-art"><h3>QR kod: tko ga je izmislio i kako ga napraviti u Canvi</h3><p>Povijest, vrste koda, art QR i što ide po zlu.</p></a>
+ <a class="card" style="text-decoration:none" href="/edukacije"><h3>Edukacije i webinari</h3><p>Canva, AI i Excel objašnjeni jednostavno.</p></a>
+</div>
+</main><footer class="ft"><div><span>&copy; 2026 Kužiš. Trendovi, Canva, AI i Excel objašnjeni jednostavno.</span><nav aria-label="Podnožje"><a href="/edukacije">Edukacije</a><a href="/webinari">Webinari</a><a href="/aplikacije">Aplikacije</a><a href="/blog">Blog</a><a href="/kontakt">Kontakt</a></nav></div></footer><script src="/assets/js/qrcode.min.js"></script><script src="/assets/js/jsqr.min.js"></script><script>(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var cv=$("qCanvas"),ctx=cv.getContext("2d",{willReadFrequently:true});
+var small=$("qSmall"),sctx=small.getContext("2d");
+var codeCv=document.createElement("canvas");
+var PAL={bw:["#171412","#ffffff"],yellow:["#171412","#FFD048"],violet:["#2B1B5A","#E3D2FE"],green:["#1E3A12","#D6E9BC"]};
+var S={img:null,px:0,py:0,mx:0,my:0,busy:false,drag:null,url:null};
+function val(id){return +$(id).value}
+function radio(){var r=document.querySelector('input[name="qArea"]:checked');return r?r.value:"off"}
+function normalize(t){
+  t=(t||"").trim();if(!t)return "";
+  if(/^[a-z][a-z0-9+.-]*:/i.test(t))return t;
+  if(!/\s/.test(t)&&/^[^\s\/]+\.[^\s\/]{2,}(\/.*)?$/.test(t))return "https://"+t;
+  return t;
+}
+function opts(){
+  return {text:normalize($("qText").value),prot:val("qProt")/100,subj:val("qSubj")/100,op:val("qOp")/100,
+    br:val("qBr")/100,ct:val("qCt")/100,sat:val("qSat")/100,zoom:val("qZoom")/100,area:radio(),
+    ax:val("qAx")/100,ay:val("qAy")/100,aw:val("qAw")/100,ah:val("qAh")/100,soft:val("qSoft")/100,
+    shape:$("qShape").value,pal:$("qPal").value};
+}
+function encode(text){
+  var lv=["M","L"];
+  for(var i=0;i<lv.length;i++){try{var q=qrcode(0,lv[i]);q.addData(text);q.make();return q}catch(e){}}
+  return null;
+}
+function aligns(n){
+  var v=(n-17)/4;if(v<2)return [];
+  var na=Math.floor(v/7)+2,last=n-7,step=v===32?26:Math.ceil((v*4+4)/(na*2-2))*2,p=[6];
+  for(var k=na-2;k>=1;k--)p.push(last-k*step);
+  p.push(last);
+  var out=[];
+  for(var i=0;i<p.length;i++)for(var j=0;j<p.length;j++){
+    if((i===0&&j===0)||(i===0&&j===p.length-1)||(i===p.length-1&&j===0))continue;
+    out.push([p[i],p[j]]);
+  }
+  return out;
+}
+function isFunc(r,c,n,al){
+  if(r<=8&&c<=8)return true;
+  if(r<=8&&c>=n-8)return true;
+  if(r>=n-8&&c<=8)return true;
+  if(r===6||c===6)return true;
+  if(n>=45){
+    if(r<6&&c>=n-11&&c<=n-9)return true;
+    if(c<6&&r>=n-11&&r<=n-9)return true;
+  }
+  for(var i=0;i<al.length;i++){if(Math.abs(r-al[i][0])<=2&&Math.abs(c-al[i][1])<=2)return true}
+  return false;
+}
+function smooth(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)}
+function mask(u,v,o){
+  if(o.area==="off")return 0;
+  var dx=(u-o.ax)/(o.aw/2),dy=(v-o.ay)/(o.ah/2),d;
+  if(o.area==="oval")d=Math.sqrt(dx*dx+dy*dy);else d=Math.max(Math.abs(dx),Math.abs(dy));
+  var s=Math.max(0.02,o.soft);
+  return 1-smooth((d-(1-s))/s);
+}
+function dot(g,x,y,u,ratio,shape,col){
+  var d=Math.max(1.5,u*ratio),cx=x+u/2,cy=y+u/2;
+  g.fillStyle=col;
+  if(shape==="round"){g.beginPath();g.arc(cx,cy,d/2,0,6.2832);g.fill()}
+  else if(shape==="diamond"){var h=d*0.62;g.beginPath();g.moveTo(cx,cy-h);g.lineTo(cx+h,cy);g.lineTo(cx,cy+h);g.lineTo(cx-h,cy);g.closePath();g.fill()}
+  else if(shape==="heart"){
+    g.beginPath();g.moveTo(cx,cy+d*0.42);
+    g.bezierCurveTo(cx-d*0.75,cy+d*0.02,cx-d*0.5,cy-d*0.5,cx,cy-d*0.14);
+    g.bezierCurveTo(cx+d*0.5,cy-d*0.5,cx+d*0.75,cy+d*0.02,cx,cy+d*0.42);g.fill();
+  } else g.fillRect(cx-d/2,cy-d/2,d,d);
+}
+function renderCode(c,px,o,q){
+  var n=q.getModuleCount(),Z=4,unit=Math.max(4,Math.floor(px/(n+2*Z))),size=unit*(n+2*Z),A=n*unit;
+  c.width=c.height=size;
+  var g=c.getContext("2d",{willReadFrequently:true}),pal=PAL[o.pal]||PAL.bw,dark=pal[0],light=pal[1],off=Z*unit;
+  g.fillStyle="#fff";g.fillRect(0,0,size,size);
+  var al=aligns(n),r,cc;
+  if(S.img){
+    var oc=document.createElement("canvas");oc.width=oc.height=A;
+    var og=oc.getContext("2d",{willReadFrequently:true});
+    var iw=S.img.naturalWidth,ih=S.img.naturalHeight,s=Math.max(A/iw,A/ih)*o.zoom,dw=iw*s,dh=ih*s;
+    var mx=Math.max(0,(dw-A)/2),my=Math.max(0,(dh-A)/2);S.mx=mx;S.my=my;
+    og.fillStyle="#fff";og.fillRect(0,0,A,A);
+    og.drawImage(S.img,(A-dw)/2-S.px*mx,(A-dh)/2-S.py*my,dw,dh);
+    var id=og.getImageData(0,0,A,A),d=id.data,br=o.br,ct=o.ct,sat=o.sat,op=o.op;
+    for(var i=0;i<d.length;i+=4){
+      var R=d[i]*br,G=d[i+1]*br,B=d[i+2]*br;
+      R=(R-128)*ct+128;G=(G-128)*ct+128;B=(B-128)*ct+128;
+      var l=0.299*R+0.587*G+0.114*B;
+      R=l+(R-l)*sat;G=l+(G-l)*sat;B=l+(B-l)*sat;
+      R=255+(R-255)*op;G=255+(G-255)*op;B=255+(B-255)*op;
+      d[i]=R<0?0:R>255?255:R;d[i+1]=G<0?0:G>255?255:G;d[i+2]=B<0?0:B>255?255:B;
+    }
+    og.putImageData(id,0,0);
+    g.drawImage(oc,off,off);
+  } else {
+    g.fillStyle=light;g.fillRect(off,off,A,A);
+  }
+  for(r=0;r<n;r++){
+    for(cc=0;cc<n;cc++){
+      var dk=q.isDark(r,cc),x=off+cc*unit,y=off+r*unit,col=dk?dark:light;
+      if(isFunc(r,cc,n,al)){
+        if(S.img||dk){g.fillStyle=col;g.fillRect(x,y,unit,unit)}
+      } else if(S.img){
+        var m=mask((cc+0.5)/n,(r+0.5)/n,o);
+        var ratio=o.prot+(o.subj-o.prot)*m;
+        dot(g,x,y,unit,ratio,o.shape,col);
+      } else if(dk){
+        dot(g,x,y,unit,o.shape==="square"?1:0.94,o.shape,col);
+      }
+    }
+  }
+  return n;
+}
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function compose(target,code){
+  var cap=$("qCap").value.trim(),frame=$("qFrame").value==="kuzis",W0=code.width,g=target.getContext("2d");
+  if(!frame&&!cap){target.width=target.height=W0;g.drawImage(code,0,0);return}
+  var pad=Math.round(W0*0.05),capH=cap?Math.round(W0*0.17):0,bd=Math.max(3,Math.round(W0*0.011)),sh=frame?Math.round(W0*0.022):0;
+  var cw=W0+2*pad,ch=W0+2*pad+capH,W=cw+sh+bd*2,H=ch+sh+bd*2;
+  target.width=W;target.height=H;
+  g.fillStyle=frame?"#FFFCF2":"#fff";g.fillRect(0,0,W,H);
+  if(frame){
+    g.fillStyle="#171412";rr(g,bd+sh,bd+sh,cw,ch,bd*5);g.fill();
+    g.fillStyle="#fff";rr(g,bd,bd,cw,ch,bd*5);g.fill();
+    g.lineWidth=bd;g.strokeStyle="#171412";rr(g,bd,bd,cw,ch,bd*5);g.stroke();
+  }
+  g.drawImage(code,bd+pad,bd+pad);
+  if(cap){
+    var by=bd+pad+W0+pad*0.2,bh=capH+pad*0.8-pad*0.2;
+    if(frame){
+      g.save();rr(g,bd,bd,cw,ch,bd*5);g.clip();
+      g.fillStyle="#FFD048";g.fillRect(bd,bd+ch-capH-pad*0.4,cw,capH+pad*0.4);
+      g.restore();
+      g.lineWidth=bd;g.strokeStyle="#171412";g.beginPath();g.moveTo(bd,bd+ch-capH-pad*0.4);g.lineTo(bd+cw,bd+ch-capH-pad*0.4);g.stroke();
+    }
+    var fs=Math.round(capH*0.52);
+    g.fillStyle="#171412";g.textAlign="center";g.textBaseline="middle";
+    g.font='800 '+fs+'px "Baloo 2",Inter,system-ui,sans-serif';
+    var tx=bd+cw/2,ty=bd+ch-capH/2-(frame?pad*0.05:0)+pad*0.1;
+    var text=cap;while(g.measureText(text).width>cw*0.9&&fs>12){fs-=2;g.font='800 '+fs+'px "Baloo 2",Inter,system-ui,sans-serif'}
+    g.fillText(text,tx,ty);
+  }
+}
+function decode(c,px){
+  var t=document.createElement("canvas");t.width=t.height=px;
+  var g=t.getContext("2d",{willReadFrequently:true});g.imageSmoothingQuality="high";g.drawImage(c,0,0,px,px);
+  var id=g.getImageData(0,0,px,px);
+  var r=window.jsQR&&window.jsQR(id.data,px,px,{inversionAttempts:"dontInvert"});
+  return r?r.data:null;
+}
+function same(a,text){return !!a&&(a===text||/[^\x00-\x7f]/.test(text))}
+var status=$("qStatus"),info=$("qInfo"),raf=0,checkT=0,lastText="",lastN=0;
+function setStatus(cls,t){status.className=cls;status.textContent=t}
+function draw(){
+  var o=opts();
+  $("qProtV").textContent=Math.round(o.prot*100)+"%";$("qSubjV").textContent=Math.round(o.subj*100)+"%";
+  $("qOpV").textContent=Math.round(o.op*100)+"%";$("qBrV").textContent=Math.round(o.br*100)+"%";
+  $("qCtV").textContent=Math.round(o.ct*100)+"%";$("qSatV").textContent=Math.round(o.sat*100)+"%";
+  $("qZoomV").textContent=Math.round(o.zoom*100)+"%";
+  $("qAxV").textContent=Math.round(o.ax*100)+"%";$("qAyV").textContent=Math.round(o.ay*100)+"%";
+  $("qAwV").textContent=Math.round(o.aw*100)+"%";$("qAhV").textContent=Math.round(o.ah*100)+"%";$("qSoftV").textContent=Math.round(o.soft*100)+"%";
+  var areaOn=o.area!=="off"&&!!S.img;
+  ["qSubj","qAx","qAy","qAw","qAh","qSoft"].forEach(function(id){$(id).disabled=!areaOn});
+  ["qOp","qBr","qCt","qSat","qZoom"].forEach(function(id){$(id).disabled=!S.img});
+  $("qClear").disabled=!S.img;$("qReset").disabled=!S.img;$("qAuto").disabled=!S.img||S.busy;
+  if(!o.text){info.textContent="Upiši link ili tekst da se kod pojavi.";setStatus("warn","Upiši link ili tekst.");ctx.clearRect(0,0,cv.width,cv.height);return}
+  if(o.text.length>900){setStatus("bad","Tekst je predug za QR kod. Skrati link.");return}
+  var q=encode(o.text);
+  if(!q){setStatus("bad","Tekst je predug za QR kod. Skrati link.");return}
+  var n=renderCode(codeCv,900,o,q);lastN=n;lastText=o.text;
+  compose(cv,codeCv);
+  info.textContent="Kod ima "+n+" x "+n+" modula. Kraći link znači manje modula, veće točkice i lakše skeniranje.";
+  small.width=small.height=110;sctx.imageSmoothingQuality="high";sctx.fillStyle="#fff";sctx.fillRect(0,0,110,110);sctx.drawImage(codeCv,0,0,110,110);
+  clearTimeout(checkT);setStatus("","Provjeravam čitljivost");checkT=setTimeout(check,160);
+}
+function check(){
+  if(!lastText)return;
+  if(!window.jsQR){setStatus("warn","Provjera čitljivosti se još učitava.");setTimeout(check,400);return}
+  var big=same(decode(codeCv,900),lastText),sm=same(decode(codeCv,220),lastText);
+  if(big&&sm)setStatus("ok","Kod se čita, i na maloj veličini (kao na vizitki). Isprintani kod ipak testiraj na dva mobitela.");
+  else if(big)setStatus("warn","Čita se, ali na maloj veličini teže. Povećaj Zaštitu skeniranja, skrati link ili ga isprintaj veći.");
+  else setStatus("bad","Kod se ne čita. Povećaj Zaštitu skeniranja, smanji Prozirnost slike ili odaberi sliku s jasnijim motivom.");
+}
+function schedule(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;draw()})}
+document.querySelectorAll("#qForm input,#qForm select").forEach(function(el){
+  el.addEventListener("input",schedule);el.addEventListener("change",schedule);
+});
+function loadFile(f){
+  if(!f||!/^image\//.test(f.type)){setStatus("bad","To nije slika. Odaberi PNG, JPG ili WebP.");return}
+  if(f.size>20*1024*1024){setStatus("bad","Slika je prevelika (najviše 20 MB).");return}
+  if(S.url)URL.revokeObjectURL(S.url);
+  S.url=URL.createObjectURL(f);
+  var im=new Image();
+  im.onload=function(){S.img=im;S.px=0;S.py=0;$("qZoom").value=100;schedule()};
+  im.onerror=function(){setStatus("bad","Slika se ne može otvoriti. Probaj PNG ili JPG.")};
+  im.src=S.url;
+}
+$("qFile").addEventListener("change",function(e){loadFile(e.target.files[0])});
+var gp=$("qPrev");
+["dragenter","dragover"].forEach(function(ev){gp.addEventListener(ev,function(e){e.preventDefault();gp.classList.add("drop")})});
+["dragleave","drop"].forEach(function(ev){gp.addEventListener(ev,function(e){e.preventDefault();gp.classList.remove("drop")})});
+gp.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0])});
+$("qClear").addEventListener("click",function(){S.img=null;$("qFile").value="";schedule()});
+$("qReset").addEventListener("click",function(){
+  S.px=0;S.py=0;$("qZoom").value=100;$("qBr").value=100;$("qCt").value=100;$("qSat").value=100;$("qOp").value=100;schedule();
+});
+cv.addEventListener("pointerdown",function(e){
+  if(!S.img||!S.mx&&!S.my)return;
+  S.drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);cv.classList.add("drag");
+});
+cv.addEventListener("pointermove",function(e){
+  if(!S.drag)return;
+  var k=cv.width/cv.clientWidth,dx=(e.clientX-S.drag.x)*k,dy=(e.clientY-S.drag.y)*k;
+  S.drag.x=e.clientX;S.drag.y=e.clientY;
+  if(S.mx>0)S.px=Math.max(-1,Math.min(1,S.px-dx/S.mx));
+  if(S.my>0)S.py=Math.max(-1,Math.min(1,S.py-dy/S.my));
+  schedule();
+});
+function endDrag(){S.drag=null;cv.classList.remove("drag")}
+cv.addEventListener("pointerup",endDrag);cv.addEventListener("pointercancel",endDrag);
+cv.addEventListener("wheel",function(e){
+  if(!S.img)return;e.preventDefault();
+  var z=$("qZoom");z.value=Math.max(+z.min,Math.min(+z.max,+z.value-e.deltaY*0.2));schedule();
+},{passive:false});
+$("qAuto").addEventListener("click",function(){
+  if(S.busy||!S.img||!lastText)return;
+  S.busy=true;$("qAuto").disabled=true;setStatus("warn","Tražim najmanje točkice uz koje se kod čita");
+  var o=opts(),q=encode(o.text),tmp=document.createElement("canvas"),text=o.text;
+  function done(p,found){
+    S.busy=false;$("qProt").value=Math.min(100,p);draw();
+    setTimeout(function(){setStatus(found?"ok":"warn",found?"Namješteno: najmanje točkice uz koje se kod čita, plus mala rezerva.":"Čak ni s najvećim točkicama se ne čita. Probaj drugu sliku ili kraći link.")},400);
+  }
+  (function next(p){
+    if(p>100){done(100,false);return}
+    o.prot=p/100;renderCode(tmp,700,o,q);
+    if(same(decode(tmp,700),text)&&same(decode(tmp,220),text)){done(p+6,true);return}
+    setTimeout(function(){next(p+4)},0);
+  })(22);
+});
+$("qPreset").addEventListener("click",function(){
+  $("qShape").value="square";$("qPal").value="yellow";$("qFrame").value="kuzis";
+  if(!$("qCap").value.trim())$("qCap").value="Skeniraj me";
+  schedule();
+});
+$("qDl").addEventListener("click",function(){
+  var o=opts();if(!o.text)return;var q=encode(o.text);if(!q)return;
+  var px=+$("qSize").value,big=document.createElement("canvas"),out=document.createElement("canvas");
+  renderCode(big,px,o,q);compose(out,big);
+  out.toBlob(function(b){
+    var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="qr-atelje.png";document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);
+  },"image/png");
+});
+if(document.fonts&&document.fonts.load){document.fonts.load('800 40px "Baloo 2"').then(schedule)}
+window.addEventListener("load",schedule);
+draw();
+})();
+</script></body></html>
