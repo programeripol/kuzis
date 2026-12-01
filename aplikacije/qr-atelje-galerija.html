@@ -127,7 +127,7 @@ ARTISTS.forEach(function(a,i){
 });
 function layout(){
   vw=window.innerWidth;vh=window.innerHeight;
-  base=Math.max(112,Math.min(190,Math.min(vw,vh)*0.27));
+  base=Math.max(document.body.classList.contains("embed")?54:112,Math.min(190,Math.min(vw,vh)*0.27));
   var cw=base*2.45,ch=base*2.55;
   W=Math.max(5*cw,vw+base*2.4);H=Math.max(3*ch,vh+base*2.6);
   items.forEach(function(it){it.el.style.width=base+"px"});
@@ -205,6 +205,7 @@ window.addEventListener("keydown",function(e){
 });
 var modal=document.getElementById("modal"),lastFocus=null;
 function open(a,btn){
+  if(document.body.classList.contains("embed")&&window.innerHeight<420){try{parent.postMessage("kz-go",location.origin)}catch(x){}return}
   lastFocus=btn;touched();
   document.getElementById("mImg").src="/assets/qr/"+a.id+".webp";
   document.getElementById("mImg").alt="QR kod: "+a.name;
