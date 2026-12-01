@@ -213,7 +213,7 @@ function open(a,btn){
   document.getElementById("mImg").src="/assets/qr/"+a.id+".webp";
   document.getElementById("mImg").alt="QR kod: "+a.name;
   document.getElementById("mName").textContent=a.name;
-  document.getElementById("mTag").textContent=a.tag;
+  var _t=document.getElementById("mTag"),_c=/^(Pula|Rijeka|Zagreb|Split|Samobor)$/.test(a.tag||"");_t.textContent=_c?"":a.tag;_t.style.display=(_c||!a.tag)?"none":"";
   document.getElementById("mBio").textContent=a.bio;
   document.getElementById("mGo").href=a.url;
   var bb=document.getElementById("mBuy");if(a.buy){bb.href=a.buy;bb.hidden=false}else{bb.hidden=true}
