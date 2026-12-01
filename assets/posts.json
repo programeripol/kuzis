@@ -50,6 +50,16 @@
     "excerpt": "Slike su najveći dio težine stranice i najčešći razlog spore prve slike. Koji format odabrati, koliko KB je dovoljno i zašto glavnu sliku nikad ne odgađaš."
   },
   {
+    "href": "/blog/canva-qr-kodovi-vrste-art",
+    "title": "QR kod: tko ga je izmislio i kako ga napraviti u Canvi",
+    "category": "Canva",
+    "date": "1. pro 2026.",
+    "iso": "2026-12-01",
+    "readingTime": 8,
+    "img": "/assets/canva-qr-kodovi-vrste-art.webp",
+    "excerpt": "Kako je QR kod nastao uz igru Go, što o njemu malo tko zna, kako izgledaju običan i art kod i zašto je Coinbaseov kod srušio stranicu. Plus kako ga napraviti u Canvi."
+  },
+  {
     "href": "/blog/canva-ai-kontrole-iskljuci-generativni-ai",
     "title": "Canva sad može isključiti AI: gdje je prekidač i što ostaje",
     "category": "Canva",
