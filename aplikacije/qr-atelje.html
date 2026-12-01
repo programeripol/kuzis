@@ -542,7 +542,7 @@ function draw(){
   if(!q){setStatus("bad","Tekst je predug za QR kod. Skrati link.");return}
   var n=renderCode(codeCv,900,o,q);lastN=n;lastText=o.text;
   compose(cv,codeCv);
-  info.textContent="Kod ima "+n+" x "+n+" modula. Kraći link znači manje modula, veće točkice i lakše skeniranje.";
+  var tx=String(o.text||"").trim(),what=/^(https?:\/\/|www\.)\S+$/i.test(tx)?"Kad netko skenira kod, otvorit će mu se ova stranica.":(/^[^\s\/]+\.[a-z]{2,}(\/\S*)?$/i.test(tx)?"Dodaj https:// na početak, jer neki mobitel bez toga prikaže samo tekst i ne otvori stranicu.":"Ovo nije link, pa se skeniranjem ništa ne otvara. Mobitel će samo prikazati ovaj tekst, a može ga i kopirati.");info.textContent="";[what,"Kod je mreža od "+n+" x "+n+" sitnih kvadrata (zovu se moduli). Što je tekst kraći, kvadrata je manje, pa su veći i kod se lakše skenira."].forEach(function(t){var p=document.createElement("span");p.style.display="block";p.style.marginTop="3px";p.textContent=t;info.appendChild(p)});
   small.width=small.height=110;sctx.imageSmoothingQuality="high";sctx.fillStyle="#fff";sctx.fillRect(0,0,110,110);sctx.drawImage(codeCv,0,0,110,110);
   clearTimeout(checkT);setStatus("","Provjeravam čitljivost");checkT=setTimeout(check,160);
 }
