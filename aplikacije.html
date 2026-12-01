@@ -91,7 +91,7 @@ ul.cl li{margin-bottom:6px}
 .app .go{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;background:#171412;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700}
 .apps:has(.appw){grid-template-columns:minmax(0,760px)}
 .appw{padding:0;min-height:0}.appw:hover{transform:none;box-shadow:5px 5px 0 #171412}
-.appw .aw{height:min(520px,70svh);background:#B9C4DE;border-bottom:3px solid #171412}
+.appw .aw{aspect-ratio:16/9;max-height:70svh;background:#B9C4DE;border-bottom:3px solid #171412}
 .appw iframe{display:block;width:100%;height:100%;border:0}
 .appw .ab{padding:20px}.appw h3{margin:10px 0 6px;max-width:none}.appw p{max-width:none;margin-bottom:14px}
 .app img{position:absolute;right:14px;bottom:14px;width:88px;height:88px;border:3px solid #171412;border-radius:12px;background:#fff}
@@ -102,7 +102,7 @@ ul.cl li{margin-bottom:6px}
 <div class="apps">
  <div class="app appw">
   <div class="aw"><iframe src="/aplikacije/qr-atelje-galerija?embed=1" title="Galerija lebdećih QR kodova umjetnika" loading="lazy"></iframe></div>
-  <div class="ab"><span class="mono">Besplatni alat</span><h3>QR Atelje</h3><p>Napravi QR kod od svoje slike i pogledaj lebdeću galeriju umjetnika. Povuci kodove po nebu.</p><a class="btn" href="/aplikacije/qr-atelje">Otvori QR Atelje</a></div>
+  <div class="ab"><span class="mono">Aplikacija</span><h3>QR Atelje</h3><p>QR kod može biti art. Napravi svoj art QR kod besplatno.</p><a class="btn" href="/aplikacije/qr-atelje">Otvori QR Atelje</a></div>
  </div>
 </div>
 <h2>Koje aplikacije dolaze?</h2>
@@ -147,4 +147,4 @@ ul.cl li{margin-bottom:6px}
 <a href="#" style="text-decoration:none;color:inherit;transition:color .2s ease" class="fh">Privatnost</a>
 </span>
 </div>
-</footer><script>window.addEventListener("message",function(e){if(e.origin===location.origin&&e.data==="kz-make")location.href="/aplikacije/qr-atelje#napravi"});</script><script src="/assets/nav-behavior.js" defer></script></body></html>
+</footer><script>window.addEventListener("message",function(e){if(e.origin===location.origin&&e.data==="kz-make")location.href="/aplikacije/qr-atelje#napravi";if(e.origin===location.origin&&e.data==="kz-go")location.href="/aplikacije/qr-atelje"});</script><script src="/assets/nav-behavior.js" defer></script></body></html>
