@@ -166,7 +166,7 @@
     });
     /* narudžba po koracima */
     var koraci=[].slice.call(form.querySelectorAll('.ko-korak')),dosao=1;
-    function otvoriK(n){koraci.forEach(function(k,i){var o=i===n-1;k.classList.toggle('otvoren',o);k.classList.toggle('gotov',i<dosao-1&&!o);k.querySelector('.ko-kh').setAttribute('aria-expanded',o?'true':'false')});sazmi()}
+    function otvoriK(n){koraci.forEach(function(k,i){var o=i===n-1;k.classList.toggle('otvoren',o);k.classList.toggle('gotov',i<dosao-1&&!o);k.querySelector('.ko-kh').setAttribute('aria-expanded',o?'true':'false')});var put=document.getElementById('ko-put');if(put){[].slice.call(put.children).forEach(function(li,i){li.classList.toggle('aktivan',i===n-1);li.classList.toggle('gotov',i<n-1);if(i===n-1)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')})}sazmi()}
     function vr(n){return form[n]?form[n].value.trim():''}
     function sazmi(){
       var s1=koraci[0].querySelector('.ko-ks'),s2=koraci[1].querySelector('.ko-ks');
@@ -233,3 +233,9 @@ var r=o.getBoundingClientRect(),p=(r.top+r.height/2-innerHeight/2)/innerHeight;
 o.style.setProperty('--sr',sw.toFixed(2)+'deg');o.style.setProperty('--sy',(Math.max(-1,Math.min(1,p))*-14+Math.max(-1,Math.min(1,vel/14))*-8).toFixed(1)+'px');
 if(vis||Math.abs(sw)>.02){requestAnimationFrame(f)}else run=false}
 addEventListener('scroll',go,{passive:true});})();
+
+(function(){var h=document.getElementById('pn-hrpa');if(!h)return;var k=[].slice.call(h.querySelectorAll('.pn-kart'));
+function st(){k.forEach(function(b){b.setAttribute('data-p',b.dataset.p)})}
+h.addEventListener('click',function(e){var b=e.target.closest('.pn-kart');if(!b)return;
+k.forEach(function(x){x.dataset.p=(+x.dataset.p+k.length-1)%k.length});});
+})();
