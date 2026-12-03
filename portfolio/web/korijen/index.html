@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<base href="/portfolio/web/korijen/">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://kuzis.hr/portfolio/web/korijen/">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Korijen | Domaći povrtni dodatak jelima</title>
+<meta name="description" content="Korijen je domaći povrtni dodatak jelima po bakinom receptu. Od hrvatskog povrća, bez aditiva i glutena, veganski. Zamjena za klasičnu vegetu.">
+<meta name="theme-color" content="#2b5c3e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Korijen | Promjene počinju iz korijena">
+<meta property="og:description" content="Domaći povrtni dodatak jelima po bakinom tajnom receptu. Bez aditiva i glutena.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Plan: domaća kuhinja. Papir, tamnozelena iz logotipa, narančasta iz teglice, kariran stolnjak kao ukras. Mobilni raspored je osnova, od 860 px nadalje redovi se slažu u stupce. */
+:root{
+  --zelena:#2b5c3e;
+  --zelena-tamna:#1d3f2a;
+  --narancasta:#f28c0f;
+  --narancasta-tamna:#d97700;
+  --papir:#fff8ec;
+  --papir-tamni:#f6ead2;
+  --kartica:#ffffff;
+  --tinta:#2b2a26;
+  --tinta-meka:#5c5a52;
+  --linija:#ecdcc0;
+  --kariran:rgba(242,140,15,.18);
+  --display:'Pacifico','Brush Script MT',cursive;
+  --tekst:'Quicksand','Trebuchet MS',system-ui,sans-serif;
+  --r:22px;
+  --zaglavlje:64px;
+  --tabbar:70px;
+  --sirina:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--zaglavlje) + 12px);-webkit-text-size-adjust:100%}
+body{font-family:var(--tekst);color:var(--tinta);background:var(--papir);font-size:16px;line-height:1.6;overflow-x:hidden;padding-bottom:calc(var(--tabbar) + env(safe-area-inset-bottom))}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--narancasta);outline-offset:3px;border-radius:8px}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.25;color:var(--tinta);text-wrap:balance}
+h1{font-size:clamp(28px,7vw,52px)}
+h2{font-size:clamp(25px,5.5vw,38px)}
+h3{font-size:20px;color:var(--zelena)}
+p{margin-top:12px;text-wrap:pretty}
+.drzac{width:100%;max-width:var(--sirina);margin:0 auto;padding:0 18px}
+.sekcija{padding:44px 0}
+.sekcija.pozadina{background:var(--papir-tamni)}
+.uvod{max-width:60ch;color:var(--tinta-meka)}
+
+/* kariran rub */
+.rub{height:16px;background-color:#fff;background-image:repeating-linear-gradient(0deg,var(--kariran) 0 8px,transparent 8px 16px),repeating-linear-gradient(90deg,var(--kariran) 0 8px,transparent 8px 16px);border-top:1px solid var(--linija);border-bottom:1px solid var(--linija)}
+
+/* gumbi */
+.gumb{display:inline-flex;align-items:center;justify-content:center;height:50px;min-width:120px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;letter-spacing:.05em;text-decoration:none;text-transform:uppercase;transition:transform .12s,box-shadow .12s}
+.gumb:hover{transform:translateY(-2px)}
+.gumb:active{transform:translateY(1px)}
+.gumb.glavni{background:var(--narancasta);color:#fff;box-shadow:0 5px 0 var(--narancasta-tamna)}
+.gumb.sporedni{background:#fff;color:var(--zelena);border:1.5px solid var(--linija);box-shadow:0 5px 0 var(--linija)}
+.gumb.mali{height:40px;min-width:0;padding:0 20px;font-size:14px;box-shadow:0 3px 0 var(--narancasta-tamna)}
+.redGumba{display:flex;flex-wrap:wrap;gap:16px;margin-top:26px}
+
+/* zaglavlje */
+.zaglavlje{position:sticky;top:0;z-index:20;background:rgba(255,248,236,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--linija);padding-top:env(safe-area-inset-top)}
+.zaglavlje .drzac{height:var(--zaglavlje);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo img{height:36px;width:auto}
+.izbornik{display:none}
+.drustvene{display:flex;align-items:center;gap:4px}
+.ik{width:44px;height:44px;display:grid;place-items:center;color:var(--zelena);border-radius:14px;transition:color .15s,background .15s}
+.ik:hover{color:var(--narancasta);background:rgba(242,140,15,.12)}
+.ik svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero */
+.hero{padding:26px 0 34px;overflow:hidden}
+.hero .drzac{display:grid;gap:22px}
+.hero-tekst{text-align:center}
+.hero-tekst .lead{max-width:34ch;margin-left:auto;margin-right:auto;font-size:18px}
+.oznaka{display:inline-block;margin-top:16px;font-family:var(--display);color:var(--narancasta);font-size:22px;text-decoration:none}
+.hero-tekst .redGumba{justify-content:center}
+.hero-slika{position:relative}
+.slajder{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r);background:#fff;border:1.5px solid var(--linija);aspect-ratio:1/.8}
+.slajder::-webkit-scrollbar{display:none}
+.slajd{flex:0 0 100%;min-width:0;scroll-snap-align:center}
+.slajd img{width:100%;height:100%;object-fit:contain}
+.slajd.puni img{object-fit:cover}
+.tockice{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:8px}
+.tockice button{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.85);border:1.5px solid var(--zelena)}
+.tockice button[aria-current="true"]{background:var(--narancasta);border-color:var(--narancasta);width:26px;border-radius:6px}
+.strelica{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;background:rgba(255,248,236,.95);display:grid;place-items:center;color:var(--zelena);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.strelica.l{left:10px}.strelica.d{right:10px}
+.strelica svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* značke */
+.znacke{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.znacka{background:#fff;border:1.5px solid var(--linija);border-radius:16px;height:60px;padding:0 14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;color:var(--zelena)}
+.znacka i{flex:0 0 26px;height:26px;border-radius:50%;background:var(--narancasta);display:grid;place-items:center}
+.znacka i svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* više: što, zašto, kako, kad */
+.mreza4{display:grid;gap:16px;margin-top:24px}
+.kartica{background:#fff;border:1.5px solid var(--linija);border-radius:var(--r);padding:20px 20px 10px}
+.kartica h3{font-size:26px;text-align:center;margin-bottom:8px}
+.kartica ul{list-style:none}
+.kartica li{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px dashed var(--linija);color:var(--zelena-tamna);font-weight:600}
+.kartica li:first-child{border-top:0}
+.kartica li::before{content:"";flex:0 0 22px;height:22px;margin-top:2px;border-radius:50%;background:var(--narancasta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.kartica.narancasta{background:var(--narancasta);border-color:var(--narancasta);padding-bottom:22px}
+.kartica.narancasta h3{color:#fff}
+.kartica.narancasta li{color:#fff;border-top-color:rgba(255,255,255,.45)}
+.kartica.narancasta li::before{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f28c0f' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.kad{font-family:var(--display);font-size:30px;text-align:center;margin-top:14px;color:#fff;line-height:1.3}
+
+/* galerija */
+.galerija{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:22px -18px 0;padding:4px 18px 10px}
+.galerija::-webkit-scrollbar{display:none}
+.galerija a{flex:0 0 62%;min-width:0;scroll-snap-align:start;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 3px 14px rgba(60,40,10,.16);aspect-ratio:1/1;transform:rotate(-1deg)}
+.galerija a:nth-child(even){transform:rotate(1deg)}
+.galerija img{width:100%;height:100%;object-fit:cover}
+
+/* o nama */
+.prica{display:grid;gap:24px}
+.pismo{background:#fff;border:1.5px solid var(--linija);border-radius:var(--r);padding:22px 20px 26px}
+.pismo h2{margin-bottom:4px}
+.foto{margin:20px 0 8px;border-radius:14px;overflow:hidden;border:6px solid #fff;box-shadow:0 3px 14px rgba(60,40,10,.18);transform:rotate(-1deg);background:#fff}
+.foto.d{transform:rotate(1deg)}
+.foto img{width:100%;aspect-ratio:1.6/1;object-fit:cover}
+.potpis{height:78px;width:auto;margin-top:8px}
+.fotostup{display:none}
+
+/* recepti */
+.recept{margin-top:24px;background:#fff;border:1.5px solid var(--linija);border-radius:var(--r);overflow:hidden}
+.recept>img{width:100%;aspect-ratio:1.17/1;object-fit:cover}
+.recept .tijelo{padding:20px}
+.recept h3{font-size:24px}
+.pod{font-size:18px;margin-top:20px}
+.sastojci{list-style:none;margin-top:8px}
+.sastojci li{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px dashed var(--linija);font-weight:600}
+.sastojci li:first-child{border-top:0}
+.sastojci li span:last-child{color:var(--narancasta-tamna);text-align:right}
+.koraci{list-style:none;counter-reset:k;margin-top:8px}
+.koraci li{counter-increment:k;position:relative;padding:10px 0 10px 46px;min-height:46px}
+.koraci li::before{content:counter(k);position:absolute;left:0;top:8px;width:34px;height:34px;border-radius:50%;background:var(--zelena);color:#fff;font-family:var(--display);display:grid;place-items:center;font-size:16px;line-height:1;padding-top:3px}
+.dobar{font-family:var(--display);color:var(--narancasta);font-size:26px;text-align:right;margin-top:8px}
+.posalji{margin-top:22px;background:var(--zelena);color:#fff;border-radius:var(--r);padding:22px;display:grid;gap:10px;align-items:center}
+.posalji h3{color:#fff}
+.posalji p{margin:0}
+.posalji a{color:#ffd9a0;font-weight:700;word-break:break-all}
+.zlica{display:none}
+
+/* trgovine */
+.trazi{display:flex;gap:10px;margin-top:20px;max-width:520px}
+.trazi input{flex:1;min-width:0;height:50px;border:1.5px solid var(--zelena);border-radius:14px;padding:0 14px;font:inherit;background:#fff;color:var(--tinta)}
+.lanci{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.lanac{background:#fff;border:1.5px solid var(--linija);border-radius:var(--r);min-height:112px;padding:14px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.lanac b{font-family:var(--display);font-weight:400;font-size:24px;color:var(--zelena)}
+.lanac span{font-size:14px;color:var(--tinta-meka)}
+.lanac.siroki{grid-column:1/-1}
+.bilj{margin-top:20px;background:rgba(242,140,15,.13);border-radius:14px;padding:14px 16px;font-size:15px;max-width:60ch}
+
+/* kontakt */
+.kontakt{display:grid;gap:28px}
+.adresa{font-weight:700;color:var(--zelena);word-break:break-all;font-size:18px}
+.kontakt-red{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.polja{display:grid;gap:14px;margin-top:18px}
+.polja label{font-weight:700;font-size:14px;color:var(--zelena);display:block;margin-bottom:4px}
+.polja input,.polja textarea{width:100%;border:1.5px solid var(--zelena);border-radius:14px;padding:12px 14px;font:inherit;background:#fff;color:var(--tinta)}
+.polja input{height:50px}
+.polja textarea{height:160px;resize:vertical}
+.javi{margin-top:12px;font-size:15px;color:var(--zelena-tamna);min-height:48px}
+
+/* podnožje */
+.podnozje{background:var(--zelena-tamna);color:#f3ead6;padding:40px 0 30px}
+.podnozje .drzac{display:grid;gap:22px}
+.podnozje .logo img{height:44px}
+.podnozje .ik{color:#f3ead6}
+.podnozje .ik:hover{color:#ffb454;background:rgba(255,255,255,.08)}
+.podnozje nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.podnozje nav a{text-decoration:none;font-weight:600}
+.podnozje nav a:hover{color:#ffb454}
+.izradio{display:flex;align-items:center;gap:10px;font-size:14px;color:#d9ceb6;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);padding-top:20px}
+.izradio a{display:inline-flex;align-items:center;background:#fff;border-radius:10px;padding:5px 12px}
+.izradio img{height:22px;width:auto}
+
+/* donja traka (mobitel) */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;height:calc(var(--tabbar) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--linija)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:.07em;color:var(--zelena);opacity:.6;position:relative;text-transform:uppercase}
+.tabbar a img{height:32px;width:auto}
+.tabbar a[aria-current="true"]{opacity:1}
+.tabbar a[aria-current="true"]::after{content:"";position:absolute;top:0;left:30%;right:30%;height:4px;border-radius:0 0 4px 4px;background:var(--narancasta)}
+
+/* tablet */
+@media (min-width:600px){
+  .mreza4{grid-template-columns:1fr 1fr}
+  .znacke{grid-template-columns:repeat(4,1fr)}
+  .galerija a{flex-basis:34%}
+}
+
+/* računalo */
+@media (min-width:860px){
+  body{font-size:18px;padding-bottom:0}
+  .drzac{padding:0 32px}
+  .sekcija{padding:76px 0}
+  .tabbar{display:none}
+  .zaglavlje .drzac{height:76px}
+  :root{--zaglavlje:76px}
+  .logo img{height:44px}
+  .izbornik{display:flex;align-items:center;gap:30px}
+  .izbornik a{text-decoration:none;font-weight:700;color:var(--zelena);letter-spacing:.03em;padding:8px 2px;border-bottom:3px solid transparent}
+  .izbornik a:hover,.izbornik a.aktivan{border-bottom-color:var(--narancasta)}
+  .hero{padding:56px 0 64px}
+  .hero .drzac{grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+  .hero-tekst{text-align:left}
+  .hero-tekst .lead{margin-left:0;font-size:20px}
+  .hero-tekst .redGumba{justify-content:flex-start}
+  .znacke{margin-top:38px}
+  .mreza4{grid-template-columns:repeat(4,1fr);gap:20px;align-items:start}
+  .kartica{padding:24px 22px 12px}
+  .galerija{margin:30px 0 0;padding:6px 6px 14px;overflow:visible;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .galerija a{flex:none}
+  .galerija a:nth-child(n+5){display:none}
+  .prica{grid-template-columns:1.25fr .85fr;gap:56px;align-items:start}
+  .pismo{padding:40px 44px 44px}
+  .pismo .foto{display:none}
+  .fotostup{display:grid;gap:26px;position:sticky;top:calc(var(--zaglavlje) + 24px)}
+  .fotostup .foto{display:block;margin:0}
+  .recept{display:grid;grid-template-columns:.8fr 1.5fr;margin-top:34px}
+  .recept>img{height:100%;min-height:380px;aspect-ratio:auto;object-fit:cover}
+  .recept .tijelo{padding:36px 40px}
+  .recept .tijelo .kolone{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .posalji{grid-template-columns:auto 1fr;gap:30px;padding:26px 34px;position:relative}
+  .lanci{grid-template-columns:repeat(3,1fr)}
+  .lanac.siroki{grid-column:auto}
+  .kontakt{grid-template-columns:1fr 1.1fr;gap:64px;align-items:start}
+  .zlica{display:block;margin-top:28px;max-width:340px;border-radius:18px;border:6px solid #fff;box-shadow:0 3px 14px rgba(60,40,10,.18);transform:rotate(-2deg)}
+  .podnozje .drzac{grid-template-columns:auto 1fr auto;align-items:center;gap:40px}
+  .podnozje .izradio{grid-column:1/-1}
+}
+@media (min-width:1100px){
+  .hero .drzac{gap:80px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gumb{transition:none}}
+
+.kupi-naslov{margin:34px 0 14px;font-size:1.35rem;color:var(--zelena)}
+.kupi{display:grid;grid-template-columns:1fr;gap:10px}
+.kupi-red{background:var(--kartica);border:1.5px solid var(--linija);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;text-align:left}
+.kupi-red b{color:var(--zelena)}
+.kupi-red span{color:var(--tinta-meka);font-size:.95rem}
+.kupi-red ul{margin:6px 0 0;padding-left:18px;color:var(--tinta-meka);font-size:.95rem;display:grid;gap:4px}
+@media(min-width:700px){.kupi{grid-template-columns:1fr 1fr}.kupi-red.siroki{grid-column:1/-1}.kupi-red ul{grid-template-columns:1fr 1fr;column-gap:28px}}
+
+.put{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;text-align:left}
+.put li{background:var(--kartica);border:1.5px solid var(--linija);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.put li b{color:var(--narancasta-tamna);font-size:1.05rem}
+.put li span{color:var(--tinta-meka);font-size:.97rem;line-height:1.5}
+.put .startaj{width:150px;height:auto;margin-top:8px;border-radius:8px}
+.mediji{display:grid;gap:10px}
+.mediji a.kupi-red{text-decoration:none;color:inherit}
+.mediji a.kupi-red b{text-decoration:underline;text-underline-offset:3px}
+@media(min-width:700px){.put{grid-template-columns:1fr 1fr}.mediji{grid-template-columns:repeat(3,1fr)}}
+.put .grupa{width:100%;height:auto;margin-top:10px;border-radius:12px}
+.mediji{grid-template-columns:1fr}@media(min-width:700px){.mediji{grid-template-columns:repeat(2,1fr)!important}}
+
+/* 2027: bijela podloga, zaglavlje bez crte, podnožje kao zaobljena kartica */
+:root{--papir:#fff;--papir-tamni:#fff}
+body{background:#fff}
+.zaglavlje{background:rgba(255,255,255,.92);border-bottom:0;box-shadow:none}
+.sekcija.pozadina{background:#fff}
+.podnozje{background:#fff;color:#f3ead6;padding:28px 12px calc(20px + 0px)}
+.pod-kartica{max-width:1100px;margin:0 auto;background:var(--zelena-tamna);border-radius:32px;padding:30px 22px 22px;display:grid;gap:28px}
+.pod-gore{display:grid;gap:12px;justify-items:start}
+.pod-gore .logo img{height:46px;width:auto}
+.pod-slogan{font-family:var(--display);font-size:1.5rem;line-height:1.25;color:#fff;margin:0;max-width:16ch}
+.pod-cta{display:inline-flex;align-items:center;height:48px;padding:0 26px;border-radius:999px;background:var(--narancasta);color:#fff;font-weight:700;text-decoration:none;margin-top:4px}
+.pod-cta:hover{background:var(--narancasta-tamna)}
+.pod-mreza{display:grid;gap:24px}
+.podnozje nav{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}
+.podnozje nav a{padding:10px 0;font-weight:600;color:#f3ead6;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.12)}
+.pod-mreze{display:flex;flex-wrap:wrap;gap:10px}
+.pod-pilula{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px 0 14px;border-radius:999px;background:rgba(255,255,255,.1);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;transition:background .15s}
+.pod-pilula:hover{background:rgba(255,255,255,.2)}
+.pod-pilula svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pod-dno{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-top:6px;color:rgba(243,234,214,.75);font-size:.9rem}
+.pod-dno .oznaka{color:#ffb454}
+.pod-dno .izradio{display:flex;align-items:center;gap:8px;border-top:0;padding-top:0}
+@media(min-width:860px){
+.podnozje{padding:40px 24px 28px}
+.pod-kartica{padding:44px 48px 28px;gap:34px}
+.pod-gore{grid-template-columns:auto 1fr auto;align-items:center;gap:28px}
+.pod-slogan{max-width:none;font-size:1.7rem}
+.pod-mreza{grid-template-columns:1fr auto;align-items:start;gap:48px}
+.podnozje nav{grid-template-columns:repeat(3,auto);gap:4px 34px}
+.podnozje nav a{border-bottom:0}
+.pod-mreze{justify-content:flex-end}
+}
+</style>
+</head>
+<body>
+
+<header class="zaglavlje">
+  <div class="drzac">
+    <a class="logo" href="#pocetna" aria-label="Korijen, na vrh"><img src="img/logo.png" alt="Korijen" width="150" height="53"></a>
+    <nav class="izbornik" aria-label="Glavni izbornik">
+      <a href="#vise">Više o Korijenu</a>
+      <a href="#o-nama">O nama</a>
+      <a href="#recepti">Recepti</a>
+      <a href="#trgovine">Trgovine</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" id="pocetna" aria-label="Početna">
+    <div class="drzac">
+      <div class="hero-tekst">
+        <h1>Promjene počinju iz korijena!</h1>
+        <p class="lead">U ovoj šarenoj teglici pronađite savršenu zamjenu za klasičnu vegetu.</p>
+        <p class="lead">Bez aditiva i glutena, samo esencija domaćeg povrća pripremljena prema tajnoj bakinoj recepturi.</p>
+        <a class="oznaka" href="https://www.instagram.com/explore/tags/korijenizirajse/" target="_blank" rel="noopener">#korijenizirajse</a>
+        <div class="redGumba">
+          <a class="gumb glavni" href="#trgovine">Kupi</a>
+          <a class="gumb sporedni" href="#vise">Više</a>
+        </div>
+      </div>
+      <div class="hero-slika">
+        <div class="slajder" id="slajder" tabindex="0" aria-label="Fotografije Korijena">
+          <div class="slajd"><img src="img/staklenka-akvarel.webp" alt="Staklenka Korijena okružena akvarelom povrća" width="720" height="681"></div>
+          <div class="slajd puni"><img src="img/staklenka-zlica.webp" alt="Korijen na žlici iznad otvorene staklenke, uz peršin i papriku" width="720" height="506" loading="lazy"></div>
+          <div class="slajd puni"><img src="img/staklenka-kosara.webp" alt="Staklenka Korijena ispred košare s povrćem" width="720" height="506" loading="lazy"></div>
+          <div class="slajd puni"><img src="img/korijen-piramida.webp" alt="Piramida teglica Korijena među svježim povrćem" width="1000" height="646" loading="lazy"></div>
+          <div class="slajd puni"><img src="img/tina-vaga.webp" alt="Tina Popović u kuhinji uz vagu, svježe povrće i teglice Korijena" width="900" height="1040" loading="lazy" style="object-position:50% 22%"></div>
+          <div class="slajd puni"><img src="img/korijen-rezanje.webp" alt="Rezanje mrkve i peršina uz teglicu Korijena" width="1000" height="997" loading="lazy" style="object-position:50% 62%"></div>
+          <div class="slajd puni"><img src="img/korijen-tirkiz.webp" alt="Teglica Korijena među rajčicom, paprikom i mrkvom" width="1000" height="563" loading="lazy"></div>
+          <div class="slajd puni"><img src="img/korijen-zlica-svjeze.webp" alt="Žlica Korijena iznad otvorene teglice uz svježe povrće" width="700" height="1049" loading="lazy" style="object-position:50% 40%"></div>
+          <div class="slajd puni"><img src="img/korijen-ruka.webp" alt="Teglica Korijena u ruci" width="1000" height="563" loading="lazy"></div>
+        </div>
+        <button class="strelica l" id="sPrije" type="button" aria-label="Prethodna slika"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="strelica d" id="sPoslije" type="button" aria-label="Sljedeća slika"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+        <div class="tockice" id="tockice"></div>
+      </div>
+    </div>
+    <div class="drzac">
+      <div class="znacke" style="grid-column:1/-1">
+        <div class="znacka"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>100% domaće</div>
+        <div class="znacka"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Bez glutena</div>
+        <div class="znacka"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Bez aditiva</div>
+        <div class="znacka"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Veganski</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rub" aria-hidden="true"></div>
+
+  <section class="sekcija" id="vise" aria-labelledby="vise-naslov">
+    <div class="drzac">
+      <h2 id="vise-naslov">Sve o Korijenu</h2>
+      <div class="mreza4">
+        <article class="kartica narancasta">
+          <h3>Što</h3>
+          <ul>
+            <li>100% domaće</li>
+            <li>od hrvatskog povrća</li>
+            <li>prema bakinom tajnom receptu</li>
+            <li>bez aditiva i štetnih konzervansa</li>
+            <li>bez glutena</li>
+            <li>konzervirano samo uz pomoć soli</li>
+          </ul>
+        </article>
+        <article class="kartica">
+          <h3>Zašto</h3>
+          <ul>
+            <li>umjesto sušenog povrća jedete svježe</li>
+            <li>začin za juhe i variva i marinada za meso i ribu</li>
+            <li>za bake i unuke</li>
+            <li>za vegane i mesojede</li>
+            <li>za one koji paze na zdravlje, ali i one koji ne paze :)</li>
+          </ul>
+        </article>
+        <article class="kartica">
+          <h3>Kako</h3>
+          <ul>
+            <li>dodavati po malo i prilagoditi vlastitom ukusu</li>
+            <li><b>1 L hrane = 1 jušna žlica Korijena</b></li>
+            <li>za marinadu: meso premazati s 1/2 čajne žličice Korijena</li>
+            <li>nakon otvaranja čuvati u hladnjaku</li>
+          </ul>
+        </article>
+        <article class="kartica narancasta">
+          <h3>Kad</h3>
+          <p class="kad">baš uvijek :)</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcija pozadina" id="korijenizirajse" aria-labelledby="gal-naslov">
+    <div class="drzac">
+      <h2 id="gal-naslov">Korijeniziraj se</h2>
+      <p class="uvod">Korijen u vašim kuhinjama i na policama. Označite svoju teglicu s #korijenizirajse.</p>
+      <div class="galerija">
+        <a href="https://www.instagram.com/korijen_zdravlja/" target="_blank" rel="noopener" aria-label="Korijen na Instagramu"><img src="img/g1.webp" alt="Staklenka Korijena uz češnjak" width="476" height="474" loading="lazy"></a>
+        <a href="https://www.instagram.com/korijen_zdravlja/" target="_blank" rel="noopener" aria-label="Korijen na Instagramu"><img src="img/g2.webp" alt="Korijen na žlici nad staklenkom" width="476" height="476" loading="lazy"></a>
+        <a href="https://www.instagram.com/korijen_zdravlja/" target="_blank" rel="noopener" aria-label="Korijen na Instagramu"><img src="img/g3.webp" alt="Staklenka Korijena u ruci uz more" width="472" height="400" loading="lazy"></a>
+        <a href="https://www.instagram.com/korijen_zdravlja/" target="_blank" rel="noopener" aria-label="Korijen na Instagramu"><img src="img/g4.webp" alt="Korijen na polici u trgovini" width="472" height="476" loading="lazy"></a>
+        <a href="https://www.instagram.com/korijen_zdravlja/" target="_blank" rel="noopener" aria-label="Korijen na Instagramu"><img src="img/g5.webp" alt="Staklenka Korijena uz narezanu mrkvu" width="472" height="400" loading="lazy"></a>
+        <a href="https://www.instagram.com/korijen_zdravlja/" target="_blank" rel="noopener" aria-label="Korijen na Instagramu"><img src="img/g6.webp" alt="Korijen uz svježe povrće" width="476" height="476" loading="lazy"></a>
+        <a href="https://www.instagram.com/korijen_zdravlja/" target="_blank" rel="noopener" aria-label="Korijen na Instagramu"><img src="img/g7.webp" alt="Staklenke Korijena na polici" width="476" height="400" loading="lazy"></a>
+      </div>
+      <div class="redGumba"><a class="gumb sporedni" href="https://www.instagram.com/korijen_zdravlja/" target="_blank" rel="noopener">Pratite nas na Instagramu</a></div>
+    </div>
+  </section>
+
+  <section class="sekcija" id="o-nama" aria-labelledby="onama-naslov">
+    <div class="drzac prica">
+      <article class="pismo">
+        <h2 id="onama-naslov">Drage kuharice i kuhari,</h2>
+        <p>s ponosom vam predstavljam priču iza našeg proizvoda, povrtnog dodatka jelima, Korijena. Moje ime je Tina. Ponosna sam Karlovčanka i osnivačica brenda "Korijen", jedinstvenog začina koji nosi snažnu emotivnu povezanost s mojom obitelji.</p>
+        <figure class="foto"><img src="img/tina-kuhinja.webp" alt="Tina u kuhinji reže povrće" width="484" height="326" loading="lazy"></figure>
+        <p>Ideja za Korijen proizlazi iz sjećanja na mirise iz mamine i bakine kuhinje, mjesta gdje se kreativnost i ljubav prema hrani spajaju. Inspirirana recepturom moje bake, odlučila sam podijeliti s vama nešto posebno: Korijen, spoj tradicije, povratka korijenima i promjena prehrambenih navika koje kreću iz srca naše obitelji.</p>
+        <figure class="foto d"><img src="img/tina-i-baka.webp" alt="Tina i baka" width="484" height="284" loading="lazy"></figure>
+        <p>Korijen je moj način da prenesem nasljeđe i ljubav prema hrani na sva kućanstva koja cijene autentičnost i zdravu prehranu. On nije samo proizvod, već je priča o tri generacije žena: o meni, mojoj mami i baki. Zajedno smo stvorile nešto posebno.</p>
+        <figure class="foto"><img src="img/tina-i-mama.webp" alt="Tina i mama piju kavu u kuhinji" width="486" height="326" loading="lazy"></figure>
+        <p>Uz očuvanje recepture, Korijen je proizvod bez aditiva, glutena i konzervansa. Možete ga koristiti u svim vrstama jela, od umaka i variva do gulaša. Kroz njega želim olakšati pripremu obroka onima koji žive užurbanim ritmom, a istovremeno pružiti iskustvo vrhunske kvalitete onima koji uživaju u kuhanju.</p>
+        <p>Kroz projekt Startaj Hrvatska, Korijen je pronašao svoj put do vaših kuhinja i srca. Moja želja je bila i potaknuti mlade ljude da slijede svoje ideje i vjeruju u sebe.</p>
+        <figure class="foto d"><img src="img/tina-s-teglicom.webp" alt="Tina drži teglicu Korijena" width="494" height="288" loading="lazy"></figure>
+        <p>Uz podršku SPAR-a, svoje obitelji i vas, dragi potrošači, Korijen je postao više od začina. Postao je simbol truda, upornosti i ljubavi prema tradiciji.</p>
+        <figure class="foto"><img src="img/tina-skladiste.webp" alt="Tina u skladištu" width="476" height="284" loading="lazy"></figure>
+        <p>Hvala vam što ste dio naše priče. Nadam se da će Korijen pronaći posebno mjesto u vašim kuhinjama, donoseći vam radost, okuse i mirise koje volite.</p>
+        <p>S ljubavlju,</p>
+        <img class="potpis" src="img/tina-potpis.png" alt="Tina" width="114" height="78" loading="lazy">
+      </article>
+      <div class="fotostup" aria-hidden="true">
+        <figure class="foto"><img src="img/tina-kuhinja.webp" alt="" width="484" height="326" loading="lazy"></figure>
+        <figure class="foto d"><img src="img/tina-i-baka.webp" alt="" width="484" height="284" loading="lazy"></figure>
+        <figure class="foto"><img src="img/tina-i-mama.webp" alt="" width="486" height="326" loading="lazy"></figure>
+        <figure class="foto d"><img src="img/tina-s-teglicom.webp" alt="" width="494" height="288" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcija" id="put" aria-labelledby="put-naslov">
+    <div class="drzac">
+      <h2 id="put-naslov">Put jedne teglice, od bakine kuhinje do police</h2>
+      <p class="uvod">Korijen je hrvatski povrtni dodatak jelima koji skraćuje pripremu obroka i daje punoću okusa, bez bojila, konzervansa i pojačivača okusa. Bez glutena je, pa ga mogu jesti i osobe s intolerancijom na gluten, a veganski je certificiran (certifikat Prijatelji životinja).</p>
+      <ol class="put">
+        <li><b>Hobi</b><span>Receptura stara preko 20 godina, naslijeđena od bake. Baka je Tini bila vječna inspiracija, ljubav i podrška, pa je Korijen nastao kao uspomena na nju. Što je počelo kao hobi, postalo je način života.</span></li>
+        <li><b>2020.</b><span>Bez velikih očekivanja napravljeno je 30 teglica. Nakon mini digitalnog marketinga rasprodane su u jednom danu. Tina Popović, diplomirana ekonomistica, u slobodno vrijeme istraživala je tržište začina i dodataka jelima i zaključila da ljudima fali zdravija alternativa.</span></li>
+        <li><b>Prvi dućani</b><span>Interes je rastao, pa je sva ušteđevina otišla u opremanje manjeg proizvodnog pogona. Prve male trgovine koje su prepoznale Korijen: Veronika delikatese, Mrkvica, Friškoteka, Bio Ragusa i Mesnica Kanurić.</span></li>
+        <li><b>2022.</b><span>Kroz projekt Startaj Hrvatska Korijen je kao jedan od 8 finalista 3. sezone došao na police u više od 60 Spar i Interspar trgovina.</span><img class="startaj" src="img/startaj-hrvatska.webp" alt="Startaj Hrvatska" width="678" height="380" loading="lazy"><img class="grupa" src="img/startaj-finalisti.webp" alt="Finalisti projekta Startaj Hrvatska s proizvodima u Spar trgovini" width="1000" height="667" loading="lazy"></li>
+      </ol>
+      <h3 class="kupi-naslov">Iz medija</h3>
+      <div class="mediji">
+        <a class="kupi-red" href="https://novatv.dnevnik.hr/clanak/zanimljivosti/tinu-popovic-nista-nije-pokolebalo-u-tome-da-odlucno-slijedi-svoj-san---750411.html" target="_blank" rel="noopener"><b>Nova TV</b><span>Tinu Popović ništa nije pokolebalo u tome da odlučno slijedi svoj san</span></a>
+        <a class="kupi-red" href="https://dnevnik.hr/vijesti/hrvatska/pamtite-li-miris-mamine-i-bakine-kuhinje-uz-zacin-tine-popovic-lako-cete-ga-se-prisjetiti-moja-ideja-je-da-korijen-ostane-kao-uspomena-na-bliskost-koju-smo-imale---750181.html" target="_blank" rel="noopener"><b>Dnevnik.hr</b><span>Pamtite li miris mamine i bakine kuhinje? Uz začin Tine Popović lako ćete ga se prisjetiti</span></a>
+        <a class="kupi-red" href="https://dnevnik.hr/vijesti/hrvatska/karlovcanka-tina-popovic-pokrenula-proizvodnju-prirodnog-zacina-naziv-korijen-spoj-je-moje-obitelji-povratka-korijenima-uz-to-sve-promjene-prehrambenih-navika-krecu-iz-korijena---749810.html" target="_blank" rel="noopener"><b>Dnevnik.hr</b><span>Karlovčanka Tina Popović pokrenula proizvodnju prirodnog začina</span></a>
+        <a class="kupi-red" href="https://www.jutarnji.hr/native/upoznajte-nova-lica-hrvatske-poduzetnicke-scene-sve-ih-veze-ista-tajna-uspjeha-15255469" target="_blank" rel="noopener"><b>Jutarnji list</b><span>Upoznajte nova lica hrvatske poduzetničke scene: sve ih veže ista tajna uspjeha</span></a>
+        <a class="kupi-red" href="https://www.24sata.hr/promo-sadrzaj/jedna-zlicica-ovog-prirodnog-proizvoda-ubrzava-kuhanje-i-jelo-pretvara-u-magiju-871866" target="_blank" rel="noopener"><b>24sata (promo sadržaj)</b><span>Jedna žličica ovog prirodnog proizvoda ubrzava kuhanje i jelo pretvara u magiju</span></a>
+        <a class="kupi-red" href="https://www.index.hr/mobile/shopping/clanak/novost-na-policama-spara-pogledajte-sve-proizvode-i-cijene/2401452.aspx" target="_blank" rel="noopener"><b>Index.hr</b><span>Novost na policama SPAR-a. Pogledajte sve proizvode i cijene</span></a>
+        <a class="kupi-red" href="https://www.spar.hr/startaj-hrvatska/prijasnje-sezone/startaj-hrvatska-sezona-3/proizvodi/korijen-povrtni-dodatak-jelima" target="_blank" rel="noopener"><b>SPAR Startaj Hrvatska</b><span>Korijen, povrtni dodatak jelima, na stranici 3. sezone projekta</span></a>
+        <a class="kupi-red" href="https://www.facebook.com/share/v/1LYuMz6gHp/?mibextid=wwXIfr" target="_blank" rel="noopener"><b>Facebook</b><span>Video o Korijenu</span></a>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="rub" aria-hidden="true"></div>
+
+  <section class="sekcija" id="recepti" aria-labelledby="recepti-naslov">
+    <div class="drzac">
+      <h2 id="recepti-naslov">Korijenoviti recepti</h2>
+      <p class="uvod">Ovdje ćemo objavljivati recepte prijatelja Korijena.</p>
+
+      <article class="recept">
+        <img src="img/recept-slanutak.webp" alt="Slanutak u rajčici posut peršinom u crnoj zdjeli, uz staklenku Korijena" width="622" height="532">
+        <div class="tijelo">
+          <h3>Korijenovita šalša sa slanutkom</h3>
+          <div class="kolone">
+            <div>
+              <h3 class="pod">Sastojci</h3>
+              <ul class="sastojci">
+                <li><span>kuhani slanutak</span><span>30 dkg</span></li>
+                <li><span>rajčice</span><span>20 dkg</span></li>
+                <li><span>češnja češnjaka</span><span>2</span></li>
+                <li><span>ljubičasti luk</span><span>1</span></li>
+                <li><span>Korijen</span><span>1 žlica</span></li>
+                <li><span>maslinovo ulje</span><span>1 žlica</span></li>
+                <li><span>svježi peršin</span><span>prstohvat</span></li>
+                <li><span>passata</span><span>po ukusu, pola šalice</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="pod">Postupak</h3>
+              <ol class="koraci">
+                <li>Skuhajte i dobro ocijedite slanutak.</li>
+                <li>Dok se slanutak kuha, nasjeckajte glavicu luka, rajčice i peršin te protisnite češnjak.</li>
+                <li>U dubokoj tavi zagrijte veliku žlicu maslinovog ulja te dodajte nasjeckani luk i dinstajte dok ne postane staklast.</li>
+                <li>Luku pridružite češnjak, rajčice i slanutak te veliku žlicu Korijena i dinstajte dok se ne sjedine.</li>
+                <li>Dodajte passatu i pustite da sve zajedno prokuha.</li>
+                <li>Gotovo jelo pospite nasjeckanim svježim peršinom.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="dobar">Dobar tek!</div>
+        </div>
+      </article>
+
+      <div class="posalji">
+        <h3>Imaš svoj recept?</h3>
+        <p>Slobodno nam pošalji svoj na <a href="mailto:korijenzdravlja@gmail.com">korijenzdravlja@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcija pozadina" id="trgovine" aria-labelledby="trgovine-naslov">
+    <div class="drzac">
+      <h2 id="trgovine-naslov">Pretraži najbližu trgovinu</h2>
+      <p class="uvod">Korijen možete kupiti u veleprodajnim lancima poput Spara, ali i u trgovinama zdrave hrane i manjim dućanima diljem Hrvatske.</p>
+      <form class="trazi" id="forma-trazi" autocomplete="off">
+        <input id="grad" type="text" placeholder="Grad" aria-label="Grad">
+        <a class="gumb glavni" id="trazi-gumb" href="https://www.google.com/maps/search/Spar" target="_blank" rel="noopener" style="min-width:104px;padding:0 22px">Traži</a>
+      </form>
+      <div class="lanci">
+        <div class="lanac"><b>SPAR</b><span>Supermarketi</span></div>
+        <div class="lanac"><b>INTERSPAR</b><span>Hipermarketi</span></div>
+        <div class="lanac siroki"><b>Trgovine zdrave hrane</b><span>i manji dućani diljem Hrvatske</span></div>
+      </div>
+      <h3 class="kupi-naslov">Gdje možete kupiti Korijen?</h3>
+      <div class="kupi">
+        <div class="kupi-red"><b>Spar i Interspar</b><span>većina centara, cijela Hrvatska</span></div>
+        <div class="kupi-red"><b>Veronika delikatese</b><span>Zagreb, Jastrebarsko, Rijeka, Matulji, Split, Crikvenica, Marinići</span></div>
+        <div class="kupi-red"><b>Mrkvica dućani</b><span>Zagreb</span></div>
+        <div class="kupi-red"><b>Špeceraj</b><span>Zagreb</span></div>
+        <div class="kupi-red"><b>Friškoteka</b><span>Zagreb</span></div>
+        <div class="kupi-red"><b>Mesnica Kanurić</b><span>Zagreb</span></div>
+        <div class="kupi-red"><b>Bio Ragusa</b><span>Dubrovnik</span></div>
+        <div class="kupi-red"><b>Cibaria Sana</b><span>Metković</span></div>
+        <div class="kupi-red"><b>Fruta</b><span>Split</span></div>
+        <div class="kupi-red siroki"><b>Gastroribarnica Brač</b><ul><li>Poljud: VIII Mediteranskih Igara 9/1, Split</li><li>Belvedere: Vukovarska ulica 148b, Split</li><li>City Center One: Vukovarska ulica 207, Split</li><li>Solin: Ulica kralja Zvonimira 103, Solin</li><li>Kaštela: Dr. Franje Tuđmana 438 (u sklopu Ribole), Kaštel Gomilica</li><li>Strožanac: Strožanačka cesta 25 (u sklopu Ribole), Podstrana</li><li>Mall of Split: Josipa Jovića 93, Split</li><li>Kaufland: Poljička cesta 34, Split</li><li>Šolta: Put kućom 1A (u sklopu PC Studenac), Grohote, Šolta</li><li>Sv. Kaj: Ulica sv. Nikole 16a, Solin</li></ul></div>
+      </div>
+      <p class="bilj">Traži otvara kartu s najbližim Sparovim trgovinama u tvom gradu. Ako ne nađeš Korijen na polici, pitaj u trgovini ili nam piši.</p>
+    </div>
+  </section>
+
+  <section class="sekcija" id="kontakt" aria-labelledby="kontakt-naslov">
+    <div class="drzac kontakt">
+      <div>
+        <h2 id="kontakt-naslov">Kontaktirajte nas</h2>
+        <div class="kontakt-red">
+          <span class="adresa">korijenzdravlja@gmail.com</span>
+          <button class="gumb sporedni mali" id="kopiraj" type="button" style="box-shadow:0 3px 0 var(--linija)">Kopiraj</button>
+        </div>
+        <div class="kontakt-red" style="gap:4px;margin-top:8px">
+          <a class="ik" href="https://www.facebook.com/korijenzdravlja/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.6V11H8v3.5h2.5V21H14v-6.5h2.4L17 11h-3V9.2c0-.5.2-.7 1-.7z"/></svg></a>
+          <a class="ik" href="https://www.instagram.com/korijen_zdravlja/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg></a>
+        </div>
+        <img src="img/zlica-korijen.webp" alt="" class="zlica" width="486" height="254">
+      </div>
+      <div>
+        <h2>Javite nam se</h2>
+        <p>Imate pitanje, želite nas pohvaliti, imate prijedlog, želite surađivati s nama ili podijeliti svoj omiljeni recept s Korijenom, pišite nam :)</p>
+        <form class="polja" id="forma" novalidate>
+          <div><label for="ime">Ime / Naziv tvrtke</label><input id="ime" type="text" autocomplete="name"></div>
+          <div><label for="mail">E-mail adresa</label><input id="mail" type="email" autocomplete="email"></div>
+          <div><label for="poruka">Poruka</label><textarea id="poruka"></textarea></div>
+          <button class="gumb glavni" type="submit" style="justify-self:start">Pošalji</button>
+        </form>
+        <p class="javi" id="javi" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="podnozje">
+  <div class="pod-kartica">
+    <div class="pod-gore">
+      <a class="logo" href="#pocetna" aria-label="Korijen, na vrh"><img src="img/logo-bijeli.png" alt="Korijen" width="125" height="44"></a>
+      <p class="pod-slogan">Promjene počinju iz korijena.</p>
+      <a class="pod-cta" href="#trgovine">Gdje kupiti</a>
+    </div>
+    <div class="pod-mreza">
+      <nav aria-label="Podnožje">
+        <a href="#vise">Više o Korijenu</a>
+        <a href="#o-nama">O nama</a>
+        <a href="#recepti">Recepti</a>
+        <a href="#trgovine">Trgovine</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+      <div class="pod-mreze">
+        <a class="pod-pilula" href="https://www.instagram.com/korijen_zdravlja/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".6"/></svg><span>Instagram</span></a>
+        <a class="pod-pilula" href="https://www.facebook.com/korijenzdravlja/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.6V11H8v3.5h2.5V21H14v-6.5h2.4L17 11h-3V9.2c0-.5.2-.7 1-.7z"/></svg><span>Facebook</span></a>
+        <a class="pod-pilula" href="#kontakt"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6.5L20.5 7"/></svg><span>Piši nam</span></a>
+      </div>
+    </div>
+    <div class="pod-dno">
+      <a class="oznaka" href="https://www.instagram.com/explore/tags/korijenizirajse/" target="_blank" rel="noopener">#korijenizirajse</a>
+      <div class="izradio">Web izradio <a href="https://kuzis.hr" target="_blank" rel="noopener" aria-label="Kužiš"><img src="img/kuzis-logo.png" alt="Kužiš" width="52" height="22"></a></div>
+    </div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Glavna navigacija">
+  <a href="#o-nama" data-s="o-nama"><img src="img/ic-onama.png" alt="">O nama</a>
+  <a href="#recepti" data-s="recepti"><img src="img/ic-recepti.png" alt="">Recepti</a>
+  <a href="#trgovine" data-s="trgovine"><img src="img/ic-trgovine.png" alt="">Trgovine</a>
+</nav>
+
+<script>
+(function(){
+  /* slajder */
+  var sl=document.getElementById('slajder'),td=document.getElementById('tockice'),n=sl.children.length,tr=0;
+  for(var i=0;i<n;i++){(function(i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Slika '+(i+1));b.onclick=function(){ide(i)};td.appendChild(b)})(i)}
+  function ide(i){i=(i+n)%n;sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'})}
+  function oznaci(){tr=Math.round(sl.scrollLeft/sl.clientWidth);[].forEach.call(td.children,function(b,i){b.setAttribute('aria-current',i===tr?'true':'false')})}
+  sl.addEventListener('scroll',oznaci);oznaci();
+  document.getElementById('sPrije').onclick=function(){ide(tr-1)};
+  document.getElementById('sPoslije').onclick=function(){ide(tr+1)};
+  sl.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')ide(tr-1);if(e.key==='ArrowRight')ide(tr+1)});
+
+  /* aktivna sekcija u izborniku i donjoj traci */
+  var ids=['vise','o-nama','recepti','trgovine','kontakt'];
+  var veze=document.querySelectorAll('.izbornik a,.tabbar a');
+  function postavi(id){
+    veze.forEach(function(a){
+      var h=(a.getAttribute('href')||'').slice(1);
+      if(h===id){a.classList.add('aktivan');a.setAttribute('aria-current','true')}
+      else{a.classList.remove('aktivan');a.removeAttribute('aria-current')}
+    });
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting)postavi(e.target.id)});
+    },{rootMargin:'-40% 0px -55% 0px'});
+    ids.forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+    window.addEventListener('scroll',function(){if(window.scrollY<200)postavi('')},{passive:true});
+  }
+
+  /* trgovine */
+  var grad=document.getElementById('grad'),tz=document.getElementById('trazi-gumb');
+  function url(){tz.href='https://www.google.com/maps/search/'+encodeURIComponent('Spar '+grad.value.trim())}
+  grad.addEventListener('input',url);
+  document.getElementById('forma-trazi').addEventListener('submit',function(e){e.preventDefault();url();window.open(tz.href,'_blank')});
+
+  /* kontakt */
+  var javi=document.getElementById('javi'),adr='korijenzdravlja@gmail.com';
+  document.getElementById('kopiraj').onclick=function(){
+    var b=this;
+    try{navigator.clipboard.writeText(adr).then(function(){b.textContent='Kopirano'},function(){b.textContent=adr})}catch(e){b.textContent=adr}
+  };
+  document.getElementById('forma').addEventListener('submit',function(e){
+    e.preventDefault();
+    var ime=document.getElementById('ime').value.trim(),mail=document.getElementById('mail').value.trim(),por=document.getElementById('poruka').value.trim();
+    if(!por){javi.textContent='Napiši poruku pa pritisni Pošalji.';return}
+    var tijelo=por+'\n\n'+(ime?ime:'')+(mail?'\n'+mail:'');
+    var a=document.createElement('a');
+    a.href='mailto:'+adr+'?subject='+encodeURIComponent('Poruka s weba Korijen')+'&body='+encodeURIComponent(tijelo);
+    document.body.appendChild(a);a.click();a.remove();
+    javi.textContent='Otvorili smo tvoju e-poštu s pripremljenom porukom. Pritisni Pošalji u njoj. Ako se ništa ne otvori, kopiraj adresu i piši nam izravno.';
+  });
+})();
+</script>
+</body>
+</html>
