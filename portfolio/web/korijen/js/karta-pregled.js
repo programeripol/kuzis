@@ -6,9 +6,9 @@ function css(h){var l=document.createElement('link');l.rel='stylesheet';l.href=h
 function start(){
   if(started)return;started=true;
   var V=window.KP_V||'';
-  css('css/leaflet.css'+V);css('css/markercluster.css'+V);
-  var s=document.createElement('script');s.src='js/leaflet.js'+V;
-  s.onload=function(){var s2=document.createElement('script');s2.src='js/markercluster.js'+V;s2.onload=gotovo;document.head.appendChild(s2)};
+  var B_=document.documentElement.lang==='en'?'../':'';css(B_+'css/leaflet.css'+V);css(B_+'css/markercluster.css'+V);
+  var s=document.createElement('script');s.src=B_+'js/leaflet.js'+V;
+  s.onload=function(){var s2=document.createElement('script');s2.src=B_+'js/markercluster.js'+V;s2.onload=gotovo;document.head.appendChild(s2)};
   function gotovo(){
     var map=L.map(wrap,{zoomControl:false,dragging:false,touchZoom:false,doubleClickZoom:false,scrollWheelZoom:false,boxZoom:false,keyboard:false,tap:false});
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);

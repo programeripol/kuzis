@@ -1,3 +1,4 @@
+var EN_=document.documentElement.lang==='en';function T_(h,e){return EN_?e:h}
 (function(){
   var D=window.TRG,el=document.getElementById('karta');
   if(!D||!el||!window.L)return;
@@ -16,7 +17,7 @@
   var icon=L.divIcon({className:'pin-okvir',iconSize:[34,42],iconAnchor:[17,40],popupAnchor:[0,-36],html:'<span class="pin"><i></i></span>'});
   var markers=D.map(function(p,i){
     var q=p.a?p.a:(p.s+' '+p.m);
-    var html='<div class="skok"><h4>'+esc(p.s)+'</h4><p>'+esc(p.a?p.m:p.m)+(p.a?'<br><small>'+esc(p.a)+'</small>':'')+'</p><a href="'+gm(p.s+' '+(p.a||p.m))+'" target="_blank" rel="noopener">Otvori u Google kartama</a></div>';
+    var html='<div class="skok"><h4>'+esc(p.s)+'</h4><p>'+esc(p.a?p.m:p.m)+(p.a?'<br><small>'+esc(p.a)+'</small>':'')+'</p><a href="'+gm(p.s+' '+(p.a||p.m))+'" target="_blank" rel="noopener"'+T_('Otvori u Google kartama','Open in Google Maps')+'</a></div>';
     var m=L.marker([p.lat,p.lng],{icon:icon,title:p.s+', '+p.m,keyboard:true}).bindPopup(html,{maxWidth:280,autoPanPadding:[24,24]});
     m._r=p.r;return m});
   map.addLayer(grupa);
@@ -43,7 +44,7 @@
     var vis=markers.filter(function(m,i){return ok(i)});
     grupa.addLayers(vis);
     var f=!!(fg.value||ft.value||fq.value.trim());if(fr)fr.hidden=!f;
-    var qq=fq.value.trim(),ak=[];if(fg.value)ak.push('Grad: '+fg.value);if(ft.value)ak.push('Trgovina: '+ft.value);if(qq)ak.push('Pretraga: „'+qq+'“');
+    var qq=fq.value.trim(),ak=[];if(fg.value)ak.push(T_('Grad: ','City: ')+fg.value);if(ft.value)ak.push(T_('Trgovina: ','Store: ')+ft.value);if(qq)ak.push(EN_?'Search: “'+qq+'”':'Pretraga: „'+qq+'“');
     var akEl=document.getElementById('f-aktivno');if(akEl){akEl.textContent=ak.join('  ·  ');akEl.hidden=!ak.length}
 
     var q=nz(fq.value.trim());
@@ -57,7 +58,7 @@
     });
     document.getElementById('lista-broj').textContent=shown.length;
     var vise=document.getElementById('lista-vise'),LIM=8;
-    if(shown.length>LIM&&!window._svi&&!f){shown.forEach(function(c,i){if(i>=LIM)c.hidden=true});vise.hidden=false;vise.textContent='Prikaži sve ('+shown.length+')'}
+    if(shown.length>LIM&&!window._svi&&!f){shown.forEach(function(c,i){if(i>=LIM)c.hidden=true});vise.hidden=false;vise.textContent=T_('Prikaži sve (','Show all (')+shown.length+')'}
     else vise.hidden=true;
     if(!vis.length)return;
     var bb=L.latLngBounds(vis.map(function(m){return m.getLatLng()}));
@@ -68,12 +69,12 @@
   var sug=document.getElementById('f-sug'),items=[],act=-1;
   var uni={};
   D.forEach(function(p){
-    uni['g|'+p.g]={t:'Grad',l:p.g,sub:'Sve trgovine u gradu',k:'g',v:p.g};
-    uni['s|'+p.s]={t:'Trgovina',l:p.s,sub:'Sve lokacije',k:'s',v:p.s};
+    uni['g|'+p.g]={t:T_('Grad','City'),l:p.g,sub:T_('Sve trgovine u gradu','All stores in the city'),k:'g',v:p.g};
+    uni['s|'+p.s]={t:T_('Trgovina','Store'),l:p.s,sub:T_('Sve lokacije','All locations'),k:'s',v:p.s};
   });
   var heads=Object.keys(uni).map(function(k){var u=uni[k];u.n=nz(u.l);return u});
-  var locs=D.map(function(p,i){return {t:'Dućan',l:p.s,sub:(p.a||p.m),k:'l',i:i,n:nz(p.s+' '+p.m+' '+p.a+' '+p.g)}});
-  var sp=[{t:'Trgovina',l:'Spar',sub:'Supermarketi',k:'p',v:'Spar',n:'spar'},{t:'Trgovina',l:'Interspar',sub:'Hipermarketi',k:'p',v:'Interspar',n:'interspar spar'}];
+  var locs=D.map(function(p,i){return {t:T_('Dućan','Shop'),l:p.s,sub:(p.a||p.m),k:'l',i:i,n:nz(p.s+' '+p.m+' '+p.a+' '+p.g)}});
+  var sp=[{t:T_('Trgovina','Store'),l:'Spar',sub:T_('Supermarketi','Supermarkets'),k:'p',v:'Spar',n:'spar'},{t:T_('Trgovina','Store'),l:'Interspar',sub:T_('Hipermarketi','Hypermarkets'),k:'p',v:'Interspar',n:'interspar spar'}];
   var all=heads.concat(sp).concat(locs);
   function close(){sug.hidden=true;fq.setAttribute('aria-expanded','false');act=-1}
   function draw(){

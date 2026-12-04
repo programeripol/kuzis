@@ -2323,3 +2323,10 @@ main,.hero,.sekcija,footer,header{overflow-x:clip}
 .ko-put li.gotov i{font-size:0}.ko-put li.gotov i::after{content:"";width:6px;height:11px;border:solid #2b5c3e;border-width:0 2.4px 2.4px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .ko-put li.aktivan i{background:#2b5c3e;border-color:#2b5c3e;color:#fff}
 .ko-put li.aktivan,.ko-put li.gotov{color:#2b5c3e}
+
+/* Izbor jezika HR | EN */
+.jez{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1.5px solid #c9d1c6;border-radius:999px;margin-right:12px;background:transparent;flex:none}
+.jez a{font:700 12px/1 Quicksand,sans-serif;letter-spacing:.04em;color:#4d6355;text-decoration:none;padding:6px 9px;border-radius:999px;min-height:0;min-width:0;display:inline-block}
+.jez a[aria-current]{background:#2b5c3e;color:#fff}
+.jez a:not([aria-current]):hover{background:#e4ecda;color:#2b5c3e}
+@media(max-width:999px){.jez{margin-right:6px}.jez a{padding:5px 7px;font-size:11px}}

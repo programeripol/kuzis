@@ -1,3 +1,5 @@
+var B_=document.documentElement.lang==='en'?'../':'';
+var EN_=document.documentElement.lang==='en';function T_(h,e){return EN_?e:h}
 (function(){
   /* hero galerija */
   var sl=document.getElementById('slajder');
@@ -69,12 +71,12 @@
 
   var lok=document.getElementById('lokacija'),lj=document.getElementById('lok-javi');
   if(lok){lok.addEventListener('click',function(){
-    if(!navigator.geolocation){lj.textContent='Preglednik ne daje lokaciju. Upiši grad pa pritisni Traži.';return}
-    lj.textContent='Tražim tvoju lokaciju…';
+    if(!navigator.geolocation){lj.textContent=T_('Preglednik ne daje lokaciju. Upiši grad pa pritisni Traži.','Your browser does not share your location. Type a city and press Search.');return}
+    lj.textContent=T_('Tražim tvoju lokaciju…','Looking for your location…');
     navigator.geolocation.getCurrentPosition(function(p){
       lj.textContent='';
       window.open('https://www.google.com/maps/search/Spar/@'+p.coords.latitude.toFixed(5)+','+p.coords.longitude.toFixed(5)+',14z','_blank');
-    },function(){lj.textContent='Nismo dobili lokaciju. Upiši grad pa pritisni Traži.'},{timeout:8000})})}
+    },function(){lj.textContent=T_('Nismo dobili lokaciju. Upiši grad pa pritisni Traži.','We could not get your location. Type a city and press Search.')},{timeout:8000})})}
 
   /* kontakt */
   var forma=document.getElementById('forma'),adr='korijenzdravlja@gmail.com';
@@ -88,7 +90,7 @@
     e.preventDefault();
     var javi=document.getElementById('javi');
     var ime=document.getElementById('ime').value.trim(),mail=document.getElementById('mail').value.trim(),por=document.getElementById('poruka').value.trim();
-    if(!por){javi.textContent='Napiši poruku pa pritisni Pošalji.';return}
+    if(!por){javi.textContent=T_('Napiši poruku pa pritisni Pošalji.','Write a message, then press Send.');return}
     var tijelo=por+'\n\n'+(ime?ime:'')+(mail?'\n'+mail:'');
     var a=document.createElement('a');
     a.href='mailto:'+adr+'?subject='+encodeURIComponent('Poruka s weba Korijen')+'&body='+encodeURIComponent(tijelo);
@@ -101,7 +103,7 @@
 (function(){
   var KEY='korijen-kosarica';
   function num(s){return parseFloat(String(s).replace(',','.'))}
-  function eur(n){return n.toFixed(2).replace('.',',')+' €'}
+  function eur(n){return EN_?'€'+n.toFixed(2):n.toFixed(2).replace('.',',')+' €'}
   function dohvati(){try{var q=parseInt(localStorage.getItem(KEY),10);return q>0?q:0}catch(e){return 0}}
   function spremi(q){try{localStorage.setItem(KEY,String(q))}catch(e){}osvjezi()}
   function osvjezi(){var q=dohvati();[].forEach.call(document.querySelectorAll('.kos-br'),function(b){b.textContent=q;b.hidden=!q})}
@@ -111,15 +113,15 @@
   var pr=document.querySelector('.sh-proizvod');
   if(pr){
     var cij=num(pr.dataset.cijena),min=+pr.dataset.min,k=min,out=document.getElementById('sh-kol');
-    function crtaj(){out.textContent=k;pr.querySelector('[data-kol="-1"]').disabled=k<=min;document.getElementById('sh-n').textContent=k+(k===1?' teglicu':(k<5?' teglice':' teglica'));document.getElementById('sh-zbroj').textContent=eur(k*cij)}
+    function crtaj(){out.textContent=k;pr.querySelector('[data-kol="-1"]').disabled=k<=min;document.getElementById('sh-n').textContent=k+(EN_?(k===1?' jar':' jars'):(k===1?' teglicu':(k<5?' teglice':' teglica')));document.getElementById('sh-zbroj').textContent=eur(k*cij)}
     crtaj();
     [].forEach.call(pr.querySelectorAll('[data-kol]'),function(b){b.onclick=function(){k=Math.max(min,Math.min(99,k+(+b.dataset.kol)));crtaj()}});
     [].forEach.call(pr.querySelectorAll('.sh-mini button'),function(b){b.onclick=function(){document.getElementById('sh-slika').src=b.dataset.src;[].forEach.call(pr.querySelectorAll('.sh-mini button'),function(x){x.classList.toggle('ak',x===b)})}});
     document.getElementById('sh-dodaj').onclick=function(){
       var ukupno=Math.max(min,dohvati()+k);spremi(ukupno);
       var d=document.getElementById('sh-dodano');d.hidden=false;
-      if(ukupno<min)d.innerHTML='Dodano. U košarici imaš '+ukupno+', za slanje trebaš najmanje '+min+'. <a href="kosarica.html">Košarica</a>';
-      else d.innerHTML='Dodano. <a href="kosarica.html">Idi u košaricu</a>';
+      if(ukupno<min)d.innerHTML=EN_?('Added. You have '+ukupno+' in your cart, you need at least '+min+' to ship. <a href="kosarica.html">Cart</a>'):('Dodano. U košarici imaš '+ukupno+', za slanje trebaš najmanje '+min+'. <a href="kosarica.html">Košarica</a>');
+      else d.innerHTML=EN_?'Added. <a href="kosarica.html">Go to cart</a>':'Dodano. <a href="kosarica.html">Idi u košaricu</a>';
     };
   }
 
@@ -142,10 +144,10 @@
       document.getElementById('s-nap-red').hidden=!t.pz;
       document.getElementById('s-ukupno').textContent=eur(t.uk);
       var fali=Math.max(0,mn-q),up=document.getElementById('ko-upozori');
-      up.hidden=!fali;document.getElementById('ko-fali').textContent=fali+(fali===1?' teglicu':' teglice');
+      up.hidden=!fali;document.getElementById('ko-fali').textContent=fali+(EN_?(fali===1?' jar':' jars'):(fali===1?' teglicu':' teglice'));
       var b=document.getElementById('ko-posalji');b.disabled=fali>0;
       var bs=document.getElementById('ko-bespl');
-      bs.textContent=t.pro>=bes?'Imaš besplatnu dostavu.':'Do besplatne dostave fali još '+eur(bes-t.pro)+'.';
+      bs.textContent=t.pro>=bes?T_('Imaš besplatnu dostavu.','You get free delivery.'):T_('Do besplatne dostave fali još '+eur(bes-t.pro)+'.','You are '+eur(bes-t.pro)+' away from free delivery.');
     }
     var pd=document.getElementById('ko-predlozi');if(pd)pd.onclick=function(){spremi(mn);crtaj2()};
     [].forEach.call(ks.querySelectorAll('[data-kol]'),function(b){b.onclick=function(){var q=dohvati()+(+b.dataset.kol);if(q<mn)q=mn;spremi(Math.min(q,99));crtaj2()}});
@@ -156,8 +158,8 @@
       var q=dohvati();if(q<mn)return;
       var prazno=[].filter.call(form.querySelectorAll('[required]'),function(f){return f.type==='checkbox'?!f.checked:!f.value.trim()});
       [].forEach.call(form.querySelectorAll('[required]'),function(f){f.removeAttribute('aria-invalid')});
-      if(prazno.length){prazno.forEach(function(f){f.setAttribute('aria-invalid','true')});if(window.koOtvoriZa)koOtvoriZa(prazno[0]);gr.hidden=false;gr.textContent=prazno.some(function(f){return f.type==='checkbox'})&&prazno.length===1?'Potvrdi da prihvaćaš uvjete kupnje.':'Ispuni označena polja.';prazno[0].focus();return}
-      var m=form.mail;if(!/^\S+@\S+\.\S+$/.test(m.value)){m.setAttribute('aria-invalid','true');if(window.koOtvoriZa)koOtvoriZa(m);gr.hidden=false;gr.textContent='Provjeri e-adresu.';m.focus();return}
+      if(prazno.length){prazno.forEach(function(f){f.setAttribute('aria-invalid','true')});if(window.koOtvoriZa)koOtvoriZa(prazno[0]);gr.hidden=false;gr.textContent=prazno.some(function(f){return f.type==='checkbox'})&&prazno.length===1?T_('Potvrdi da prihvaćaš uvjete kupnje.','Please accept the terms of purchase.'):T_('Ispuni označena polja.','Please fill in the highlighted fields.');prazno[0].focus();return}
+      var m=form.mail;if(!/^\S+@\S+\.\S+$/.test(m.value)){m.setAttribute('aria-invalid','true');if(window.koOtvoriZa)koOtvoriZa(m);gr.hidden=false;gr.textContent=T_('Provjeri e-adresu.','Please check your email address.');m.focus();return}
       var t=ukupnoZa(q),v=function(n){return form[n].value.trim()};
       var tij=['NARUDŽBA, Korijen webshop','','Proizvod: Korijen, teglica 340 g','Količina: '+q,'Proizvodi: '+eur(t.pro),'Dostava: '+(t.d?eur(t.d):'besplatno')]
         .concat(t.pz?['Naknada za pouzeće: '+eur(t.pz)]:[]).concat(['UKUPNO: '+eur(t.uk),'Plaćanje: '+pl(),'','Kupac: '+v('ime')+' '+v('prezime'),'Adresa: '+v('adresa')+', '+v('pb')+' '+v('grad'),'E-adresa: '+v('mail'),'Mobitel: '+v('tel'),'Napomena: '+(v('napomena')||'-'),'','Prihvaćeni uvjeti kupnje i politika privatnosti: da']).join('\n');
@@ -173,14 +175,14 @@
       s1.textContent=dosao>1?(vr('ime')+' '+vr('prezime')+', '+vr('grad')):'';
       s2.textContent=dosao>2?pl():'';
       var pg=document.getElementById('ko-pregled');
-      if(pg)pg.textContent=dosao>2?(vr('ime')+' '+vr('prezime')+' · '+vr('adresa')+', '+vr('pb')+' '+vr('grad')+' · '+vr('mail')+' · plaćanje: '+pl()):'';
+      if(pg)pg.textContent=dosao>2?(vr('ime')+' '+vr('prezime')+' · '+vr('adresa')+', '+vr('pb')+' '+vr('grad')+' · '+vr('mail')+(EN_?' · payment: '+({'Kartica':'Card','Pouzeće':'Cash on delivery','Uplata po predračunu':'Bank transfer (pro forma invoice)'}[pl()]||pl()):' · plaćanje: '+pl())):'';
     }
     function provjeriK1(){
       var g=koraci[0].querySelector('.ko-kgreska');g.hidden=true;
       var polja=[].slice.call(koraci[0].querySelectorAll('[required]'));
       polja.forEach(function(f){f.removeAttribute('aria-invalid')});
       var prazno=polja.filter(function(f){return !f.value.trim()});
-      if(prazno.length){prazno.forEach(function(f){f.setAttribute('aria-invalid','true')});g.hidden=false;g.textContent='Ispuni označena polja.';prazno[0].focus();return false}
+      if(prazno.length){prazno.forEach(function(f){f.setAttribute('aria-invalid','true')});g.hidden=false;g.textContent=T_('Ispuni označena polja.','Please fill in the highlighted fields.');prazno[0].focus();return false}
       if(!/^\S+@\S+\.\S+$/.test(form.mail.value)){form.mail.setAttribute('aria-invalid','true');g.hidden=false;g.textContent='Provjeri e-adresu.';form.mail.focus();return false}
       return true;
     }
@@ -216,7 +218,7 @@
 function t(v){o.classList.toggle('okrenuto',v);l.setAttribute('aria-expanded',v)}
 l.addEventListener('click',function(){t(true)});var n=o.querySelector('.pn-nalicje');n.addEventListener('click',function(e){if(!e.target.closest('a'))t(false)});n.setAttribute('role','button');n.setAttribute('tabindex','0');n.setAttribute('aria-label','Okreni fotografiju natrag');n.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target===n){e.preventDefault();t(false)}});})();
 (function(){var ol=document.querySelector('ol.put');if(!ol)return;
-var g=document.createElement('img');g.className='put-teg';g.src='img/teglica-mala.webp';g.alt='';g.setAttribute('aria-hidden','true');g.width=50;g.height=50;ol.appendChild(g);
+var g=document.createElement('img');g.className='put-teg';g.src=B_+'img/teglica-mala.webp';g.alt='';g.setAttribute('aria-hidden','true');g.width=50;g.height=50;ol.appendChild(g);
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,tick=false;
 function u(){tick=false;var r=ol.getBoundingClientRect(),vh=innerHeight,H=r.height-50;
 var p=Math.max(0,Math.min(1,(vh*.55-r.top)/Math.max(1,r.height)));
@@ -239,3 +241,4 @@ function st(){k.forEach(function(b){b.setAttribute('data-p',b.dataset.p)})}
 h.addEventListener('click',function(e){var b=e.target.closest('.pn-kart');if(!b)return;
 k.forEach(function(x){x.dataset.p=(+x.dataset.p+k.length-1)%k.length});});
 })();
+(function(){[].forEach.call(document.querySelectorAll('.jez a'),function(a){a.addEventListener('click',function(){if(location.hash){a.href=a.getAttribute('href').split('#')[0]+location.hash}})})})();

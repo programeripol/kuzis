@@ -10,7 +10,7 @@ var jar=story.querySelector("#tg-jar");
 var lid=story.querySelector("#tg-lid");
 var cylinder=story.querySelector("#tg-lid-cylinder");
 var notes=story.querySelectorAll(".annotation");
-var A="img/";
+var A=(document.documentElement.lang==="en"?"../":"")+"img/";
 var V=window.TG_V||"";
 var jarSrc=A+"tg-1.webp"+V, vegetableAtlas=A+"tg-2.webp"+V, saltAtlas=A+"tg-3.webp"+V, lidTexture=A+"tg-4.webp"+V;
 ["#tg-jar img","#tg-mouth img"].forEach(function(s){story.querySelector(s).src=jarSrc});
