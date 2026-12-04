@@ -1,7 +1,7 @@
-/* Udruga Ljubav, sustav izgleda. Boje iz sustava logotipa: plava #073681, zelena #398D00. */
+/* Udruga Ljubav, sustav izgleda. Boje logotipa: plava #3D73D8, zelena #5FA02E; za tekst tamnije nijanse radi kontrasta. */
 :root{
-  --papir:#f6f9f8; --blijeda:#e4eff1; --blijeda-z:#e6f2ea;
-  --tinta:#073681; --zelena:#398D00; --zelena-tekst:#2f7600; --tinta-meka:#3e5866; --linija:#d3e0e3;
+  --papir:#f6f8fb; --blijeda:#e7eefb; --blijeda-z:#ebf5e3;
+  --tinta:#2F5FBF; --plava:#3D73D8; --zelena:#5FA02E; --zelena-tekst:#3F7A1C; --tinta-meka:#3f5470; --linija:#d5dfef;
   --font:'Quicksand',system-ui,sans-serif;
   --r:16px; --bocno:22px; --zagl:64px;
 }
@@ -108,3 +108,21 @@ main>.sekcija:first-child{padding-top:16px}
 .pn-gore.vidi{opacity:1;pointer-events:auto}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+/* chat */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.chat{margin-top:24px;background:#fff;border:1px solid var(--linija);border-radius:var(--r);display:flex;flex-direction:column}
+.chat-poruke{display:flex;flex-direction:column;gap:10px;padding:16px;min-height:260px;max-height:60svh;overflow-y:auto}
+.por{max-width:86%;padding:12px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.por.ai{align-self:flex-start;background:var(--blijeda);color:var(--tinta);border-bottom-left-radius:4px}
+.por.ja{align-self:flex-end;background:var(--tinta);color:#fff;border-bottom-right-radius:4px}
+.por.ceka{opacity:.7}
+.por.greska{background:#fff4c2;color:#5b4a00}
+.chat-prijedlozi{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}
+.chat-prijedlozi button{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--linija);background:var(--papir);color:var(--tinta);font:700 14px var(--font);cursor:pointer;text-align:left}
+.chat-unos{display:flex;gap:10px;align-items:flex-end;padding:12px;border-top:1px solid var(--linija)}
+.chat-unos textarea{flex:1;min-width:0;min-height:50px;resize:none;border:1.5px solid var(--linija);border-radius:14px;padding:12px;font:500 16px/1.4 var(--font);color:var(--tinta);background:var(--papir)}
+.chat-unos .gumb{flex:none;padding:0 18px}
+.chat-unos .gumb:disabled{opacity:.5}
+.chat-napomena{margin-top:14px;font-size:14px}
+.chat-prijedlozi[hidden]{display:none}
