@@ -221,3 +221,140 @@ html body div[style*="overflow-x: hidden"]{
 @media (max-width:860px){
   html body #kz-nav-toggle:checked ~ .kz-hamb span:nth-child(2){ opacity:0!important; transform:scaleX(0)!important; visibility:hidden!important; }
 }
+
+/* 5.12.2026: revizija mobilnog menija po UX pravilima - svih 9 stavki i gumb stanu na ekran
+   bez skrolanja, gumb je uvijek na istom mjestu (dno). Nadjačava gornji blok. */
+@media (max-width:860px){
+  html body .kz-nav{
+    /* lokalni stilovi stranica daju panelu 100dvh pa visi ispod ekrana */
+    height:auto!important;
+    min-height:0!important;
+    box-sizing:border-box!important;
+    align-items:flex-start!important;
+    text-align:left!important;
+    padding:12px 24px calc(16px + env(safe-area-inset-bottom,0px))!important;
+  }
+  html body .kz-nav a:not(.kz-nav-cta):not(.cta),
+  html body .kz-nav a.active:not(.kz-nav-cta):not(.cta){
+    display:inline-flex!important;
+    align-items:center!important;
+    flex-shrink:0!important;
+    box-sizing:border-box!important;
+    height:clamp(36px,calc((100vh - 190px) / 9),50px)!important;
+    height:clamp(36px,calc((100dvh - 190px) / 9),50px)!important;
+    padding:0!important;
+    margin:0!important;
+    align-self:flex-start!important;
+    text-align:left!important;
+    font-size:21px!important;
+    line-height:1.2!important;
+  }
+  html body .kz-nav a:not(.kz-nav-cta):not(.cta)::after{
+    bottom:calc(50% - 18px)!important;
+  }
+  html body .kz-nav a.kz-nav-cta,
+  html body .kz-nav a.cta{
+    flex-shrink:0!important;
+    align-self:stretch!important;
+    width:100%!important;
+    max-width:100%!important;
+    height:52px!important;
+    padding:0!important;
+    margin:auto 0 0!important;
+    border-radius:10px!important;
+  }
+}
+/* Mobitel okrenut vodoravno: stavke u tri stupca, gumb ispod. */
+@media (max-width:860px) and (orientation:landscape) and (max-height:500px){
+  html body #kz-nav-toggle:checked ~ .kz-nav{
+    display:grid!important;
+    grid-template-columns:repeat(3,1fr)!important;
+    align-content:start!important;
+    justify-items:start!important;
+    column-gap:16px!important;
+  }
+  html body .kz-nav a:not(.kz-nav-cta):not(.cta),
+  html body .kz-nav a.active:not(.kz-nav-cta):not(.cta){
+    height:48px!important;
+    justify-self:start!important;
+  }
+  html body .kz-nav a.kz-nav-cta,
+  html body .kz-nav a.cta{
+    grid-column:1 / -1!important;
+    justify-self:center!important;
+    margin-top:12px!important;
+  }
+}
+
+/* 5.12.2026: gumbi u samo dvije velicine. Mali 44 px, veliki 52 px i najmanje 240 px (parovi su jednaki). */
+html body a[style*="border-radius:9px"],
+html body a[style*="border-radius: 9px"],
+html body button[style*="border-radius:9px"],
+html body button[style*="border-radius: 9px"]{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:44px!important;padding-top:0!important;padding-bottom:0!important;font-size:14px!important;border-radius:8px!important;}
+html body .usluga-cta-btn,
+html body .kz-feat-gumb,
+html body #kz-lp a.btn,
+html body #prijava-forma button,
+html body #kz-send,
+html body a[style*="border-radius:10px"],
+html body a[style*="border-radius: 10px"],
+html body button[style*="border-radius:10px"],
+html body button[style*="border-radius: 10px"],
+html body a[style*="border-radius:14px"],
+html body a[style*="border-radius: 14px"],
+html body button[style*="border-radius:14px"],
+html body button[style*="border-radius: 14px"],
+html body a[style*="border-radius: 9px"][style*="padding: 16px"],
+html body button[style*="border-radius: 9px"][style*="padding: 16px"],
+html body a[style*="border-radius:9px"][style*="padding:16px"],
+html body button[style*="border-radius:9px"][style*="padding:16px"]{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:52px!important;min-width:240px!important;padding-top:0!important;padding-bottom:0!important;font-size:16px!important;border-radius:10px!important;}
+/* gumbi preko cijele sirine obrasca ostaju puni */
+html body #prijava-forma button,html body #kz-send{width:100%!important;}
+@media (min-width:861px){
+html body header a.kz-nav-cta,
+html body header nav a.cta,
+html body footer a.kz-foot-cta{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:44px!important;min-width:140px!important;padding-top:0!important;padding-bottom:0!important;font-size:14px!important;border-radius:8px!important;}
+}
+
+/* 5.12.2026: umjesto neklikabilnih pillova - tamna boldana velika slova s kratkom zutom crtom ispod. */
+html body .kz-pill,
+html body #kz-lp .pill,
+html body .kz-badge,
+html body .tagp,
+html body #kz-lp .vid-badge,
+html body span[style*="border-radius:100px"][style*="uppercase"],
+html body span[style*="border-radius: 100px"][style*="uppercase"],
+html body div[style*="border-radius:100px"][style*="uppercase"],
+html body div[style*="border-radius: 100px"][style*="uppercase"]{
+  background:linear-gradient(#FFD048,#FFD048) left bottom/32px 3px no-repeat!important;
+  border:0!important;box-shadow:none!important;border-radius:0!important;padding:0 0 8px!important;
+  color:#171412!important;font-family:Inter,sans-serif!important;font-weight:800!important;text-transform:uppercase!important;letter-spacing:.08em!important;
+}
+html body [style*="text-align:center"] .kz-pill,
+html body [style*="text-align:center"] #kz-lp .pill,
+html body [style*="text-align:center"] .kz-badge,
+html body [style*="text-align:center"] .tagp,
+html body [style*="text-align:center"] #kz-lp .vid-badge,
+html body [style*="text-align:center"] span[style*="border-radius:100px"][style*="uppercase"],
+html body [style*="text-align:center"] span[style*="border-radius: 100px"][style*="uppercase"],
+html body [style*="text-align:center"] div[style*="border-radius:100px"][style*="uppercase"],
+html body [style*="text-align:center"] div[style*="border-radius: 100px"][style*="uppercase"],
+html body [style*="text-align: center"] .kz-pill,
+html body [style*="text-align: center"] #kz-lp .pill,
+html body [style*="text-align: center"] .kz-badge,
+html body [style*="text-align: center"] .tagp,
+html body [style*="text-align: center"] #kz-lp .vid-badge,
+html body [style*="text-align: center"] span[style*="border-radius:100px"][style*="uppercase"],
+html body [style*="text-align: center"] span[style*="border-radius: 100px"][style*="uppercase"],
+html body [style*="text-align: center"] div[style*="border-radius:100px"][style*="uppercase"],
+html body [style*="text-align: center"] div[style*="border-radius: 100px"][style*="uppercase"]{background-position:center bottom!important;}
+/* oznaka preko videa: bijela slova jer su ispod nje kadrovi */
+html body #kz-lp .vid-badge{color:#fff!important;text-shadow:0 1px 3px rgba(23,20,18,.9)!important;}
+
+@media (min-width:861px){html body header a.kz-nav-cta,html body header nav a.cta{border:2px solid #171412!important;}}
+
+/* meni: lijevi rub stavki prati logo i na sirem (vodoravnom) mobitelu */
+@media (max-width:860px){html body .kz-nav{padding-left:clamp(24px,4.5vw,40px)!important;padding-right:clamp(24px,4.5vw,40px)!important;}}
+
+/* mobilni meni: tekst gumba */
+@media (max-width:860px){html body .kz-nav a.kz-nav-cta::after,html body .kz-nav a.cta::after{content:"Pošalji upit"!important;}}
