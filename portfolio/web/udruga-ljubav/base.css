@@ -104,7 +104,7 @@ main>.sekcija:first-child{padding-top:16px}
 .pod-red{margin-top:16px}
 .pod-pravno{margin-top:26px;font-size:14px;opacity:.85}
 .podnozje .ph{font-size:13px}
-.pn-gore{position:sticky;bottom:calc(22px + env(safe-area-inset-bottom));margin:0 22px 0 auto;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--tinta);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;font-size:20px}
+.pn-gore{position:sticky;bottom:calc(22px + env(safe-area-inset-bottom));margin:0 auto 0 22px;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:var(--tinta);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s;font-size:20px}
 .pn-gore.vidi{opacity:1;pointer-events:auto}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
@@ -126,3 +126,69 @@ main>.sekcija:first-child{padding-top:16px}
 .chat-unos .gumb:disabled{opacity:.5}
 .chat-napomena{margin-top:14px;font-size:14px}
 .chat-prijedlozi[hidden]{display:none}
+
+/* Puzzlica */
+.puz-gumb{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;width:68px;height:68px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 6px 10px rgba(47,95,191,.25))}
+.puz-gumb img{width:100%;height:100%;object-fit:contain;transform-origin:50% 80%}
+@media (prefers-reduced-motion:no-preference){
+  .puz-gumb:not(.otvoren) img{animation:puz-ljulja 6s ease-in-out infinite}
+  .puz-gumb:hover img,.puz-gumb.otvoren img{animation:puz-skok .5s ease-out}
+}
+@keyframes puz-ljulja{0%,70%,100%{transform:none}78%{transform:translateY(-3px) rotate(-6deg)}86%{transform:translateY(-3px) rotate(5deg)}94%{transform:rotate(-2deg)}}
+@keyframes puz-skok{0%{transform:scale(1)}40%{transform:scale(1.12) translateY(-4px)}100%{transform:scale(1)}}
+html.mirno .puz-gumb img{animation:none!important}
+.puz-panel{position:fixed;right:12px;left:12px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:26;max-width:400px;margin-left:auto;max-height:calc(100svh - 120px);display:flex;flex-direction:column;background:#fff;border:1px solid var(--linija);border-radius:var(--r);box-shadow:0 18px 40px rgba(20,40,80,.18)}
+.puz-panel[hidden]{display:none}
+.puz-zag{display:flex;align-items:center;gap:12px;padding:12px 8px 12px 14px;border-bottom:1px solid var(--linija)}
+.puz-zag h2{font-size:18px}
+.puz-zag p{font-size:13px;margin:0}
+.puz-x{margin-left:auto;width:44px;height:44px;border:0;background:none;color:var(--tinta);font-size:28px;cursor:pointer}
+.puz-panel .chat-poruke{flex:1;min-height:180px;max-height:none}
+.puz-napomena{font-size:12.5px;line-height:1.45;padding:0 14px 12px;margin:0}
+
+/* imenik */
+.filteri{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.filteri label:first-child{grid-column:1/-1}
+.filteri label{font-size:13px!important;gap:4px!important}
+.filteri select{min-height:44px!important;padding:8px 10px!important;font-size:15px!important}
+.filteri label,.obrazac label{display:grid;gap:6px;font-size:14px;font-weight:700;color:var(--tinta)}
+.filteri input,.filteri select,.obrazac input,.obrazac select,.obrazac textarea{min-height:48px;width:100%;border:1.5px solid var(--linija);border-radius:12px;padding:10px 12px;font:500 16px var(--font);color:var(--tinta);background:#fff}
+.imenik-broj{margin-top:18px;font-size:14px;font-weight:700}
+.imenik{list-style:none;padding:0;display:grid;gap:12px;margin-top:10px}
+.unos{background:#fff;border:1px solid var(--linija);border-radius:var(--r);padding:18px}
+.unos-vrh{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.unos-vrsta{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--zelena-tekst)}
+.znacka{font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--blijeda);color:var(--tinta)}
+.znacka.zel{background:var(--blijeda-z);color:var(--zelena-tekst)}
+.znacka.siva{background:var(--papir);color:var(--tinta-meka);border:1px solid var(--linija)}
+.unos h3{margin:2px 0}
+.unos-grad{font-size:15px;margin-top:0}
+.unos p+p{margin-top:8px}
+.unos p{font-size:15px}
+.unos-dno{display:flex;gap:18px;flex-wrap:wrap}
+.unos-dno a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--tinta);text-underline-offset:4px}
+.unos-prov{font-size:13px!important;opacity:.8}
+.imenik-nap{margin-top:18px;font-size:14px}
+.obrazac{display:grid;gap:14px;margin-top:22px}
+.obrazac .gumb{justify-self:start}
+.obrazac-nap{font-size:13px}
+
+/* blog */
+.clanci{list-style:none;padding:0;display:grid;gap:12px;margin-top:24px}
+.clanak-link{display:block;text-decoration:none;color:inherit}
+.clanak-link h3{color:var(--tinta)}
+.clanak-link p{font-size:15px}
+.clanak h2{margin-top:36px;margin-bottom:10px}
+.clanak h3{margin-top:22px;margin-bottom:6px}
+.clanak p,.clanak ul,.clanak ol{margin-top:12px}
+.clanak ul,.clanak ol{padding-left:22px}
+.clanak li+li{margin-top:6px}
+.clanak a{color:var(--tinta);text-underline-offset:3px;overflow-wrap:anywhere}
+.clanak .mali-naslov a{color:inherit;text-decoration:none}
+.clanak h1+p{margin-top:16px;padding:18px;background:var(--blijeda);border-radius:var(--r);color:var(--tinta)}
+.tablica{overflow-x:auto;margin-top:14px;border:1px solid var(--linija);border-radius:12px;background:#fff}
+.tablica table{border-collapse:collapse;width:100%;font-size:15px}
+.tablica th,.tablica td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--linija);vertical-align:top}
+.tablica th{color:var(--tinta);background:var(--papir)}
+.clanak em{display:block;margin-top:28px;font-size:14px}
+.clanak p,.clanak li{overflow-wrap:anywhere}

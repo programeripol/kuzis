@@ -61,3 +61,30 @@
   try{postavi(localStorage.getItem('ljubav-mirno')==='1')}catch(e){}
   if(p)p.addEventListener('click',function(){var v=!h.classList.contains('mirno');postavi(v);spremi(v)});
 })();
+
+/* Puzzlica: plutajući chat za roditelje */
+(function(){
+  var g=document.getElementById('puz-gumb'),p=document.getElementById('puz-panel');if(!g||!p)return;
+  var x=p.querySelector('.puz-x'),lista=document.getElementById('chat-poruke'),forma=document.getElementById('chat-unos'),
+      polje=document.getElementById('chat-tekst'),prij=document.getElementById('chat-prijedlozi'),povijest=[];
+  function otvori(o){p.hidden=!o;g.setAttribute('aria-expanded',String(o));g.classList.toggle('otvoren',o);document.documentElement.classList.toggle('puz-otv',o);(o?polje:g).focus()}
+  g.addEventListener('click',function(){otvori(p.hidden)});
+  x.addEventListener('click',function(){otvori(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden)otvori(false)});
+  function dodaj(t,tko){var d=document.createElement('div');d.className='por '+tko;d.textContent=t;lista.appendChild(d);lista.scrollTop=lista.scrollHeight;return d}
+  async function posalji(t){
+    t=t.trim();if(!t)return;prij.hidden=true;dodaj(t,'ja');povijest.push({role:'user',content:t});polje.value='';
+    var c=dodaj('Puzzlica piše...','ai ceka'),b=forma.querySelector('button');b.disabled=true;
+    try{
+      var url=p.dataset.url;
+      if(!url)throw new Error('Puzzlica još nije spojena. Dok se ne spoji, piši udruzi na u.ljubav@gmail.com.');
+      var r=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages:povijest})});
+      var j=await r.json();if(!r.ok)throw new Error(j.error||'Puzzlica trenutno ne radi.');
+      c.textContent=j.reply;c.classList.remove('ceka');povijest.push({role:'assistant',content:j.reply});
+    }catch(e){c.textContent=e.message;c.classList.remove('ceka');c.classList.add('greska');povijest.pop()}
+    b.disabled=false;polje.focus();
+  }
+  forma.addEventListener('submit',function(e){e.preventDefault();posalji(polje.value)});
+  polje.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();posalji(polje.value)}});
+  prij.addEventListener('click',function(e){if(e.target.tagName==='BUTTON')posalji(e.target.textContent)});
+})();
