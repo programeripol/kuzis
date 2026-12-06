@@ -239,6 +239,6 @@ addEventListener('scroll',go,{passive:true});})();
 (function(){var h=document.getElementById('pn-hrpa');if(!h)return;var k=[].slice.call(h.querySelectorAll('.pn-kart'));
 function st(){k.forEach(function(b){b.setAttribute('data-p',b.dataset.p)})}
 h.addEventListener('click',function(e){var b=e.target.closest('.pn-kart');if(!b)return;
-k.forEach(function(x){x.dataset.p=(+x.dataset.p+k.length-1)%k.length});});
+k.forEach(function(x){x.dataset.p=(+x.dataset.p+k.length-1)%k.length});if(e.detail>0)b.blur();});
 })();
 (function(){[].forEach.call(document.querySelectorAll('.jez a'),function(a){a.addEventListener('click',function(){if(location.hash){a.href=a.getAttribute('href').split('#')[0]+location.hash}})})})();
