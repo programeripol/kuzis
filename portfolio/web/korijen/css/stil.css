@@ -2382,3 +2382,7 @@ main,.hero,.sekcija,footer,header{overflow-x:clip}
 @media(min-width:1000px){
   #trgovine .drzac>.trg-web{background:none!important;padding:0!important;border-radius:0;justify-content:flex-start!important;gap:28px!important;margin:4px 0 12px!important}
 }
+@media(min-width:1000px){
+  #trgovine .drzac>.trg-web{background:#e4ecda!important;padding:24px 32px!important;border-radius:22px;justify-content:center!important;gap:36px!important;margin:12px 0 8px!important}
+  #trgovine .drzac>.trg-web p{text-align:center}
+}
