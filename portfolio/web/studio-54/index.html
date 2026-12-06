@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head><meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Studio 54 | Frizerski salon Zagreb (koncept web stranice)</title>
+<meta name="description" content="Koncept web stranice za frizerski salon: usluge, cjenik, tim i rezervacija termina. Izradio Kužiš.">
+<meta name="theme-color" content="#1E140C">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E140C'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23C9A87C'%3E54%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-ext-500-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{--tamna:#1E140C;--smeda:#3A2718;--smeda2:#6B4A2C;--krem:#F7EFE3;--krem2:#EFE3D1;--zlato:#C9A87C;--zlato2:#B8925F;--tinta:#2A1D12;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--tinta);background:var(--krem);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+.drzac{width:min(1180px,100% - 48px);margin-inline:auto}
+.preskoci{position:absolute;left:-9999px;top:0;background:var(--krem);color:var(--tinta);padding:10px 16px;z-index:100}
+.preskoci:focus{left:12px;top:12px}
+
+/* zaglavlje */
+.zag{position:sticky;top:0;z-index:50;background:rgba(30,20,12,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,168,124,.22)}
+.zag .drzac{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px}
+.logo{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:var(--krem);font-family:var(--serif);font-weight:600;font-size:28px;line-height:1;letter-spacing:.01em}
+.logo small{font:500 10px/1 var(--sans);letter-spacing:.28em;color:var(--zlato)}
+.nav{display:flex;align-items:center;gap:30px}
+.nav a{font:500 13.5px/1 var(--sans);letter-spacing:.06em;text-decoration:none;color:rgba(247,239,227,.82);padding:8px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.nav a:hover{color:var(--krem);border-color:var(--zlato)}
+.gumb{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:999px;font:600 12.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--krem);background:var(--krem);color:var(--tinta);cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.gumb:hover{transform:translateY(-2px)}
+.gumb.sek{background:transparent;color:var(--krem);border-color:rgba(247,239,227,.5)}
+.gumb.sek:hover{border-color:var(--krem)}
+.gumb.zl{background:var(--zlato);border-color:var(--zlato);color:var(--tamna)}
+.nav a.gumb{color:var(--tinta);padding:13px 26px;border:1px solid var(--krem);letter-spacing:.14em;font-size:12.5px}
+.nav a.gumb:hover{border-color:var(--krem)}
+.izb{display:none}
+.izb-ik{display:none;width:44px;height:44px;border:1px solid rgba(201,168,124,.45);border-radius:50%;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.izb-ik span{display:block;width:18px;height:1.5px;background:var(--krem)}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(120% 90% at 78% 38%,var(--smeda2) 0%,var(--smeda) 42%,var(--tamna) 100%);color:var(--krem);overflow:hidden}
+.hero .drzac{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;min-height:calc(100vh - 76px);min-height:calc(100svh - 76px);padding:48px 0 56px}
+.kicker{display:block;font:500 12px/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--zlato);margin-bottom:22px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,6.4vw,86px);line-height:1.02;letter-spacing:-.01em}
+h1 em{font-style:italic;color:var(--zlato)}
+.hero p.uvod{max-width:30em;margin:26px 0 34px;font-size:17.5px;line-height:1.7;color:rgba(247,239,227,.78)}
+.hero .akcije{display:flex;flex-wrap:wrap;gap:14px}
+.hero .cinjenice{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:44px;padding-top:26px;border-top:1px solid rgba(201,168,124,.28);font:500 13px/1.4 var(--sans);color:rgba(247,239,227,.7)}
+.hero .cinjenice b{display:block;font:600 15px/1.3 var(--sans);color:var(--krem);margin-bottom:2px}
+.luk{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:4/5.3;border-radius:999px 999px 28px 28px;border:1px solid rgba(201,168,124,.55);background:linear-gradient(165deg,rgba(201,168,124,.2),rgba(30,20,12,.1) 60%);overflow:hidden}
+.luk svg{position:absolute;inset:0;width:100%;height:100%}
+.luk .kartica{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(247,239,227,.96);color:var(--tinta);border-radius:16px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 14px 32px rgba(0,0,0,.28)}
+.kartica small{display:block;font:600 10.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--zlato2)}
+.kartica strong{display:block;font:600 22px/1.2 var(--serif);margin-top:2px}
+.kartica .gumb{padding:11px 18px;background:var(--tamna);border-color:var(--tamna);color:var(--krem);white-space:nowrap}
+
+/* sekcije */
+section{padding:clamp(64px,9vw,112px) 0}
+.naslov{max-width:640px;margin-bottom:46px}
+.naslov .kicker{color:var(--zlato2);margin-bottom:14px}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,4.4vw,54px);line-height:1.08;letter-spacing:-.005em;color:var(--tamna)}
+h2 em{font-style:italic;color:var(--zlato2)}
+.naslov p{margin-top:16px;color:rgba(42,29,18,.72);font-size:17px}
+.usluge{background:var(--krem)}
+.mreza{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.usl{background:#FFFCF6;border:1px solid rgba(58,39,24,.14);border-radius:20px;padding:30px 28px 32px;transition:transform .25s,box-shadow .25s}
+.usl:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(58,39,24,.12)}
+.usl .br{font:500 13px/1 var(--sans);letter-spacing:.2em;color:var(--zlato2);display:block;margin-bottom:18px}
+.usl h3{font-family:var(--serif);font-weight:600;font-size:28px;line-height:1.1;color:var(--tamna);margin-bottom:10px}
+.usl p{font-size:15.5px;color:rgba(42,29,18,.72)}
+.cjenik{background:var(--tamna);color:var(--krem)}
+.cjenik h2{color:var(--krem)}
+.cjenik .naslov p{color:rgba(247,239,227,.7)}
+.cjenik .kicker{color:var(--zlato)}
+.cj-gr{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+.red{display:flex;align-items:baseline;gap:14px;padding:20px 0;border-bottom:1px solid rgba(201,168,124,.22)}
+.red .ime{font:600 24px/1.2 var(--serif);flex:0 1 auto}
+.red .tocke{flex:1;border-bottom:1px dotted rgba(201,168,124,.5);transform:translateY(-5px);min-width:18px}
+.red .cij{font:600 15px/1 var(--sans);color:var(--zlato);white-space:nowrap}
+.red .opis{display:block;font:400 13.5px/1.5 var(--sans);color:rgba(247,239,227,.6);margin-top:5px;font-family:var(--sans)}
+.red>div{flex:1 1 auto}
+.red>div .gore{display:flex;align-items:baseline;gap:14px}
+.cj-nap{margin-top:30px;font-size:14px;color:rgba(247,239,227,.55)}
+.posjet{background:var(--krem2)}
+.koraci{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;counter-reset:k}
+.korak{position:relative;padding:34px 28px;border-radius:20px;background:var(--krem);border:1px solid rgba(58,39,24,.14)}
+.korak::before{counter-increment:k;content:"0" counter(k);display:block;font:500 54px/1 var(--serif);font-style:italic;color:var(--zlato2);margin-bottom:14px}
+.korak h3{font:600 26px/1.15 var(--serif);color:var(--tamna);margin-bottom:8px}
+.korak p{font-size:15.5px;color:rgba(42,29,18,.72)}
+.tim{background:var(--krem)}
+.tim-gr{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.clan{border-radius:20px;overflow:hidden;background:#FFFCF6;border:1px solid rgba(58,39,24,.14)}
+.clan .lik{height:200px;display:flex;align-items:center;justify-content:center;background:radial-gradient(100% 100% at 70% 30%,var(--smeda2),var(--tamna));font:500 70px/1 var(--serif);font-style:italic;color:var(--zlato)}
+.clan div.tx{padding:22px 26px 28px}
+.clan h3{font:600 26px/1.15 var(--serif);color:var(--tamna)}
+.clan span{display:block;font:500 11.5px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--zlato2);margin:4px 0 10px}
+.clan p{font-size:15px;color:rgba(42,29,18,.72)}
+.rez{background:linear-gradient(180deg,var(--smeda) 0%,var(--tamna) 100%);color:var(--krem)}
+.rez .drzac{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.rez h2{color:var(--krem)}
+.rez h2 em{color:var(--zlato)}
+.rez .kicker{color:var(--zlato)}
+.rez p.lead{margin-top:16px;color:rgba(247,239,227,.72);font-size:17px}
+.sati{margin-top:32px;border-top:1px solid rgba(201,168,124,.28)}
+.sati div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(201,168,124,.18);font-size:15px;color:rgba(247,239,227,.82)}
+.sati b{font-weight:600;color:var(--krem)}
+form{background:rgba(247,239,227,.06);border:1px solid rgba(201,168,124,.3);border-radius:22px;padding:34px 32px}
+.polje{display:block;margin-bottom:18px}
+.polje span{display:block;font:600 11.5px/1.3 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--zlato);margin-bottom:8px}
+.polje input,.polje select,.polje textarea{width:100%;font:400 16px/1.4 var(--sans);color:var(--krem);background:rgba(247,239,227,.08);border:1px solid rgba(201,168,124,.38);border-radius:12px;padding:14px 16px;outline:none}
+.polje select option{color:#2A1D12;background:#F7EFE3}
+.polje textarea{min-height:92px;resize:vertical}
+.polje input:focus,.polje select:focus,.polje textarea:focus{border-color:var(--krem);background:rgba(247,239,227,.12)}
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .gumb{width:100%;padding:16px 26px}
+.ok{display:none;margin-top:16px;padding:14px 16px;border-radius:12px;background:rgba(201,168,124,.16);color:var(--krem);font-size:14.5px}
+footer{background:var(--tamna);color:rgba(247,239,227,.6);padding:34px 0;font-size:14px;border-top:1px solid rgba(201,168,124,.2)}
+footer .drzac{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
+footer a{color:var(--zlato);text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:980px){
+ .mreza,.tim-gr,.koraci{grid-template-columns:1fr 1fr}
+ .cj-gr{grid-template-columns:1fr}
+ .rez .drzac{grid-template-columns:1fr;gap:40px}
+}
+@media (max-width:860px){
+ .drzac{width:min(1180px,100% - 40px)}
+ .zag .drzac{height:68px}
+ .logo{font-size:25px}
+ .izb-ik{display:flex}
+ .nav{position:fixed;inset:68px 0 auto 0;background:var(--tamna);flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 22px;border-bottom:1px solid rgba(201,168,124,.25);display:none}
+ .nav a{padding:16px 0;font-size:16px;border-bottom:1px solid rgba(201,168,124,.16)}
+ .nav a.gumb{margin-top:18px;padding:16px 26px;font-size:12.5px}
+ .izb:checked~.nav{display:flex}
+ .hero .drzac{grid-template-columns:1fr;gap:34px;min-height:0;padding:40px 0 48px}
+ .hero p.uvod{font-size:16.5px;margin:20px 0 28px}
+ .hero .cinjenice{margin-top:32px;gap:14px 26px}
+ .luk{width:min(100%,340px)}
+ .mreza,.tim-gr,.koraci{grid-template-columns:1fr}
+ .dva{grid-template-columns:1fr}
+ form{padding:26px 20px}
+ .red .ime{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="preskoci" href="#sadrzaj">Preskoči na sadržaj</a>
+<header class="zag">
+  <div class="drzac">
+    <a class="logo" href="#" aria-label="Studio 54, početna">Studio 54 <small>ZAGREB</small></a>
+    <input type="checkbox" id="izb" class="izb" aria-label="Otvori izbornik">
+    <label for="izb" class="izb-ik" aria-hidden="true"><span></span><span></span></label>
+    <nav class="nav" aria-label="Glavni izbornik">
+      <a href="#usluge">Usluge</a><a href="#cjenik">Cjenik</a><a href="#posjet">Posjet</a><a href="#tim">Tim</a><a href="#rezervacija">Kontakt</a>
+      <a class="gumb" href="#rezervacija">Rezerviraj termin</a>
+    </nav>
+  </div>
+</header>
+
+<main id="sadrzaj">
+<section class="hero" style="padding:0">
+  <div class="drzac">
+    <div>
+      <span class="kicker">Frizerski salon · Zagreb</span>
+      <h1>Kosa koja izgleda kao <em>vaša</em>.</h1>
+      <p class="uvod">Šišanje, boja i njega u mirnom salonu gdje se prvo porazgovara, a tek onda zagrabi škare. Rezervirate u minuti, a dolazite bez žurbe.</p>
+      <div class="akcije">
+        <a class="gumb" href="#rezervacija">Rezerviraj termin</a>
+        <a class="gumb sek" href="#cjenik">Pogledaj cjenik</a>
+      </div>
+      <div class="cinjenice">
+        <div><b>Konzultacija</b>uključena u svaki termin</div>
+        <div><b>Rezervacija online</b>potvrda istog dana</div>
+        <div><b>Profesionalni proizvodi</b>prilagođeni vašoj kosi</div>
+      </div>
+    </div>
+    <div class="luk" aria-hidden="true">
+      <svg viewBox="0 0 430 570" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="zg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6CFA6"/><stop offset="1" stop-color="#B8925F"/></linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#zg)" stroke-linecap="round">
+          <path d="M-20 120 C 90 40, 170 200, 290 120 S 420 60, 470 100" stroke-width="1.6" opacity=".9"/>
+          <path d="M-20 150 C 90 70, 170 230, 290 150 S 420 90, 470 130" stroke-width="1.4" opacity=".75"/>
+          <path d="M-20 180 C 90 100, 170 260, 290 180 S 420 120, 470 160" stroke-width="1.2" opacity=".6"/>
+          <path d="M-20 210 C 90 130, 170 290, 290 210 S 420 150, 470 190" stroke-width="1" opacity=".48"/>
+          <path d="M-20 240 C 90 160, 170 320, 290 240 S 420 180, 470 220" stroke-width=".9" opacity=".36"/>
+          <path d="M-20 270 C 90 190, 170 350, 290 270 S 420 210, 470 250" stroke-width=".8" opacity=".26"/>
+        </g>
+        <g transform="translate(215 330) rotate(-18)" fill="none" stroke="url(#zg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="-34" cy="64" r="22"/><circle cx="34" cy="64" r="22"/>
+          <path d="M-26 44 L 62 -118"/><path d="M26 44 L -62 -118"/>
+          <circle cx="0" cy="-2" r="4" fill="#C9A87C" stroke="none"/>
+        </g>
+        <g fill="#C9A87C"><circle cx="62" cy="70" r="2.4"/><circle cx="372" cy="214" r="2"/><circle cx="330" cy="40" r="1.6"/></g>
+      </svg>
+      <div class="kartica">
+        <div><small>Prvi slobodni termin</small><strong>Sutra u 10:30</strong></div>
+        <a class="gumb" href="#rezervacija">Rezerviraj</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="usluge" id="usluge">
+  <div class="drzac">
+    <div class="naslov"><span class="kicker">Usluge</span><h2>Sve što kosi treba, <em>na jednom mjestu</em></h2><p>Svaka usluga počinje razgovorom o tome kako kosu nosite i što vam smeta, a ne kataloškom frizurom.</p></div>
+    <div class="mreza">
+      <article class="usl"><span class="br">01</span><h3>Šišanje i oblikovanje</h3><p>Rez prilagođen strukturi kose i licu, s feniranjem i savjetom kako ga kod kuće održati.</p></article>
+      <article class="usl"><span class="br">02</span><h3>Boja i korijeni</h3><p>Od njege sjedina do potpune promjene boje, uz probu nijanse prije nanošenja.</p></article>
+      <article class="usl"><span class="br">03</span><h3>Balayage i pramenovi</h3><p>Prirodni prijelazi koji lijepo rastu, bez oštre linije nakon nekoliko tjedana.</p></article>
+      <article class="usl"><span class="br">04</span><h3>Njega i tretmani</h3><p>Dubinska hidratacija i obnova za suhu, obojenu ili oštećenu kosu.</p></article>
+      <article class="usl"><span class="br">05</span><h3>Svečane frizure</h3><p>Punđe, valovi i podignute frizure za vjenčanja, mature i posebne večeri, uz probni termin.</p></article>
+      <article class="usl"><span class="br">06</span><h3>Muško šišanje i brada</h3><p>Precizan rez, kontura i njega brade, brzo i uredno.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="cjenik" id="cjenik">
+  <div class="drzac">
+    <div class="naslov"><span class="kicker">Cjenik</span><h2>Jasne cijene, <em>bez iznenađenja</em></h2><p>Cijena se dogovori prije početka rada, ovisno o duljini i gustoći kose.</p></div>
+    <div class="cj-gr">
+      <div>
+        <div class="red"><div><div class="gore"><span class="ime">Žensko šišanje</span><span class="tocke"></span><span class="cij">od 35 €</span></div><span class="opis">Pranje, rez i feniranje</span></div></div>
+        <div class="red"><div><div class="gore"><span class="ime">Muško šišanje</span><span class="tocke"></span><span class="cij">18 €</span></div><span class="opis">Rez i oblikovanje konture</span></div></div>
+        <div class="red"><div><div class="gore"><span class="ime">Feniranje</span><span class="tocke"></span><span class="cij">od 20 €</span></div><span class="opis">Glatko, valovi ili volumen</span></div></div>
+        <div class="red"><div><div class="gore"><span class="ime">Tretman njege</span><span class="tocke"></span><span class="cij">od 25 €</span></div><span class="opis">Hidratacija ili obnova</span></div></div>
+      </div>
+      <div>
+        <div class="red"><div><div class="gore"><span class="ime">Bojanje korijena</span><span class="tocke"></span><span class="cij">od 45 €</span></div><span class="opis">Boja, njega i feniranje</span></div></div>
+        <div class="red"><div><div class="gore"><span class="ime">Balayage</span><span class="tocke"></span><span class="cij">od 120 €</span></div><span class="opis">Konzultacija, pramenovi i toniranje</span></div></div>
+        <div class="red"><div><div class="gore"><span class="ime">Svečana frizura</span><span class="tocke"></span><span class="cij">od 50 €</span></div><span class="opis">Probni termin se računa posebno</span></div></div>
+        <div class="red"><div><div class="gore"><span class="ime">Njega brade</span><span class="tocke"></span><span class="cij">od 12 €</span></div><span class="opis">Kontura i oblikovanje</span></div></div>
+      </div>
+    </div>
+    <p class="cj-nap">Primjer cjenika. Cijene su izražene u eurima s PDV-om.</p>
+  </div>
+</section>
+
+<section class="posjet" id="posjet">
+  <div class="drzac">
+    <div class="naslov"><span class="kicker">Kako izgleda posjet</span><h2>Tri koraka, <em>bez žurbe</em></h2></div>
+    <div class="koraci">
+      <div class="korak"><h3>Razgovor</h3><p>Pitamo što vam se sviđa, što vam smeta i koliko vremena ujutro imate za kosu.</p></div>
+      <div class="korak"><h3>Rad</h3><p>Radimo u miru, uz objašnjenje svakog koraka i provjeru rezultata prije kraja.</p></div>
+      <div class="korak"><h3>Savjet za kod kuće</h3><p>Odlazite s jasnim uputama što koristiti i kako oblikovati kosu bez salona.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tim" id="tim">
+  <div class="drzac">
+    <div class="naslov"><span class="kicker">Tim</span><h2>Ljudi koji <em>slušaju</em> prije nego rezu</h2></div>
+    <div class="tim-gr">
+      <div class="clan"><div class="lik">S</div><div class="tx"><h3>Stilist</h3><span>Šišanje i oblikovanje</span><p>Rez koji se lako njeguje i dobro stoji i treći tjedan.</p></div></div>
+      <div class="clan"><div class="lik">K</div><div class="tx"><h3>Kolorist</h3><span>Boja i balayage</span><p>Nijanse koje prate ton kože i prirodnu boju kose.</p></div></div>
+      <div class="clan"><div class="lik">B</div><div class="tx"><h3>Barber</h3><span>Muško šišanje i brada</span><p>Precizne konture i uredna brada, brzo i bez čekanja.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="rez" id="rezervacija">
+  <div class="drzac">
+    <div>
+      <span class="kicker">Rezervacija</span>
+      <h2>Odaberite <em>termin</em></h2>
+      <p class="lead">Ispunite obrazac i javljamo se istog dana s potvrdom termina.</p>
+      <div class="sati">
+        <div><span>Ponedjeljak do petak</span><b>9:00 do 20:00</b></div>
+        <div><span>Subota</span><b>9:00 do 15:00</b></div>
+        <div><span>Nedjelja</span><b>Zatvoreno</b></div>
+      </div>
+    </div>
+    <form id="rez-forma" novalidate>
+      <div class="dva">
+        <label class="polje"><span>Ime i prezime</span><input type="text" name="ime" autocomplete="name" required></label>
+        <label class="polje"><span>Telefon</span><input type="tel" name="tel" autocomplete="tel" required></label>
+      </div>
+      <label class="polje"><span>Usluga</span>
+        <select name="usluga"><option>Žensko šišanje</option><option>Muško šišanje</option><option>Bojanje korijena</option><option>Balayage</option><option>Svečana frizura</option><option>Tretman njege</option></select></label>
+      <div class="dva">
+        <label class="polje"><span>Željeni dan</span><select name="dan"><option>Radni dan</option><option>Subota</option></select></label>
+        <label class="polje"><span>Doba dana</span><select name="doba"><option>Prijepodne</option><option>Poslijepodne</option><option>Navečer</option></select></label>
+      </div>
+      <label class="polje"><span>Napomena (nije obavezno)</span><textarea name="napomena"></textarea></label>
+      <button class="gumb zl" type="submit">Pošalji zahtjev</button>
+      <p class="ok" id="rez-ok" role="status">Ovo je koncept web stranice za primjer, pa se zahtjev nikamo ne šalje.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="drzac">
+    <span>Studio 54 · Frizerski salon, Zagreb</span>
+    <span>Koncept web stranice, izradio <a href="https://kuzis.hr/izrada-web-stranica">Kužiš</a></span>
+  </div>
+</footer>
+<script>
+document.getElementById('rez-forma').addEventListener('submit',function(e){e.preventDefault();document.getElementById('rez-ok').style.display='block';});
+document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){var c=document.getElementById('izb');if(c)c.checked=false;});});
+</script>
+</body>
+</html>
