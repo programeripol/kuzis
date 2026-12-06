@@ -1098,3 +1098,6 @@
      stanje uz to jos i lagano provjerava. Jedan rect po ciklusu je jeftino. */
   setInterval(apply, 250);
 })();
+
+/* 6.12.2026: kategorija u breadcrumbu clanka vodi na /blog vec filtriran po toj kategoriji */
+(function(){try{var p=document.querySelector('.crumb-pill');if(!p)return;var c=(p.textContent||'').trim();if(c)p.setAttribute('href','/blog?kategorija='+encodeURIComponent(c));}catch(e){}})();
