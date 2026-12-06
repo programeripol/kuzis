@@ -157,6 +157,9 @@
       { t: 'Što prije' }, { t: 'U idućih mjesec dana' }, { t: 'Kasnije, tek istražujem' }
     ] },
 
+    { id: 'jos', d: 1, opt: 1, q: 'Želiš li nam još nešto reći?', type: 'text', rows: 3,
+      hint: 'Neobavezno. Jesmo li nešto važno preskočili u pitanjima? Napiši to ovdje ili slobodno preskoči.' },
+
     { id: 'kontakt', contact: true, q: 'Gdje ti se možemo javiti?' }
   ];
 
