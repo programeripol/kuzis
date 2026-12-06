@@ -360,7 +360,7 @@ html body #kz-lp .vid-badge{color:#fff!important;text-shadow:0 1px 3px rgba(23,2
 /* mobilni meni: tekst gumba */
 @media (max-width:860px){html body .kz-nav a.kz-nav-cta::after,html body .kz-nav a.cta::after{content:"Pošalji upit"!important;}}
 
-/* 6.12.2026: desktop (od 1400 px) - poveznice izbornika u sredini zaglavlja (16 px), gumb "Pošaljite upit" desno, iste dimenzije kao veliki gumbi na stranici (240x52, 16 px, radijus 10). Ispod 1400 px izgled ostaje kakav je bio. */
+/* 6.12.2026: desktop (od 1400 px) - poveznice izbornika u sredini zaglavlja (16 px), gumb "Pošaljite upit" desno, visina 44 px, tekst iste velicine kao poveznice izbornika. Ispod 1400 px izgled ostaje kakav je bio. */
 @media (min-width:1400px){
 html body header{min-height:86px!important;box-sizing:border-box!important;}
 html body header > nav.kz-nav,
@@ -369,7 +369,7 @@ html body header > nav.kz-nav > a,
 html body header.site-header > nav > a{pointer-events:auto!important;font-size:clamp(15px,1.1vw,16px)!important;}
 html body header > nav.kz-nav > a.kz-nav-cta,
 html body header > nav.kz-nav > a.cta,
-html body header.site-header > nav > a.cta{position:absolute!important;right:clamp(20px,4vw,48px)!important;top:0!important;bottom:0!important;margin:auto 0!important;box-sizing:border-box!important;height:52px!important;min-width:240px!important;padding:0 34px!important;font-size:16px!important;font-weight:700!important;border-radius:10px!important;white-space:nowrap!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;}
+html body header.site-header > nav > a.cta{position:absolute!important;right:clamp(20px,4vw,48px)!important;top:0!important;bottom:0!important;margin:auto 0!important;box-sizing:border-box!important;height:44px!important;min-width:0!important;padding:0 22px!important;font-size:clamp(15px,1.1vw,16px)!important;font-weight:600!important;border-radius:8px!important;white-space:nowrap!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;}
 }
 
 /* 6.12.2026: strelice u gumbima maknute (djeluju genericki), ikone za dijeljenje u clanku u boji kategorije (--accent na body) */
@@ -378,3 +378,5 @@ html body header.site-header > nav > a.cta{position:absolute!important;right:cla
 .engage-row .icon-btn:hover{background:var(--accent,#FFD048)!important;color:#171412!important;}
 .engage-row .like-btn svg,.engage-row [data-action="native-share"] svg{color:color-mix(in srgb,var(--accent,#FFD048) 55%,#171412)!important;}
 .engage-row .like-btn.liked{background:var(--accent,#FFD048)!important;border-color:var(--accent,#FFD048)!important;}
+/* 6.12.2026: gumb Posaljite upit u hero dijelu Pocetne isti kao ostali veliki gumbi (240x52, 16 px, radijus 10) */
+.hp-hero-btn{box-sizing:border-box!important;height:52px!important;min-width:240px!important;padding:0 34px!important;justify-content:center!important;font-size:16px!important;font-weight:700!important;border-radius:10px!important;}
