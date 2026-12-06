@@ -217,6 +217,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="sto-se-gasi">Što se točno gasi 14. rujna?</h2>
       </div>
       <p>Funkcija <code>=COPILOT()</code> u Excelu. Radila je tako da u ćeliju upišeš uputu običnim jezikom i pokažeš na raspon podataka, a ona vrati odgovor: sažetak teksta, kategoriju, ocjenu tona.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-ai-korak-1.gif" alt="Animirani prikaz: COPILOT funkcija u Excelu prestaje raditi" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Što se gasi: =COPILOT() u Excelu</figcaption></figure>
       <p>Microsoft je u obavijesti napisao samo da su odlučili ne nastaviti s tom značajkom i ispričali se zbog neugodnosti. Funkcija je cijelo vrijeme bila u pretpregledu, dostupna kroz Frontier i Microsoft 365 Insider program, uz Copilot dodatak na poslovnu licencu ili uz pretplatu Microsoft 365 Premium. Živjela je oko godinu dana.</p>
       <p>Copilot u Excelu ostaje, samo u bočnoj ploči. Tamo i dalje možeš tražiti sažetak, razvrstavanje podataka ili podatak s weba. Razlika je što se do rezultata dolazi razgovorom, a rezultat se ne osvježava sam kad promijeniš brojku u tablici.</p>
       <div class="tip-box"><p><strong>Ako si nešto gradila na toj funkciji:</strong> otvori datoteku prije 14. rujna i pretvori rezultate u obične vrijednosti (kopiraj pa Zalijepi posebno, samo vrijednosti). Inače ostaješ s praznim ćelijama ili greškom.</p></div>
@@ -225,6 +226,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="kako-radi-ai-sheets">Kako radi AI funkcija u Google Sheetsu?</h2>
       </div>
       <p>Sintaksa je jednostavna: <code>=AI("uputa"; raspon)</code>. Postoji i <code>=Gemini()</code> s istim parametrima. Prvi dio je što želiš, drugi je odakle da uzme podatke.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-ai-korak-2.gif" alt="Animirani prikaz: AI funkcija u Google Sheetsu razvrstava komentare" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">AI u Google Sheetsu: =AI("uputa"; raspon)</figcaption></figure>
       <p>Praktičan primjer. U stupcu B imaš 200 komentara s ankete i želiš znati je li svaki pohvala, pritužba ili pitanje. U C2 upišeš:</p>
       <ul>
         <li><code>=AI("Razvrstaj ovaj komentar u jednu kategoriju: pohvala, pritužba ili pitanje. Odgovori samo jednom riječju."; B2)</code></li>
@@ -250,12 +252,14 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="sto-raditi-umjesto">Što onda raditi umjesto toga?</h2>
       </div>
       <p>Tijek koji radi danas, bez ijedne pretplate više nego što već imaš:</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-ai-korak-3.gif" alt="Animirani prikaz: kopiranje stupca i lijepljenje u ChatGPT ili Claude" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Što radi danas: kopiraj i zalijepi u ChatGPT ili Claude</figcaption></figure>
       <ul>
         <li>Označi stupac koji treba obraditi i kopiraj ga.</li>
         <li>Zalijepi ga u ChatGPT ili Claude uz uputu tipa "razvrstaj svaki redak u pohvalu, pritužbu ili pitanje, vrati mi samo popis kategorija istim redoslijedom".</li>
         <li>Kopiraj odgovor natrag u susjedni stupac tablice.</li>
         <li>Provjeri deset nasumičnih redaka prije nego što se osloniš na cijeli stupac.</li>
       </ul>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-ai-korak-4.gif" alt="Animirani prikaz: rezultat se lijepi natrag u susjedni stupac i provjerava" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Zalijepi rezultat natrag i provjeri</figcaption></figure>
       <p>Zvuči primitivnije nego formula, ali za 200 redaka traje pet minuta, radi na hrvatskom i ne ovisi o tome koji plan imaš. Ako te zanima kako te upute pisati tako da rezultat bude upotrebljiv iz prve, o tome je <a href="/claude-tecaj">tečaj za Claude i ChatGPT</a>.</p>
       <p>Ako tablicu tek treba napraviti od nule, Canva Sheets to radi iz obične rečenice i ostaje povezan s grafikonom. Opisali smo to u vodiču <a href="/blog/canva-sheets-ai-tablice">Canva Sheets AI: napravi tablicu iz obične rečenice</a>.</p>
       <div class="section-head">

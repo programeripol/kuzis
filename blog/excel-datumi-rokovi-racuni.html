@@ -221,6 +221,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 <h2 id="datum-umjesto-broja">Zašto Excel vrati datum umjesto broja dana?</h2>
 </div>
 <p>Jer datum u Excelu i nije datum, nego broj. Prvi siječnja 1900. je jedan, a svaki sljedeći dan jedan više. Kad oduzmeš dva datuma, dobiješ broj dana. Problem je što ćelija zna naslijediti format datuma od formule koju si u nju stavila, pa ti taj broj prikaže kao datum.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-datumi-korak-1.gif" alt="Animirani prikaz: datum je zapravo broj, promjena formata u Općenito" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Datum je zapravo broj</figcaption></figure>
 <p>Rješenje je format ćelije, ne formula. Označi stupac, pa Polazno, Broj, i izaberi Općenito ili Broj. Formula je cijelo vrijeme bila točna.</p>
 <div class="tip-box"><p><strong>Druga česta zamka:</strong> datumi uvezeni iz webshopa ili knjigovodstvenog programa često nisu datumi nego tekst. Provjera je <code>=ISNUMBER(D2)</code>. Ako vrati FALSE, to je tekst i nijedna formula s datumima neće raditi. Popravi ga s <code>=DATEVALUE(D2)</code> ili alatom Tekst u stupce.</p></div>
 <p>Brza vizualna provjera bez formule: pravi datum Excel sam poravna udesno, tekst ostane lijevo.</p>
@@ -229,6 +230,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 <h2 id="formule">Devet formula koje pokrivaju gotovo sve</h2>
 </div>
 <p>Sve su napisane s točkom sa zarezom jer je tako u hrvatskim postavkama. Ako ti Excel prijavi grešku, u tvojim postavkama ide zarez.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-datumi-korak-2.gif" alt="Animirani prikaz: formule za datume: danas, rok, kašnjenje, mjesec" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Formule za datume</figcaption></figure>
 <ul>
 <li><code>=TODAY()</code> upiše današnji datum i sam se mijenja svaki dan.</li>
 <li><code>=D2+30</code> daje datum 30 dana nakon datuma u D2. Tako se računa rok plaćanja.</li>
@@ -246,6 +248,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 <h2 id="tablica">Tablica za praćenje računa, stupac po stupac</h2>
 </div>
 <p>Otvori prazan list i složi zaglavlje ovako. Sve što je formula piše se samo u drugi red i onda povuče prema dolje.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-datumi-korak-3.gif" alt="Animirani prikaz: stupac Status, jedna formula za cijeli popis" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Jedna formula za cijeli popis</figcaption></figure>
 <ul>
 <li><strong>A Broj računa</strong> i <strong>B Kupac</strong> upisuješ ručno.</li>
 <li><strong>C Iznos</strong> upisuješ ručno.</li>
@@ -263,6 +266,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 <h2 id="boje">Neka kasni račun sam pocrveni</h2>
 </div>
 <p>Označi cijelu tablicu od A2 do I100, pa Polazno, Uvjetno oblikovanje, Novo pravilo, i izaberi opciju u kojoj sama upisuješ formulu.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-datumi-korak-4.gif" alt="Animirani prikaz: kasni račun se sam oboji u crveno" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Kasni račun sam pocrveni</figcaption></figure>
 <ul>
 <li>Za crveno upiši <code>=$H2&gt;0</code> i odaberi crvenu ispunu.</li>
 <li>Za zeleno dodaj drugo pravilo, <code>=$G2="da"</code>, i zelenu ispunu.</li>

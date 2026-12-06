@@ -222,6 +222,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="zasto-ti-treba">Zašto ti ove formule trebaju (i kad ih koristiš)</h2>
       </div>
       <p>Zamisli da vodiš dvije tablice: jednu s narudžbama kupaca (samo šifra proizvoda i količina), i drugu sa svim proizvodima i njihovim cijenama. Bez formule, za svaku narudžbu moraš ručno otvoriti drugu tablicu, pronaći šifru i prepisati cijenu - sporo je i lako se pogriješi.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-vlookup-korak-1.gif" alt="Animirani prikaz: VLOOKUP traži šifru i vraća cijenu" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">VLOOKUP traži šifru i vraća cijenu</figcaption></figure>
       <p>VLOOKUP (i noviji XLOOKUP) rade to umjesto tebe: kažeš formuli \u201cuzmi ovu šifru, potraži je u toj tablici, i vrati mi cijenu koja stoji pored nje\u201d - i to se automatski ponovi za svaki redak kad formulu prekopiraš dolje.</p>
       <p>Ime VLOOKUP dolazi od \u201cvertical lookup\u201d, dakle pretraga koja ide okomito, po stupcu - to je i njeno glavno ograničenje, koje XLOOKUP rješava, o čemu više u nastavku.</p>
       <div class="section-head">
@@ -229,6 +230,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="vlookup-korak-po-korak">VLOOKUP korak po korak, na konkretnom primjeru</h2>
       </div>
       <p>Recimo da u listu \u201cCjenik\u201d imaš stupac A sa šiframa proizvoda (A2:A20) i stupac B s cijenama (B2:B20). U drugom listu, \u201cNarudžbe\u201d, u stupcu A imaš šifre koje su naručene, a u stupac B želiš automatski dobiti cijenu.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-vlookup-korak-2.gif" alt="Animirani prikaz: upisivanje prve VLOOKUP formule u ćeliju B2" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Prva VLOOKUP formula u B2</figcaption></figure>
       <p>U ćeliju B2 lista \u201cNarudžbe\u201d upišeš: =VLOOKUP(A2;Cjenik!A2:B20;2;NETOČNO</p>
       <ul>
         <li>A2 - šifra koju tražiš (iz trenutnog lista)</li>
@@ -236,6 +238,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <li>2 - redni broj stupca s rezultatom unutar tog raspona (stupac B je drugi po redu, pa ide 2)</li>
         <li>NETOČNO (ili FALSE na engleskom sučelju) - tražiš točno podudaranje, ne približno</li>
       </ul>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-vlookup-korak-3.gif" alt="Animirani prikaz: objašnjenje argumenata VLOOKUP formule" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Što znači svaki dio formule</figcaption></figure>
       <div class="tip-box">
         <span class="tip-label"><img src="/assets/cesta greska.png" alt="Upozorenje" width="40" height="40" loading="lazy">Čest problem početnika</span>
         <p>Najčešća greška je kad zaboraviš zadnji argument (NETOČNO/FALSE) ili staviš TOČNO/TRUE umjesto njega. Bez njega Excel ponekad vrati najbliži sličan rezultat umjesto točnog - za šifre proizvoda, cijene ili OIB-ove to gotovo uvijek želiš izbjeći, pa taj argument nikad ne izostavljaj.</p>
@@ -245,6 +248,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="xlookup-razlika">XLOOKUP: novija i jednostavnija verzija</h2>
       </div>
       <p>XLOOKUP je noviji nasljednik VLOOKUP-a, dostupan u Excelu 365 i Google Sheetsu (ali ne u starijim verzijama Excela s licencom kupljenom jednokratno). Ista pretraga izgleda ovako: =XLOOKUP(A2;Cjenik!A2:A20;Cjenik!B2:B20)</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-vlookup-korak-4.gif" alt="Animirani prikaz: XLOOKUP bez brojanja stupaca" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">XLOOKUP: bez brojanja stupaca</figcaption></figure>
       <p>Razlika je u tome što VLOOKUP uvijek traži prema desno od stupca sa šifrom i broji stupce ("2", "3"...), dok XLOOKUP direktno kažeš koji je raspon za pretragu, a koji za rezultat - pa čak može tražiti i lijevo od šifre, što VLOOKUP uopće ne zna napraviti.</p>
       <div class="pull-quote"><p>&quot;Ako imaš pristup XLOOKUP-u, koristi njega - manje je podložan grešci jer se ne oslanja na brojanje stupaca koje se lako pomakne kad naknadno dodaš novi stupac u tablicu.&quot;</p></div>
       <div class="section-head">

@@ -214,12 +214,14 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="sto-je-pivot-tablica">Što je pivot tablica i kad ti zapravo treba</h2>
       </div>
       <p>Zamisli da imaš tablicu od 800 redaka: svaki red je jedna prodaja, sa stupcima Datum, Proizvod, Kupac i Iznos. Šefu treba odgovor na jedno pitanje: "Koliko smo zaradili po mjesecu?" Ručno bi to značilo satima filtriranja i zbrajanja. Pivot tablica to napravi u par klikova - sama grupira, zbroji i posloži podatke onako kako joj kažeš.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-pivot-korak-1.gif" alt="Animirani prikaz: pivot tablica pretvara puno redaka u mali sažetak" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Puno redaka postane mali sažetak</figcaption></figure>
       <p>Pivot tablica ti treba svaki put kad imaš puno sirovih redaka podataka i trebaš brz odgovor na pitanje tipa "koliko", "koji najviše" ili "kako se to mijenja kroz vrijeme" - a ne želiš pisati formule.</p>
       <div class="section-head">
         <span class="section-num">02</span>
         <h2 id="kako-napraviti">Kako je napraviti korak po korak</h2>
       </div>
       <p>U Excelu: označi bilo koju ćeliju u tvojoj tablici s podacima, idi na Insert (Umetni) → PivotTable, i potvrdi da Excel prepoznaje cijeli raspon podataka. U Google Sheetsu: označi podatke, pa Insert (Umetni) → Pivot table. Otvorit će se novi list s praznim okvirom i popisom svih tvojih stupaca sa strane.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-pivot-korak-2.gif" alt="Animirani prikaz: Umetni, PivotTable, U redu" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Umetni, PivotTable, U redu</figcaption></figure>
       <p>Sad samo povlačiš stupce mišem u četiri kućice: Rows (Redovi) - npr. Mjesec, jer po tome želiš grupirati; Values (Vrijednosti) - npr. Iznos, jer to želiš zbrojiti; Columns (Stupci) - koristiš rjeđe, npr. ako želiš prodaju po mjesecu I po proizvodu odjednom; Filters (Filtri) - ako želiš gledati samo jednog kupca ili jednu godinu. Čim povučeš Mjesec u Rows i Iznos u Values, tablica se sama popuni - vidiš zbroj po svakom mjesecu, gotovo.</p>
       <div class="pull-quote"><p>&quot;Ne trebaš znati nijednu formulu da bi od 800 redaka dobila jedan jasan odgovor - dovoljno je povući dva stupca na pravo mjesto.&quot;</p></div>
       <div class="section-head">
@@ -227,12 +229,14 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="primjer-iz-prakse">Primjer iz prakse: prodaja po proizvodu i mjesecu</h2>
       </div>
       <p>Recimo da vodiš mali online dućan i imaš tablicu narudžbi cijele godine. Povučeš Proizvod u Rows, Mjesec u Columns i Iznos u Values - dobiješ preglednu tablicu gdje u tren oka vidiš da se, primjerice, zimske jakne prodaju u studenom i prosincu, a majice u lipnju. Tu informaciju bi ručnim filtriranjem tražila satima, a ovako je vidiš odmah.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-pivot-korak-3.gif" alt="Animirani prikaz: povlačenje polja u Redove, Stupce i Vrijednosti" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Povuci polja u Redove, Stupce i Vrijednosti</figcaption></figure>
       <p>Ako Values kućica automatski zbroji krivo (npr. broji redove umjesto da zbraja iznose), klikni na strelicu pored polja u Values i promijeni "Count" (Broj) u "Sum" (Zbroj) - to je najčešća sitnica koja zbunjuje početnike.</p>
       <div class="section-head">
         <span class="section-num">04</span>
         <h2 id="cesta-greska">Česta greška i kako osvježiti podatke</h2>
       </div>
       <p>Najčešća greška je zaboraviti da pivot tablica ne prati promjene automatski - ako dodaš nove retke u izvornu tablicu, moraš kliknuti desnim klikom na pivot tablicu i odabrati "Refresh" (Osvježi), inače novi podaci neće ući u sažetak. U Google Sheetsu se to obično osvježi samo, ali kod većih raspona podataka svejedno provjeri.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-pivot-korak-4.gif" alt="Animirani prikaz: osvježavanje pivot tablice nakon novog retka" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Novi redak ne ulazi sam, treba osvježiti</figcaption></figure>
       <p>Druga česta greška: prazni redovi ili stupci bez naslova u izvornoj tablici znaju zbuniti pivot tablicu pa ona ne prepozna cijeli raspon. Prije nego kreneš, provjeri da svaki stupac ima jasan naziv u prvom redu i da nema praznih redaka usred podataka.</p>
       <div class="faq-block" id="faq">
         <h2>Najčešća pitanja</h2>

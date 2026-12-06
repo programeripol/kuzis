@@ -218,12 +218,14 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="countif-u-par-rijeci">COUNTIF u par riječi: brojanje umjesto zbrajanja</h2>
       </div>
       <p>COUNTIF prebroji koliko ćelija u određenom rasponu ispunjava uvjet koji sama zadaš. Za razliku od SUM-a, njega uopće ne zanima KOLIKO iznosi vrijednost u ćeliji - zanima ga samo KOLIKO PUTA se u tom rasponu pojavljuje nešto što odgovara tvom kriteriju.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-countif-korak-1.gif" alt="Animirani prikaz: COUNTIF broji ćelije, a ne zbraja ih" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">COUNTIF broji ćelije koje zadovoljavaju uvjet</figcaption></figure>
       <p>Formula uvijek ima dva dijela odvojena točkom-zarezom: raspon (gdje tražiš) i kriterij (što tražiš) - =COUNTIF(raspon;kriterij). Kriterij može biti točan tekst (na primjer "Dolazi"), broj, ili uvjet s operatorom poput ">10". Ako ti pojmovi poput ćelije ili raspona (na primjer B2:B10) još nisu jasni, prvo pogledaj članak o <a href="/blog/excel-sum-formula-pocetnici">SUM formuli za početnike</a> - ovdje gradimo dalje na tim temeljima.</p>
       <div class="section-head">
         <span class="section-num">02</span>
         <h2 id="prva-countif-formula">Brojanje po tekstualnom uvjetu, korak po korak</h2>
       </div>
       <p>Zamisli da organiziraš rođendansku proslavu i u stupac B upisuješ status svakog gosta koji ti je odgovorio na pozivnicu (u B1 ti je naslov "Status"):</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-countif-korak-2.gif" alt="Animirani prikaz: upisivanje COUNTIF formule s tekstualnim uvjetom u navodnicima" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Tekstualni uvjet ide u navodnicima</figcaption></figure>
       <ul>
         <li>B2 - Dolazi</li>
         <li>B3 - Ne dolazi</li>
@@ -242,6 +244,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="brojanje-po-brojcanom-uvjetu">Brojanje po brojčanom uvjetu (&gt;, &lt;, &gt;=, &lt;&gt;)</h2>
       </div>
       <p>Dodaj stupac C "Broj osoba" - koliko ljudi svaki gost vodi sa sobom, uključujući sebe: C2=2, C3=1, C4=3, C5=1, C6=2, C7=4, C8=1, C9=1, C10=2.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-countif-korak-3.gif" alt="Animirani prikaz: COUNTIF s brojčanim uvjetom, operator u navodnicima" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Operator i broj idu zajedno u navodnike</figcaption></figure>
       <p>Da izbrojiš koliko gostiju dolazi s više od jedne osobe (znači, vode nekoga sa sobom), upišeš =COUNTIF(C2:C10;"&gt;1"). Rezultat je 5. Operator veće-od stavljaš zajedno s brojem unutar navodnika, kao tekst - to je česta zabuna, jer djeluje kao da bi &gt;1 trebao ići bez navodnika, ali ne ide.</p>
       <p>Isti princip radi i s drugim operatorima: &lt; (manje od), &gt;= (veće ili jednako), &lt;= (manje ili jednako) i &lt;&gt; (različito od - na primjer "&lt;&gt;0" broji sve ćelije koje nisu nula).</p>
       <div class="pull-quote"><p>&quot;Kad formulu s rasponom kopiraš u drugu ćeliju ili je vučeš dalje, Excel i Sheets automatski pomaknu raspon zajedno s njom. Stavi znak $ ispred slova stupca i broja retka (na primjer $C$2:$C$10) da raspon ostane zaključan i formula uvijek gleda iste ćelije, bez obzira gdje je kopiraš.&quot;</p></div>
@@ -249,6 +252,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <span class="section-num">04</span>
         <h2 id="najcesca-greska">Najčešća greška: COUNTIF traži točno podudaranje</h2>
       </div>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-countif-korak-4.gif" alt="Animirani prikaz: COUNTIF traži točno podudaranje, pa zalutali razmak mijenja rezultat" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">COUNTIF traži točno podudaranje</figcaption></figure>
       <div class="tip-box">
         <span class="tip-label"><img src="/assets/cesta greska.png" alt="Upozorenje" width="40" height="40" loading="lazy">Čest problem početnika</span>
         <p>COUNTIF traži TOČNO onaj tekst koji upišeš u navodnicima. Kriterij "Dolazi" neće prepoznati ćeliju u kojoj piše "Da, dolazim" - to za Excel i Sheets nije isti tekst, samo ti se čini sličan. Ako želiš uhvatiti svaku ćeliju koja negdje SADRŽI određenu riječ, dodaj zvjezdicu kao džoker: =COUNTIF(B2:B10;"*dolazi*") pronaći će i "Dolazi" i "Da, dolazim" i "Dolazi sigurno" - sve što bilo gdje u tekstu sadrži riječ "dolazi". Jedna dobra vijest: COUNTIF ne razlikuje velika i mala slova, pa "dolazi" i "DOLAZI" tretira kao potpuno isti tekst.</p>

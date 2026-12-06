@@ -226,6 +226,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="prvi-primjer-u-excelu">Prvi primjer u Excelu, korak po korak</h2>
       </div>
       <p>Recimo da u stupcu C imaš iznose dugovanja kupaca i želiš da sve veće od 0 bude crveno:</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-uvjetno-korak-1.gif" alt="Animirani prikaz: označavanje raspona pa Uvjetno oblikovanje, Veće od" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Označi raspon, pa pravilo</figcaption></figure>
       <ul>
         <li>Označi mišem raspon koji te zanima, npr. ćelije C2 do C200</li>
         <li>Na kartici Polazno (Home) klikni Uvjetno oblikovanje (Conditional Formatting)</li>
@@ -233,7 +234,9 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <li>Upiši 0 i odaberi ponuđeno crveno oblikovanje</li>
         <li>Klikni U redu i gotovo: svaka ćelija s dugom sad je crvena</li>
       </ul>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-uvjetno-korak-2.gif" alt="Animirani prikaz: pravilo Veće od 0 s odabranom bojom" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Pravilo Veće od 0 i boja</figcaption></figure>
       <p>Najbolji dio: pravilo je živo. Kad kupac plati i ti u ćeliju upišeš 0, crvena boja sama nestane. Kad se pojavi novi dug, boja se sama pojavi. Postaviš jednom i više ne razmišljaš o tome.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-uvjetno-korak-3.gif" alt="Animirani prikaz: boja se sama mijenja kad se promijeni vrijednost" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Pravilo je živo: boja se sama mijenja</figcaption></figure>
       <div class="section-head">
         <span class="section-num">03</span>
         <h2 id="isto-u-google-sheetsu">Isto to u Google Sheetsu</h2>
@@ -258,6 +261,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="cesta-greska-i-redoslijed">Česta greška i redoslijed pravila</h2>
       </div>
       <p>Na isti raspon možeš staviti više pravila, npr. crveno za dug veći od 100 eura i žuto za dug veći od nule. Kad se pravila preklope, pobjeđuje ono koje je više na popisu. Redoslijed mijenjaš u upravitelju pravila (u Excelu: Uvjetno oblikovanje pa Upravljaj pravilima; u Sheetsu povlačenjem pravila u panelu).</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-uvjetno-korak-4.gif" alt="Animirani prikaz: više pravila uvjetnog oblikovanja, redoslijed je važan" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Kad ima više pravila, redoslijed je važan</figcaption></figure>
       <div style="margin:28px 0;padding:20px 22px;border:1.5px solid var(--accent);border-radius:14px;background:color-mix(in srgb, var(--accent) 10%, white)">
         <div style="display:flex;align-items:center;gap:8px;font:700 14px Inter;color:#171412;margin-bottom:6px"><img src="/assets/cesta greska.png" alt="Upozorenje" width="40" height="40" loading="lazy" style="display:block;object-fit:contain">Česta greška</div>
         <p style="margin:0 !important">Označavanje cijelog stupca (npr. klikom na slovo C) prije postavljanja pravila. Pravilo se tada primjenjuje na milijun praznih ćelija pa tablica uspori, a prazne ćelije se znaju krivo obojiti. Uvijek označi samo raspon koji stvarno koristiš, npr. C2:C200.</p>

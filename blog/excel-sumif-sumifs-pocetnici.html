@@ -229,6 +229,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="kako-zbrojiti-prema-jednom-uvjetu-sumif">Kako zbrojiti prema jednom uvjetu (SUMIF)?</h2>
       </div>
       <p>Sintaksa u hrvatskom Excelu je:</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-sumif-korak-1.gif" alt="Animirani prikaz: SUMIF zbraja samo neplaćene račune" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">SUMIF zbraja samo ono što odgovara uvjetu</figcaption></figure>
       <p><code>=SUMIF(raspon;kriterij;raspon_zbroja)</code></p>
       <ul><li><strong>raspon</strong> je stupac u kojem Excel traži uvjet.</li><li><strong>kriterij</strong> je ono što tražiš.</li><li><strong>raspon_zbroja</strong> je stupac čije brojeve zbraja. Ako ga izostaviš, zbraja sam raspon.</li></ul>
       <p>Koliko ukupno nije plaćeno?</p>
@@ -240,6 +241,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="kako-zbrojiti-iznose-iznad-nekog-iznosa">Kako zbrojiti iznose iznad nekog iznosa?</h2>
       </div>
       <p>Uvjet može biti i usporedba:</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-sumif-korak-2.gif" alt="Animirani prikaz: SUMIF s uvjetom iznad zadanog iznosa" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Uvjet ">200" ide u navodnicima</figcaption></figure>
       <p><code>=SUMIF(C2:C7;"&gt;200")</code></p>
       <p>Rezultat je 970 (250 + 400 + 320). Ovdje nema trećeg argumenta jer zbrajamo isti stupac koji provjeravamo. Operator i broj idu zajedno u navodnicima.</p>
       <p>Ako iznos ne želiš upisivati u formulu nego ga čitati iz ćelije, na primjer E1, napiši <code>"&gt;"&amp;E1</code>. Tako promjenom jedne ćelije mijenjaš cijeli izračun.</p>
@@ -248,6 +250,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="kako-zbrojiti-za-jednog-klijenta-i-kad-n">Kako zbrojiti za jednog klijenta, i kad naziv nije cijeli?</h2>
       </div>
       <p>Za jednog klijenta:</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-sumif-korak-3.gif" alt="Animirani prikaz: SUMIF za jednog klijenta, tekst u navodnicima" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Za jednog klijenta uvjet je tekst u navodnicima</figcaption></figure>
       <p><code>=SUMIF(A2:A7;"Studio Luna";C2:C7)</code></p>
       <p>Rezultat je 800 (250 + 400 + 150).</p>
       <p>Za nepotpuno ime koristi zvjezdicu kao zamjenu za bilo koje znakove:</p>
@@ -258,6 +261,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 id="kako-zbrojiti-prema-dva-uvjeta-sumifs">Kako zbrojiti prema dva uvjeta (SUMIFS)?</h2>
       </div>
       <p>SUMIFS je isto što i SUMIF, ali s dva ili više uvjeta, i pazi, redoslijed argumenata je drukčiji. Raspon koji zbrajaš ide prvi:</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-sumif-korak-4.gif" alt="Animirani prikaz: SUMIFS sa dva uvjeta odjednom: klijent i status" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">SUMIFS: klijent i status odjednom</figcaption></figure>
       <p><code>=SUMIFS(raspon_zbroja;raspon1;kriterij1;raspon2;kriterij2)</code></p>
       <p>Koliko je Studio Luna platio?</p>
       <p><code>=SUMIFS(C2:C7;A2:A7;"Studio Luna";B2:B7;"plaćeno")</code></p>

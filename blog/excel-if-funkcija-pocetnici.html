@@ -219,6 +219,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 <h2 id="sto-radi">Što IF zapravo radi</h2>
 </div>
 <p>Zamisli da nekome diktiraš pravilo: ako je iznos plaćen, napiši plaćeno, inače napiši čeka. To je cijela logika IF funkcije, samo napisana tako da je tablica razumije.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-if-korak-1.gif" alt="Animirani prikaz: tri dijela IF formule: uvjet, ako je točno, ako nije" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">IF ima tri dijela, uvijek istim redom</figcaption></figure>
 <p>Funkcija ima točno tri dijela, uvijek istim redom: uvjet koji se provjerava, što upisati ako je uvjet ispunjen i što upisati ako nije. Dijelovi se odvajaju točkom sa zarezom u Excelu na hrvatskim postavkama, odnosno zarezom u Google Sheetsu i engleskom Excelu. Ako ti formula vrati grešku, prvo probaj zamijeniti taj znak.</p>
 
 <figure class="figure-box">
@@ -252,6 +253,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 <h2 id="primjer">Primjer korak po korak: popis računa</h2>
 </div>
 <p>Recimo da u stupcu A imaš ime klijenta, u stupcu B iznos, a u stupcu C upisuješ da ili ne, ovisno o tome je li račun plaćen. U stupac D želiš jasan status.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-if-korak-2.gif" alt="Animirani prikaz: upisivanje prve IF formule, Enter i povlačenje prema dolje" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Upiši, Enter, povuci formulu dolje</figcaption></figure>
 <ul>
 <li>Klikni u ćeliju D2.</li>
 <li>Upiši <code>=IF(C2="da";"plaćeno";"čeka")</code> i pritisni Enter.</li>
@@ -264,6 +266,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 <h2 id="brojevi">Kad se uspoređuju brojevi, a ne tekst</h2>
 </div>
 <p>Uvjet ne mora biti tekst. Jednako dobro radi s brojevima i datumima, uz uobičajene znakove: veće od, manje od, jednako, veće ili jednako.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-if-korak-3.gif" alt="Animirani prikaz: IF s brojevima, bez navodnika oko broja" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Broj se piše bez navodnika</figcaption></figure>
 <ul>
 <li><code>=IF(B2&gt;1000;"veliki kupac";"redovni kupac")</code> gleda iznos u stupcu B.</li>
 <li><code>=IF(B2&gt;=0;"u plusu";"u minusu")</code> razdvaja pozitivno od negativnog.</li>
@@ -286,6 +289,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 <h2 id="vise-uvjeta">Kad trebaš više od dva ishoda</h2>
 </div>
 <p>Ponekad dva odgovora nisu dovoljna. Tada se jedan IF stavlja unutar drugoga: <code>=IF(B2&gt;1000;"veliki";IF(B2&gt;500;"srednji";"mali"))</code>. Tablica prvo provjeri prvi uvjet, a ako nije ispunjen, prelazi na sljedeći.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-if-korak-4.gif" alt="Animirani prikaz: IF unutar IF-a za više od dva ishoda" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Više od dva ishoda: IF unutar IF-a</figcaption></figure>
 <p>Za dva ili tri stupnja to je sasvim u redu. Kad ih ima više, formula postane nepregledna i lakše je koristiti IFS funkciju ili malu pomoćnu tablicu uz <a href="/blog/excel-vlookup-xlookup-pocetnici">XLOOKUP</a>.</p>
 <p>Ako želiš da se rezultat i vidi na prvi pogled, spoji IF s <a href="/blog/excel-uvjetno-oblikovanje-pocetnici">uvjetnim oblikovanjem</a>, pa neplaćeni računi sami pocrvene.</p>
 <div class="faq-block" id="faq">
