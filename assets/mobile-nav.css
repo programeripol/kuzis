@@ -371,3 +371,10 @@ html body header > nav.kz-nav > a.kz-nav-cta,
 html body header > nav.kz-nav > a.cta,
 html body header.site-header > nav > a.cta{position:absolute!important;right:clamp(20px,4vw,48px)!important;top:0!important;bottom:0!important;margin:auto 0!important;box-sizing:border-box!important;height:52px!important;min-width:240px!important;padding:0 34px!important;font-size:16px!important;font-weight:700!important;border-radius:10px!important;white-space:nowrap!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;}
 }
+
+/* 6.12.2026: strelice u gumbima maknute (djeluju genericki), ikone za dijeljenje u clanku u boji kategorije (--accent na body) */
+.cta-underline svg{display:none!important;}
+.engage-row .icon-btn{background:color-mix(in srgb,var(--accent,#FFD048) 28%,#fff)!important;color:color-mix(in srgb,var(--accent,#FFD048) 55%,#171412)!important;}
+.engage-row .icon-btn:hover{background:var(--accent,#FFD048)!important;color:#171412!important;}
+.engage-row .like-btn svg,.engage-row [data-action="native-share"] svg{color:color-mix(in srgb,var(--accent,#FFD048) 55%,#171412)!important;}
+.engage-row .like-btn.liked{background:var(--accent,#FFD048)!important;border-color:var(--accent,#FFD048)!important;}
