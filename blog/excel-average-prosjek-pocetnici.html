@@ -215,12 +215,13 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 
 <div class="layout-grid">
   <article class="post-body">
-    <p class="lead">Otvoriš praznu ćeliju ispod brojeva koje želiš prosječiti, upišeš =AVERAGE(raspon ćelija) i pritisneš Enter - Excel ili Sheets sam zbroji sve vrijednosti i podijeli ih s njihovim brojem. Ako si prošli put naučila SUM formulu, AVERAGE je sljedeći prirodni korak: ista logika selektiranja raspona, samo drugačiji izračun na kraju. U ovom vodiču prolazimo kroz to na konkretnom primjeru - praćenju broja narudžbi po danu - i objašnjavamo zamku u koju upadne gotovo svaka početnica: razliku između prazne ćelije i nule.</p>
+    <p class="lead">Otvoriš praznu ćeliju ispod brojeva kojima želiš izračunati prosjek, upišeš =AVERAGE(raspon ćelija) i pritisneš Enter - Excel ili Sheets sam zbroji sve vrijednosti i podijeli ih s njihovim brojem. Ako si prošli put naučila SUM formulu, AVERAGE je sljedeći prirodni korak: ista logika selektiranja raspona, samo drugačiji izračun na kraju. U ovom vodiču prolazimo kroz to na konkretnom primjeru - praćenju broja narudžbi po danu - i objašnjavamo zamku u koju upadne gotovo svaka početnica: razliku između prazne ćelije i nule.</p>
       <div class="section-head">
         <span class="section-num">01</span>
         <h2 id="prosjek-u-par-rijeci">Prosjek u par riječi: što zapravo računaš</h2>
       </div>
       <p>Prosjek (aritmetička sredina) je zbroj svih vrijednosti podijeljen s njihovim brojem. Ako imaš brojeve 10, 20 i 30, zbroj je 60, a broj vrijednosti je 3, pa je prosjek 60 / 3 = 20. AVERAGE formula radi točno to umjesto tebe - zbroji raspon koji odabereš i sama podijeli rezultat s brojem ćelija koje si uključila, tako da ti ne trebaš ništa ručno računati ni brojati koliko si ćelija odabrala.</p>
+      <figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-average-korak-1.gif" alt="Animirani prikaz: označene ćelije 10, 20 i 30, zbroj 60, podijeljen s 3 daje prosjek 20" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Zbroj 60 podijeljen s 3 daje prosjek 20</figcaption></figure>
       <p>Ako ti pojmovi poput ćelije, raspona (na primjer B2:B6) ili znaka jednakosti na početku formule još nisu jasni, prvo pogledaj članak o <a href="/blog/excel-sum-formula-pocetnici">SUM formuli za početnike</a> - tamo prolazimo kroz te temelje korak po korak, a ovdje gradimo dalje na tome.</p>
       <div class="section-head">
         <span class="section-num">02</span>
@@ -235,6 +236,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <li>Petak - 11</li>
       </ul>
       <p>Ti iznosi su ti u ćelijama B2 do B6. Da izračunaš prosječan broj narudžbi po radnom danu, klikneš na praznu ćeliju ispod, na primjer B7, upišeš =AVERAGE(B2:B6) i pritisneš Enter. Rezultat je 10,8 - prosječno malo manje od 11 narudžbi dnevno, iako nijedan pojedinačni dan nije imao baš taj broj.</p>
+      <figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-average-korak-2.gif" alt="Animirani prikaz: upisivanje formule =AVERAGE(B2:B6) u ćeliju B7 i rezultat 10,8" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Formula =AVERAGE(B2:B6) daje 10,8</figcaption></figure>
       <p>Ako želiš prosjek iz dva odvojena raspona odjednom (na primjer dva različita tjedna), formula u hrvatskim regionalnim postavkama izgleda ovako: =AVERAGE(B2:B6;D2:D6) - koristiš točku-zarez (;) kao razdjelnik, isto kao kod SUM-a.</p>
       <div class="section-head">
         <span class="section-num">03</span>
@@ -243,12 +245,14 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
       <p>Ne moraš svaki put upisivati formulu samo da provjeriš prosjek jedne skupine brojeva. Postoji brži način za brzi uvid, bez ijedne formule u tablici.</p>
       <div class="pull-quote"><p>&quot;Selektiraj raspon ćelija mišem, bez upisivanja ičega - u donjem desnom kutu ekrana (statusna traka) Excel i Sheets ODMAH ti pokažu prosjek, zbroj i broj vrijednosti odabranog raspona. Savršeno za brzu provjeru koju ne moraš ostaviti u tablici.&quot;</p></div>
       <p>Ova opcija ti ništa ne upisuje u tablicu - samo prikazuje broj dok ti ćelije držiš selektirane. Čim klikneš negdje drugdje, prikaz nestane. Zato je ovo dobro za brzu provjeru "usput", a pravu AVERAGE formulu i dalje upisuješ kad taj broj želiš trajno vidjeti ili dalje koristiti u tablici.</p>
+      <figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-average-korak-3.gif" alt="Animirani prikaz: označen raspon B2:B6 i prosjek 10,8 u statusnoj traci" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Prosjek u statusnoj traci, bez formule u tablici</figcaption></figure>
       <div class="section-head">
         <span class="section-num">04</span>
         <h2 id="prazne-celije-vs-nule">Prazne ćelije vs nule - razlika koja mijenja rezultat</h2>
       </div>
       <p>AVERAGE potpuno preskoči prazne ćelije - ne uračuna ih ni u zbroj ni u broj vrijednosti kojim dijeli. Ali nula (0) je za AVERAGE stvarna vrijednost, i ona se ubraja i u zbroj i u brojanje. To zna napraviti veliku razliku u praksi.</p>
       <p>Zamisli da tvoja trgovina ne radi vikendom, pa u nedjelju nema narudžbi jer je jednostavno zatvoreno. Ako tu ćeliju ostaviš praznom, AVERAGE i dalje računa prosjek samo iz pet radnih dana. Ali ako u tu ćeliju upišeš 0 (jer "nema narudžbi" ti se čini kao 0), AVERAGE tu nulu ubroji kao šesti dan, i prosjek umjetno padne - iako se ništa u tvom poslovanju nije promijenilo, samo si drugačije upisala podatak.</p>
+      <figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-average-korak-4.gif" alt="Animirani prikaz: prazna ćelija daje prosjek 10,8, a ćelija s nulom prosjek 9" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Prazna ćelija: 10,8. Ćelija s nulom: 9</figcaption></figure>
       <div class="tip-box">
         <span class="tip-label"><img src="/assets/cesta greska.png" alt="Upozorenje" width="40" height="40" loading="lazy">Čest problem početnika</span>
         <p>Pravilo je jednostavno: 0 upisuj samo kad se nešto stvarno dogodilo i rezultat je bio nula (na primjer, trgovina je radila taj dan, ali nitko nije naručio ništa). Ćeliju ostavi praznom kad podatak jednostavno ne postoji - dan još nije prošao, ili taj dan uopće ne pratiš. Miješanje ova dva slučaja je najčešći razlog zašto se prosjek u tablici "ne slaže" s onim što osoba očekuje kad ga računa u glavi.</p>
