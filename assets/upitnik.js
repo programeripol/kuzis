@@ -332,7 +332,7 @@
       if (pv) { CUR = pv.id; showStep(); } else showMode();
     } });
     var next = h('button', { type: 'button', class: 'kzu-btn pri', text: 'Dalje', onclick: function () { go(false); } });
-    var nav = h('div', { class: 'kzu-nav' }, [next, back]);
+    var nav = h('div', { class: 'kzu-nav' }, neighbour(s.id, -1) ? [next, back] : [next]);
     card.appendChild(nav);
     mount(card);
   }
@@ -457,7 +457,8 @@
     if (!root || root.getAttribute('data-ready')) return;
     root.setAttribute('data-ready', '1');
     root.innerHTML = '';
-    showMode();
+    /* 7. 12. 2026: upitnik se odmah otvara kao detaljni; showMode() ostaje u kodu, samo se ne poziva */
+    start('detaljno');
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
