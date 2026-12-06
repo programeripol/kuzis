@@ -206,7 +206,7 @@
       var top = root.getBoundingClientRect().top + window.scrollY - 90;
       if (window.scrollY > top) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
     } catch (e) {}
-    var f = root.querySelector('.kzu-opt input, textarea, input[type=text]:not([tabindex]), .kzu-mode button');
+    var f = root.querySelector('textarea, input[type=text]:not([tabindex]), .kzu-mode button');
     if (f && !(window.matchMedia && window.matchMedia('(pointer:coarse)').matches)) { try { f.focus({ preventScroll: true }); } catch (e) {} }
   }
   var LET = 'ABCDEFGHIJ';
