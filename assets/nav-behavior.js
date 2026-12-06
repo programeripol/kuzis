@@ -956,6 +956,14 @@
    Listener je na documentu jer template runtime zna prerenderati sadrzaj. */
 (function () {
   var TO = 'info@kuzis.hr';
+  /* Web3Forms umjesto FormSubmita (7. 12. 2026): FormSubmit je prestao odgovarati. Kljuc je javan. */
+  var W3_KEY = '4df339bc-b8e6-47b2-a8d7-d34c5351df0e';
+  function w3(p) {
+    var o = { access_key: W3_KEY, from_name: 'Kuzis web', subject: p._subject || 'Prijava s kuzis.hr' };
+    if (p._replyto) o.replyto = p._replyto;
+    for (var k in p) if (k.charAt(0) !== '_') o[k] = p[k];
+    return o;
+  }
   var ML = 'https://assets.mailerlite.com/jsonp/2532018/forms/194591584556156410/subscribe';
   var busy = false;
 
@@ -1034,12 +1042,12 @@
     if (d.poruka) payload['Pitanje'] = d.poruka;
 
     var to = setTimeout(function () { busy = false; mailFallback(f, d); }, 9000);
-    fetch('https://formsubmit.co/ajax/' + TO, {
+    fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(w3(payload))
     })
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
+      .then(function (r) { return r.ok ? r.json().then(function (j) { return j && j.success === false ? Promise.reject(400) : j; }) : Promise.reject(r.status); })
       .then(function () { clearTimeout(to); done(f); })
       .catch(function () {
         clearTimeout(to);
