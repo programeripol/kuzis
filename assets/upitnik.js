@@ -20,7 +20,7 @@
     { id: 'uloga', q: 'Kojim se poslom baviš?', type: 'text', rows: 2,
       hint: 'Naziv posla ili područje, na primjer korisnička podrška, računovodstvo ili marketing.' },
     { id: 'dan', d: 1, q: 'Opiši kako izgleda tvoj običan radni dan.', type: 'text', rows: 5,
-      hint: 'Nekoliko rečenica: što radiš ujutro, što ti uzima najviše vremena te s kim i čime radiš. Što je opis točniji, to ti bolje možemo pomoći.' },
+      hint: 'Nekoliko rečenica: što radiš ujutro, što ti uzima najviše vremena, s kim surađuješ te koje programe i alate koristiš (na primjer Excel, mail ili Canvu). Što je opis točniji, to ti bolje možemo pomoći.' },
     { id: 'iskustvo', q: 'Koristiš li Claudea?', type: 'one', other: true, opts: [
       { t: 'Ne, još ga nisam koristio/la', k: 'nikad' },
       { t: 'Da, ponekad, kad se sjetim', k: 'ponekad' },
