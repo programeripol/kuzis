@@ -347,7 +347,7 @@
       h('span', { class: 'kzu-cnt', text: 'Zadnje pitanje' })
     ]));
     card.appendChild(h('h2', { class: 'kzu-q', text: msg ? 'Ostavi poruku' : 'Gdje ti se možemo javiti?' }));
-    card.appendChild(h('p', { class: 'kzu-hint', text: msg ? 'Napiši što te zanima. Javljamo se u pravilu isti ili sljedeći radni dan.' : 'Javljamo se u pravilu isti ili sljedeći radni dan, s konkretnim prijedlogom prema tvojim odgovorima.' }));
+    card.appendChild(h('p', { class: 'kzu-hint', text: msg ? 'Napiši što te zanima. Javljamo se unutar desetak dana.' : 'Javljamo se unutar desetak dana, s konkretnim prijedlogom prema tvojim odgovorima.' }));
     function fld(label, el, opt) {
       return h('div', { class: 'kzu-fld' }, [h('label', { class: 'kzu-lbl' }, [label, opt ? h('span', { class: 'kzu-opt-tag', text: '(neobavezno)' }) : null]), el]);
     }
@@ -414,7 +414,7 @@
     var card = h('div', { class: 'kzu-card' }, [h('div', { class: 'kzu-done' }, [
       h('div', { class: 'kzu-tick' }),
       h('h2', { text: 'Hvala! Odgovori su poslani.' }),
-      h('p', { text: 'Prema njima pripremamo konkretan prijedlog, a ne opću ponudu. Javljamo se u pravilu isti ili sljedeći radni dan.' })
+      h('p', { text: 'Prema njima pripremamo konkretan prijedlog, a ne opću ponudu. Javljamo se unutar desetak dana.' })
     ])]);
     card.querySelector('.kzu-tick').innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#171412" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 12.5 10 17.5 19 6.5"></polyline></svg>';
     mount(card);
@@ -428,7 +428,7 @@
       _replyto: d.mail,
       _template: 'table',
       _captcha: 'false',
-      _autoresponse: 'Hvala na javljanju!\n\nZaprimili smo poruku i javljamo ti se u pravilu isti ili sljedeći radni dan.\n\nLijep pozdrav,\nDora - Kužiš\nhttps://kuzis.hr'
+      _autoresponse: 'Hvala na javljanju!\n\nZaprimili smo poruku i javljamo ti se unutar desetak dana.\n\nLijep pozdrav,\nDora - Kužiš\nhttps://kuzis.hr'
     };
     rows.forEach(function (r) { payload[r[0]] = r[1]; });
     payload['Ime'] = d.ime;
