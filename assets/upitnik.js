@@ -464,7 +464,7 @@
     var full = 'Za: ' + TO + '\nNaslov: ' + subject + '\n\n' + body;
     var card = h('div', { class: 'kzu-card' });
     card.appendChild(h('h2', { class: 'kzu-q', text: 'Slanje nije uspjelo' }));
-    card.appendChild(h('p', { class: 'kzu-hint', text: 'Odgovori su spremljeni ovdje, pošalji ih jednim klikom.' }));
+    card.appendChild(h('p', { class: 'kzu-hint', text: 'Nešto je zapelo i upitnik se nije uspio poslati. Ako koristiš Gmail, klikni gumb "Otvori u Gmailu" i otvorit će se već složen mail sa svim tvojim odgovorima. Inače klikni "Kopiraj odgovore" i pošalji ih mailom na ' + TO + '.' }));
     var ta = h('textarea', { rows: '10', readonly: 'readonly', 'aria-label': 'Tvoji odgovori' });
     ta.value = full;
     card.appendChild(ta);
@@ -491,9 +491,10 @@
       if (tooLong) { copy(); okMsg('Odgovori su kopirani. U Gmailu ih zalijepi u poruku (Ctrl+V).'); }
     });
     var cp = h('button', { type: 'button', class: 'kzu-btn', text: 'Kopiraj odgovore', onclick: copy });
-    card.appendChild(note);
-    card.appendChild(h('div', { class: 'kzu-nav' }, [gm, cp]));
-    card.appendChild(h('p', { class: 'kzu-priv' }, ['Koristiš drugi mail? Kopiraj odgovore i pošalji ih na ', h('b', { text: TO }), '.']));
+    var row = h('div', { style: 'display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;align-items:center;margin:14px 0 6px' }, [gm, cp]);
+    gm.style.margin = '0'; cp.style.margin = '0';
+    card.insertBefore(row, ta);
+    card.insertBefore(note, ta);
     mount(card);
   }
 
