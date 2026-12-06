@@ -19,7 +19,7 @@
   var STEPS = [
     { id: 'uloga', q: 'Kojim se poslom baviš?', type: 'text', rows: 2,
       hint: 'Naziv posla ili područje, na primjer korisnička podrška, računovodstvo ili marketing.' },
-    { id: 'dan', d: 1, q: 'Opiši kako izgleda tvoj običan radni dan.', type: 'text', rows: 5,
+    { id: 'dan', off: 1, d: 1, q: 'Opiši kako izgleda tvoj običan radni dan.', type: 'text', rows: 5,
       hint: 'Nekoliko rečenica: što radiš ujutro, što ti uzima najviše vremena, s kim surađuješ te koje programe i alate koristiš (na primjer Excel, mail ili Canvu). Što je opis točniji, to ti bolje možemo pomoći.' },
     { id: 'iskustvo', q: 'Koristiš li Claudea?', type: 'one', other: true, opts: [
       { t: 'Ne, još ga nisam koristio/la', k: 'nikad' },
@@ -82,7 +82,7 @@
         { t: 'Ne znam točno', excl: true }
       ] },
 
-    { id: 'ide', d: 1, opt: 1, when: function () { return IN('iskustvo', ['ponekad', 'redovito']); },
+    { id: 'ide', off: 1, d: 1, opt: 1, when: function () { return IN('iskustvo', ['ponekad', 'redovito']); },
       q: 'Što ti u radu s Claudeom dobro ide?', type: 'text', rows: 3,
       hint: 'Neobavezno. Jedan primjer je dovoljan, na primjer zadatak kojem je skratio vrijeme.' },
     { id: 'ne_ide', d: 1, when: function () { return IN('iskustvo', ['ponekad', 'redovito']); },
@@ -112,7 +112,7 @@
       { t: 'Cijeli proces od upita do izvještaja koji radi gotovo bez mene' },
       { t: 'Ne znam, iznenadi me' }
     ] },
-    { id: 'zadatak', q: 'Oko kojih zadataka želiš Claudeovu pomoć?', type: 'text', rows: 4,
+    { id: 'zadatak', off: 1, q: 'Oko kojih zadataka želiš Claudeovu pomoć?', type: 'text', rows: 4,
       hint: 'Možeš navesti više. Napiši što točno radiš i što na kraju trebaš dobiti. Na primjer: "Svaki dan odgovaram na slične upite klijenata, a svaki tjedan iz tablice pišem izvještaj."' },
 
     /* njegov posao i potrebe */
@@ -176,6 +176,7 @@
   }
   function IN(id, arr) { var k = K(id); return k !== null && arr.indexOf(k) >= 0; }
   function visible(s) {
+    if (s.off) return false; /* off:1 = pitanje je isključeno (opisna pitanja), ostaje u kodu */
     if (MODE === 'poruka') return !!s.contact;
     if (s.d && MODE !== 'detaljno') return false;
     return !s.when || s.when();
