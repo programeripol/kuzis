@@ -2386,3 +2386,4 @@ main,.hero,.sekcija,footer,header{overflow-x:clip}
   #trgovine .drzac>.trg-web{background:#e4ecda!important;padding:24px 32px!important;border-radius:22px;justify-content:center!important;gap:36px!important;margin:12px 0 8px!important}
   #trgovine .drzac>.trg-web p{text-align:center}
 }
+@media(min-width:1000px){#trgovine .drzac>.uvod{max-width:none!important;text-wrap:balance}}
