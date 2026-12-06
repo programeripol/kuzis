@@ -180,12 +180,39 @@ header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
     if (s) s.style.display = "block";
     if (f) f.style.display = "none";
   }
+  /* Rezervni ekran kad slanje ne uspije (7. 12. 2026): umjesto mailto (ne radi bez mail programa) nudi Gmail sa slozenim mailom i kopiranje. */
+  function kzFallback(anchor, to, subject, bodyText) {
+    var old = document.getElementById("kz-fb"); if (old) old.remove();
+    var full = "Za: " + to + "\nNaslov: " + subject + "\n\n" + bodyText;
+    var url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(bodyText);
+    var tooLong = url.length > 6000;
+    if (tooLong) url = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(to) + "&su=" + encodeURIComponent(subject);
+    var wrap = document.createElement("div"); wrap.id = "kz-fb"; wrap.setAttribute("role", "alert");
+    wrap.style.cssText = "margin:14px 0;padding:14px;border:2px solid #171412;border-radius:12px;background:#FFF6D6;color:#171412;font-size:15px;line-height:1.5";
+    var p = document.createElement("p"); p.style.cssText = "margin:0 0 10px;font-weight:600";
+    p.textContent = "Nešto je zapelo i poruka se nije uspjela poslati. Ako koristite Gmail, kliknite „Otvori u Gmailu” i otvorit će se već složen mail sa svim vašim podacima. Inače kliknite „Kopiraj poruku” i pošaljite je mailom na " + to + ".";
+    var row = document.createElement("div"); row.style.cssText = "display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px";
+    var bs = "margin:0;padding:10px 16px;border:2px solid #171412;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;color:#171412;outline:none;display:inline-block";
+    var note = document.createElement("span"); note.style.cssText = "font-size:14px;color:#1B6B3A;font-weight:600";
+    var ta = document.createElement("textarea"); ta.readOnly = true; ta.rows = 8; ta.value = full;
+    ta.style.cssText = "width:100%;box-sizing:border-box;font:13px/1.4 monospace;padding:8px;border:1px solid #bbb;border-radius:8px;outline:none;background:#fff;color:#171412";
+    function copy() {
+      function manual() { ta.focus(); ta.select(); var ok = false; try { ok = document.execCommand("copy"); } catch (e) {} note.style.color = ok ? "#1B6B3A" : "#171412"; note.textContent = ok ? "Kopirano. Zalijepite u mail (Ctrl+V)." : "Označite tekst ispod i kopirajte ga (Ctrl+C)."; }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(function () { note.style.color = "#1B6B3A"; note.textContent = "Kopirano. Zalijepite u mail (Ctrl+V)."; }, manual); else manual();
+    }
+    var gm = document.createElement("a"); gm.href = url; gm.target = "_blank"; gm.rel = "noopener"; gm.textContent = "Otvori u Gmailu"; gm.style.cssText = bs + ";background:#FFC93C";
+    gm.addEventListener("click", function () { if (tooLong) { copy(); } });
+    var cp = document.createElement("button"); cp.type = "button"; cp.textContent = "Kopiraj poruku"; cp.style.cssText = bs + ";background:#fff"; cp.addEventListener("click", copy);
+    row.appendChild(gm); row.appendChild(cp); row.appendChild(note);
+    wrap.appendChild(p); wrap.appendChild(row); wrap.appendChild(ta);
+    anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+  }
   function mailFallback(d) {
-    var href = "mailto:" + TO + "?subject=" + encodeURIComponent("Upit s kuzis.hr - " + (d.tema || "opcenito")) +
-      "&body=" + encodeURIComponent(body(d));
-    window.location.href = href;
     var e = document.getElementById("kz-err");
-    if (e) { e.style.display = "block"; e.textContent = "Otvorili smo vam mail s ispunjenim upitom - posaljite ga i javljamo se. Ili pisite izravno na " + TO + "."; }
+    if (e) { e.style.display = "none"; e.textContent = ""; }
+    var f = document.getElementById("kz-form");
+    var anchor = f ? f.querySelector("button[type=submit]") || f : document.body;
+    kzFallback(anchor.parentNode === f || anchor === f ? anchor : anchor, TO, "Upit s kuzis.hr - " + (d.tema || "opcenito"), body(d));
   }
   document.addEventListener("submit", function (ev) {
     var f = ev.target;
