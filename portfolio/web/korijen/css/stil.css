@@ -2357,3 +2357,8 @@ main,.hero,.sekcija,footer,header{overflow-x:clip}
   .zag-desno .jez{order:0}.zag-desno .kosarica-ik{order:1}.zag-desno .zag-naruci{order:2}
 }
 @media(max-width:999px){.jez{margin-right:2px}.jez a{padding:5px 4px!important;font-size:12px}}
+
+/* Mediji: isti visina opisa ispod videa, pa su donji rubovi slika poravnati */
+@media(min-width:1000px){
+  #mediji .md-video .md-tekst{display:block!important;min-height:122px}
+}
