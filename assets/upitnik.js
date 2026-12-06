@@ -25,30 +25,30 @@
      ask    = odgovor otvara polje za upis
      opt    = pitanje nije obavezno */
   var STEPS = [
-    { id: 'uloga', q: 'Kojim se poslom baviš?', type: 'text', rows: 2,
+    { id: 'uloga', q: 'Kojim se poslom bavite?', type: 'text', rows: 2,
       hint: 'Naziv posla ili područje, na primjer korisnička podrška, računovodstvo ili marketing.' },
-    { id: 'dan', off: 1, d: 1, q: 'Opiši kako izgleda tvoj običan radni dan.', type: 'text', rows: 5,
-      hint: 'Nekoliko rečenica: što radiš ujutro, što ti uzima najviše vremena, s kim surađuješ te koje programe i alate koristiš (na primjer Excel, mail ili Canvu). Što je opis točniji, to ti bolje možemo pomoći.' },
-    { id: 'iskustvo', q: 'Koristiš li Claudea?', type: 'one', other: true, opts: [
-      { t: 'Ne, još ga nisam koristio/la', k: 'nikad' },
+    { id: 'dan', off: 1, d: 1, q: 'Opišite kako izgleda Vaš običan radni dan.', type: 'text', rows: 5,
+      hint: 'Nekoliko rečenica: što radite ujutro, što Vam uzima najviše vremena, s kim surađujete te koje programe i alate koristite (na primjer Excel, mail ili Canvu). Što je opis točniji, to Vam bolje možemo pomoći.' },
+    { id: 'iskustvo', q: 'Koristite li Claudea?', type: 'one', other: true, opts: [
+      { t: 'Ne, još ga nisam koristio/koristila', k: 'nikad' },
       { t: 'Da, ponekad, kad se sjetim', k: 'ponekad' },
       { t: 'Da, redovito, nekoliko puta tjedno ili svaki dan', k: 'redovito' }
     ] },
 
     /* grana: nikad */
     { id: 'n_zasto', d: 1, when: function () { return K('iskustvo') === 'nikad'; },
-      q: 'Što te potaknulo da se javiš?', type: 'one', other: true, opts: [
-        { t: 'Čuo/la sam da štedi vrijeme' },
+      q: 'Što Vas je potaknulo da nam se javite?', type: 'one', other: true, opts: [
+        { t: 'Čuo/čula sam da štedi vrijeme' },
         { t: 'Kolege ili konkurencija ga već koriste' },
-        { t: 'Imam konkretan problem koji bih htio/la riješiti' }
+        { t: 'Imam konkretan problem koji bih htio/htjela riješiti' }
       ] },
     { id: 'n_alati', d: 1, when: function () { return K('iskustvo') === 'nikad'; },
-      q: 'Koristiš li neki drugi AI alat, na primjer ChatGPT ili Gemini?', type: 'one', other: true, opts: [
+      q: 'Koristite li neki drugi AI alat, na primjer ChatGPT ili Gemini?', type: 'one', other: true, opts: [
         { t: 'Ne, nijedan' }, { t: 'Povremeno' }, { t: 'Redovito' }
       ] },
     { id: 'n_prepreke', d: 1, when: function () { return K('iskustvo') === 'nikad'; },
-      q: 'Oko čega si nesiguran/na ili gdje zapinješ?', type: 'multi', other: true, hint: 'Što ti je prepreka da ga počneš koristiti? Možeš odabrati više odgovora.', opts: [
-        { t: 'Ne znam što bih ga pitao/la' },
+      q: 'Oko čega ste nesigurni ili gdje zapinjete?', type: 'multi', other: true, hint: 'Što Vam je prepreka da ga počnete koristiti? Možete odabrati više odgovora.', opts: [
+        { t: 'Ne znam što bih ga pitao/pitala' },
         { t: 'Ne znam kako napisati dobar upit' },
         { t: 'Ne znam kako ga uklopiti u svoj posao' },
         { t: 'Ne vjerujem da su odgovori točni' },
@@ -58,14 +58,14 @@
 
     /* grana: ponekad */
     { id: 's_zasto', d: 1, when: function () { return K('iskustvo') === 'ponekad'; },
-      q: 'Za što ga koristiš?', type: 'multi', other: true, hint: 'Možeš odabrati više odgovora.', opts: [
+      q: 'Za što ga koristite?', type: 'multi', other: true, hint: 'Možete odabrati više odgovora.', opts: [
         { t: 'Pisanje tekstova i mailova' }, { t: 'Prijevodi' }, { t: 'Sažimanje dokumenata' },
         { t: 'Tablice i podaci' }, { t: 'Ideje i planiranje' }, { t: 'Programiranje ili web' }
       ] },
 
     /* grana: ponekad i redovito */
     { id: 'moguc', d: 1, when: function () { return IN('iskustvo', ['ponekad', 'redovito']); },
-      q: 'Jesi li probao/la neku od ovih mogućnosti?', type: 'multi', other: true, hint: 'Možeš odabrati više odgovora.', opts: [
+      q: 'Jeste li probali neku od ovih mogućnosti?', type: 'multi', other: true, hint: 'Možete odabrati više odgovora.', opts: [
         { t: 'Projekte (Projects)' }, { t: 'Artefakte' }, { t: 'Skillove' },
         { t: 'Konektore na svoje aplikacije' }, { t: 'Zakazane zadatke ili automatizacije' },
         { t: 'Ništa od toga', excl: true }
@@ -73,7 +73,7 @@
 
     /* grana: redovito */
     { id: 'r_gradnja', d: 1, when: function () { return K('iskustvo') === 'redovito'; },
-      q: 'Što si već izgradio/la?', type: 'multi', other: true, hint: 'Možeš odabrati više odgovora.', opts: [
+      q: 'Što ste već izgradili?', type: 'multi', other: true, hint: 'Možete odabrati više odgovora.', opts: [
         { t: 'Projekt s vlastitim uputama i dokumentima' },
         { t: 'Vlastiti Skill' },
         { t: 'Artefakt ili malu aplikaciju' },
@@ -82,7 +82,7 @@
         { t: 'Još ništa', excl: true }
       ] },
     { id: 'r_gdje', d: 1, when: function () { return K('iskustvo') === 'redovito'; },
-      q: 'Gdje ga koristiš?', type: 'multi', other: true, hint: 'Možeš odabrati više odgovora.', opts: [
+      q: 'Gdje ga koristite?', type: 'multi', other: true, hint: 'Možete odabrati više odgovora.', opts: [
         { t: 'Claude u pregledniku ili aplikaciji na mobitelu' },
         { t: 'Claude Code ili terminal' },
         { t: 'Povezan s alatima kao što su Gmail, Drive ili kalendar' },
@@ -91,10 +91,10 @@
       ] },
 
     { id: 'ide', off: 1, d: 1, opt: 1, when: function () { return IN('iskustvo', ['ponekad', 'redovito']); },
-      q: 'Što ti u radu s Claudeom dobro ide?', type: 'text', rows: 3,
+      q: 'Što Vam u radu s Claudeom dobro ide?', type: 'text', rows: 3,
       hint: 'Neobavezno. Jedan primjer je dovoljan, na primjer zadatak kojem je skratio vrijeme.' },
     { id: 'ne_ide', d: 1, when: function () { return IN('iskustvo', ['ponekad', 'redovito']); },
-      q: 'Što ti ne ide ili te frustrira?', type: 'multi', other: true, hint: 'Možeš odabrati više odgovora.', opts: [
+      q: 'Što Vam ne ide ili Vas frustrira?', type: 'multi', other: true, hint: 'Možete odabrati više odgovora.', opts: [
         { t: 'Odgovori su preopćeniti' },
         { t: 'Moram stalno objašnjavati isto' },
         { t: 'Ne znam kako ga naučiti svoj stil i pravila' },
@@ -103,8 +103,8 @@
       ] },
 
     /* cilj: od osnovnog do naprednog; ne ovisi o razini iskustva */
-    { id: 'cilj', q: 'Što bi ti u mjesec dana bilo najkorisnije naučiti ili složiti?', type: 'multi', other: true,
-      hint: 'Odaberi sve što te privlači, od osnova do naprednog.', opts: [
+    { id: 'cilj', q: 'Što bi Vam u mjesec dana bilo najkorisnije naučiti ili složiti?', type: 'multi', other: true,
+      hint: 'Odaberite sve što Vas privlači, od osnova do naprednog.', opts: [
       { t: 'Da mi Claude svaki dan pomaže s mailovima, tekstovima i dokumentima' },
       { t: 'Da ga naučim raditi po mojim uputama i u mom stilu (Projekt ili Skill)' },
       { t: 'Da sam radi poslove koji se ponavljaju, na primjer tjedni izvještaj' },
@@ -113,18 +113,18 @@
       { t: 'Još ne znam, predloži mi', excl: true }
     ] },
     { id: 'ludo', d: 1, q: 'A što bi bilo baš ludo kad bi uspjelo?', type: 'one', other: true,
-      hint: 'Misli izvan okvira. Odaberi što te najviše mami ili upiši vlastitu ideju.', opts: [
+      hint: 'Razmišljajte izvan okvira. Odaberite što Vas najviše mami ili upišite vlastitu ideju.', opts: [
       { t: 'Bot koji korisnicima odgovara na upite iz mojih uputa i dokumenata' },
       { t: 'Aplikacija koju opišem riječima, a Claude je napravi (kalkulator, evidencija, nadzorna ploča)' },
       { t: 'Sustav koji svako jutro sam pročita sve novo i pošalje mi sažetak s prijedlozima odgovora' },
       { t: 'Cijeli proces od upita do izvještaja koji radi gotovo bez mene' },
       { t: 'Ne znam, iznenadi me' }
     ] },
-    { id: 'zadatak', off: 1, q: 'Oko kojih zadataka želiš Claudeovu pomoć?', type: 'text', rows: 4,
-      hint: 'Možeš navesti više. Napiši što točno radiš i što na kraju trebaš dobiti. Na primjer: "Svaki dan odgovaram na slične upite klijenata, a svaki tjedan iz tablice pišem izvještaj."' },
+    { id: 'zadatak', off: 1, q: 'Oko kojih zadataka želite Claudeovu pomoć?', type: 'text', rows: 4,
+      hint: 'Možete navesti više. Napišite što točno radite i što na kraju trebate dobiti. Na primjer: "Svaki dan odgovaram na slične upite klijenata, a svaki tjedan iz tablice pišem izvještaj."' },
 
     /* njegov posao i potrebe */
-    { id: 'vrijeme_jede', d: 1, q: 'Što ti na poslu oduzima najviše vremena?', type: 'multi', other: true, hint: 'Možeš odabrati više odgovora.', opts: [
+    { id: 'vrijeme_jede', d: 1, q: 'Što Vam na poslu oduzima najviše vremena?', type: 'multi', other: true, hint: 'Možete odabrati više odgovora.', opts: [
       { t: 'Odgovaranje na mailove i poruke' },
       { t: 'Pisanje tekstova, ponuda i izvještaja' },
       { t: 'Rad u tablicama i s podacima' },
@@ -135,14 +135,14 @@
     { id: 'ponavlja', d: 1, q: 'Koliko se često ponavljaju ti zadaci?', type: 'one', other: true, opts: [
       { t: 'Svaki dan' }, { t: 'Svaki tjedan' }, { t: 'Povremeno' }
     ] },
-    { id: 'alati', d: 1, q: 'Koje alate svaki dan koristiš za posao?', type: 'multi', other: true, hint: 'Možeš odabrati više odgovora.', opts: [
+    { id: 'alati', d: 1, q: 'Koje alate svaki dan koristite za posao?', type: 'multi', other: true, hint: 'Možete odabrati više odgovora.', opts: [
       { t: 'Gmail ili Outlook' },
       { t: 'Excel ili Google Sheets' },
       { t: 'Word ili Google Docs' },
       { t: 'Slack ili Teams' },
       { t: 'Poseban program za posao (CRM, evidencija, narudžbe)' }
     ] },
-    { id: 'vjestine', d: 1, q: 'Što od ovoga već radiš sam/a?', type: 'multi', other: true, hint: 'Možeš odabrati više odgovora.', opts: [
+    { id: 'vjestine', d: 1, q: 'Što od ovoga već radite sami?', type: 'multi', other: true, hint: 'Možete odabrati više odgovora.', opts: [
       { t: 'Formule u Excelu ili Google Sheetsu' },
       { t: 'Makroi ili skripte (VBA, Apps Script)' },
       { t: 'Pisanje koda u bilo kojem jeziku' },
@@ -152,23 +152,23 @@
     ] },
 
     /* organizacija učenja */
-    { id: 'ucenje', d: 1, q: 'Kako najlakše učiš?', type: 'one', other: true, opts: [
+    { id: 'ucenje', d: 1, q: 'Kako najlakše učite?', type: 'one', other: true, opts: [
       { t: 'Korak po korak pisane upute' },
       { t: 'Video snimke koje gledam kad stignem' },
-      { t: 'Probam sam/a pa pitam kad zapnem' },
+      { t: 'Probam sam/sama pa pitam kad zapnem' },
       { t: 'Online sastanak u kojem radimo zajedno' }
     ] },
-    { id: 'vrijeme', d: 1, q: 'Koliko vremena tjedno možeš izdvojiti za učenje?', type: 'one', other: true, opts: [
+    { id: 'vrijeme', d: 1, q: 'Koliko vremena tjedno možete izdvojiti za učenje?', type: 'one', other: true, opts: [
       { t: 'Do sat vremena' }, { t: 'Jedan do tri sata' }, { t: 'Više od tri sata' }
     ] },
-    { id: 'pocetak', d: 1, q: 'Kada bi htio/la početi?', type: 'one', other: true, opts: [
+    { id: 'pocetak', d: 1, q: 'Kada biste htjeli početi?', type: 'one', other: true, opts: [
       { t: 'Što prije' }, { t: 'U idućih mjesec dana' }, { t: 'Kasnije, tek istražujem' }
     ] },
 
-    { id: 'jos', d: 1, opt: 1, q: 'Želiš li nam još nešto reći?', type: 'text', rows: 3,
-      hint: 'Neobavezno. Jesmo li nešto važno preskočili u pitanjima? Napiši to ovdje ili slobodno preskoči.' },
+    { id: 'jos', d: 1, opt: 1, q: 'Želite li nam još nešto reći?', type: 'text', rows: 3,
+      hint: 'Neobavezno. Jesmo li nešto važno preskočili u pitanjima? Napišite to ovdje ili slobodno preskočite.' },
 
-    { id: 'kontakt', contact: true, q: 'Gdje ti se možemo javiti?' }
+    { id: 'kontakt', contact: true, q: 'Gdje Vam se možemo javiti?' }
   ];
 
   var A = {};            /* odgovori: id -> { sel:[indeksi], other:'', ask:{indeks:tekst}, text:'' } */
@@ -227,17 +227,17 @@
   function showMode() {
     CUR = null;
     var card = h('div', { class: 'kzu-card' }, [
-      h('h2', { class: 'kzu-q', text: 'Kako ti je najlakše?' }),
-      h('p', { class: 'kzu-hint', text: 'Pitanja se prilagođavaju tvojim odgovorima, pa ne dobiješ ona koja te se ne tiču.' }),
+      h('h2', { class: 'kzu-q', text: 'Kako Vam je najlakše?' }),
+      h('p', { class: 'kzu-hint', text: 'Pitanja se prilagođavaju Vašim odgovorima, pa Vas ne opterećujemo pitanjima koja se Vas ne tiču.' }),
       h('div', { class: 'kzu-mode' }, [
         h('button', { type: 'button', onclick: function () { start('kratko'); } }, [
-          h('b', { text: 'Kratki upit' }), h('span', { text: 'Pet pitanja, oko minutu. Dovoljno da ti se javimo.' })
+          h('b', { text: 'Kratki upit' }), h('span', { text: 'Pet pitanja, oko minutu. Dovoljno da Vam se javimo.' })
         ]),
         h('button', { type: 'button', onclick: function () { start('detaljno'); } }, [
-          h('b', { text: 'Detaljni upitnik' }), h('span', { text: 'Do osamnaest pitanja, oko pet minuta. Da ti odmah pripremimo prijedlog po mjeri.' })
+          h('b', { text: 'Detaljni upitnik' }), h('span', { text: 'Do osamnaest pitanja, oko pet minuta. Da Vam odmah pripremimo prijedlog po mjeri.' })
         ])
       ]),
-      h('p', { class: 'kzu-priv' }, ['Odgovore koristimo samo da ti odgovorimo. Više u ', h('a', { href: '/privatnost', text: 'Politici privatnosti' }), '.'])
+      h('p', { class: 'kzu-priv' }, ['Odgovore koristimo samo da Vam odgovorimo. Više u ', h('a', { href: '/privatnost', text: 'Politici privatnosti' }), '.'])
     ]);
     mount(card);
   }
@@ -281,7 +281,7 @@
         inputs.push({ inp: inp, lab: lab, o: o, i: i });
         if (o.other || o.ask) {
           var box = h('div', { class: 'kzu-extra' });
-          var t = h('input', { type: 'text', 'aria-label': o.ask || 'Upiši svoj odgovor', placeholder: o.ask || 'Upiši svoj odgovor' });
+          var t = h('input', { type: 'text', 'aria-label': o.ask || 'Upišite svoj odgovor', placeholder: o.ask || 'Upišite svoj odgovor' });
           var prev = A[s.id] && (o.other ? A[s.id].other : (A[s.id].ask || {})[i]);
           t.value = prev || '';
           box.appendChild(t);
@@ -332,8 +332,8 @@
     function go(skip) {
       var v = getVal();
       if (!skip) {
-        if (!v) { err.textContent = s.type === 'text' ? 'Upiši kratak odgovor, to nam je važno za preporuku.' : 'Odaberi barem jedan odgovor.'; return; }
-        if (v && v.sel && v.sel.indexOf(otherIndex(s)) >= 0 && s.other && !v.other) { err.textContent = 'Upiši svoj odgovor u polje ispod.'; return; }
+        if (!v && !s.opt) { err.textContent = s.type === 'text' ? 'Upišite kratak odgovor, to nam je važno za preporuku.' : 'Odaberite barem jedan odgovor.'; return; }
+        if (v && v.sel && v.sel.indexOf(otherIndex(s)) >= 0 && s.other && !v.other) { err.textContent = 'Upišite svoj odgovor u polje ispod.'; return; }
       }
       if (skip || !v) delete A[s.id]; else A[s.id] = v;
       var nx = neighbour(s.id, 1);
@@ -358,15 +358,15 @@
       h('div', { class: 'kzu-bar' }, [h('i', { style: 'width:' + Math.round(((n - 1) / n) * 100) + '%' })]),
       h('span', { class: 'kzu-cnt', text: 'Zadnje pitanje' })
     ]));
-    card.appendChild(h('h2', { class: 'kzu-q', text: msg ? 'Ostavi poruku' : 'Gdje ti se možemo javiti?' }));
-    card.appendChild(h('p', { class: 'kzu-hint', text: msg ? 'Napiši što te zanima. Javljamo se unutar desetak dana.' : 'Javljamo se unutar desetak dana, s konkretnim prijedlogom prema tvojim odgovorima.' }));
+    card.appendChild(h('h2', { class: 'kzu-q', text: msg ? 'Ostavite poruku' : 'Gdje Vam se možemo javiti?' }));
+    card.appendChild(h('p', { class: 'kzu-hint', text: msg ? 'Napišite što Vas zanima. Javljamo se unutar desetak dana.' : 'Javljamo se unutar desetak dana, s konkretnim prijedlogom prema Vašim odgovorima.' }));
     function fld(label, el, opt) {
       return h('div', { class: 'kzu-fld' }, [h('label', { class: 'kzu-lbl' }, [label, opt ? h('span', { class: 'kzu-opt-tag', text: '(neobavezno)' }) : null]), el]);
     }
     var ime = h('input', { type: 'text', autocomplete: 'name', placeholder: 'Ime i prezime' }); ime.value = C.ime || '';
     var mail = h('input', { type: 'email', autocomplete: 'email', placeholder: 'ime@primjer.hr' }); mail.value = C.mail || '';
     var firma = h('input', { type: 'text', autocomplete: 'organization', placeholder: 'Naziv firme, obrta ili udruge' }); firma.value = C.firma || '';
-    var nap = h('textarea', { rows: '3', placeholder: MODE === 'poruka' ? 'Pitanje ili napomena' : 'Nešto što bismo trebali znati prije nego ti se javimo' }); nap.value = C.nap || '';
+    var nap = h('textarea', { rows: '3', placeholder: MODE === 'poruka' ? 'Pitanje ili napomena' : 'Nešto što bismo trebali znati prije nego Vam se javimo' }); nap.value = C.nap || '';
     var hp = h('div', { class: 'kzu-hp', 'aria-hidden': 'true' }, [h('input', { type: 'text', tabindex: '-1', autocomplete: 'off', name: '_honey' })]);
     card.appendChild(fld('Ime i prezime', ime));
     card.appendChild(fld('E-mail', mail));
@@ -385,13 +385,13 @@
       var d = { ime: ime.value.trim(), mail: mail.value.trim(), firma: firma.value.trim(), nap: nap.value.trim() };
       A.kontakt = d;
       if (hp.querySelector('input').value) { showDone(); return; }
-      if (!d.ime) { err.textContent = 'Upiši ime i prezime.'; return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.mail)) { err.textContent = 'Upiši ispravnu e-mail adresu.'; return; }
+      if (!d.ime) { err.textContent = 'Upišite ime i prezime.'; return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.mail)) { err.textContent = 'Upišite ispravnu e-mail adresu.'; return; }
       err.textContent = '';
       submit(d, send, err);
     });
     card.appendChild(h('div', { class: 'kzu-nav' }, [send, back]));
-    card.appendChild(h('p', { class: 'kzu-priv' }, ['Podatke koristimo samo da ti odgovorimo. Više u ', h('a', { href: '/privatnost', text: 'Politici privatnosti' }), '.']));
+    card.appendChild(h('p', { class: 'kzu-priv' }, ['Podatke koristimo samo da Vam odgovorimo. Više u ', h('a', { href: '/privatnost', text: 'Politici privatnosti' }), '.']));
     mount(card);
   }
 
@@ -440,7 +440,7 @@
       _replyto: d.mail,
       _template: 'table',
       _captcha: 'false',
-      _autoresponse: 'Hvala na javljanju!\n\nZaprimili smo poruku i javljamo ti se unutar desetak dana.\n\nLijep pozdrav,\nDora - Kužiš\nhttps://kuzis.hr'
+      _autoresponse: 'Hvala na javljanju!\n\nZaprimili smo poruku i javljamo Vam se unutar desetak dana.\n\nLijep pozdrav,\nDora - Kužiš\nhttps://kuzis.hr'
     };
     rows.forEach(function (r) { payload[r[0]] = r[1]; });
     payload['Ime'] = d.ime;
@@ -472,8 +472,8 @@
     var full = 'Za: ' + TO + '\nNaslov: ' + subject + '\n\n' + body;
     var card = h('div', { class: 'kzu-card' });
     card.appendChild(h('h2', { class: 'kzu-q', text: 'Slanje nije uspjelo' }));
-    card.appendChild(h('p', { class: 'kzu-hint', text: 'Nešto je zapelo i upitnik se nije uspio poslati. Ako koristiš Gmail, klikni gumb "Otvori u Gmailu" i otvorit će se već složen mail sa svim tvojim odgovorima. Inače klikni "Kopiraj odgovore" i pošalji ih mailom na ' + TO + '.' }));
-    var ta = h('textarea', { rows: '10', readonly: 'readonly', 'aria-label': 'Tvoji odgovori' });
+    card.appendChild(h('p', { class: 'kzu-hint', text: 'Nešto je zapelo i upitnik se nije uspio poslati. Ako koristite Gmail, kliknite gumb "Otvori u Gmailu" i otvorit će se već složen mail sa svim Vašim odgovorima. Inače kliknite "Kopiraj odgovore" i pošaljite ih mailom na ' + TO + '.' }));
+    var ta = h('textarea', { rows: '10', readonly: 'readonly', 'aria-label': 'Vaši odgovori' });
     ta.value = full;
     card.appendChild(ta);
     var note = h('p', { class: 'kzu-err', role: 'status' });
@@ -486,17 +486,17 @@
         ta.focus(); ta.select();
         var ok = false;
         try { ok = document.execCommand('copy'); } catch (e) {}
-        if (ok) okMsg('Kopirano. Zalijepi u mail (Ctrl+V).');
-        else { note.style.color = ''; note.textContent = 'Označi tekst iznad i kopiraj ga (Ctrl+C).'; }
+        if (ok) okMsg('Kopirano. Zalijepite u mail (Ctrl+V).');
+        else { note.style.color = ''; note.textContent = 'Označite tekst iznad i kopirajte ga (Ctrl+C).'; }
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(full).then(function () { okMsg('Kopirano. Zalijepi u mail (Ctrl+V).'); }, manual);
+        navigator.clipboard.writeText(full).then(function () { okMsg('Kopirano. Zalijepite u mail (Ctrl+V).'); }, manual);
       } else manual();
     }
     var gm = h('a', { class: 'kzu-btn pri', href: url, target: '_blank', rel: 'noopener', text: 'Otvori u Gmailu',
       style: 'text-decoration:none;display:inline-block;text-align:center' });
     gm.addEventListener('click', function () {
-      if (tooLong) { copy(); okMsg('Odgovori su kopirani. U Gmailu ih zalijepi u poruku (Ctrl+V).'); }
+      if (tooLong) { copy(); okMsg('Odgovori su kopirani. U Gmailu ih zalijepite u poruku (Ctrl+V).'); }
     });
     var cp = h('button', { type: 'button', class: 'kzu-btn', text: 'Kopiraj odgovore', onclick: copy });
     var row = h('div', { style: 'display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;align-items:center;margin:14px 0 6px' }, [gm, cp]);
