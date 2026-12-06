@@ -2362,3 +2362,20 @@ main,.hero,.sekcija,footer,header{overflow-x:clip}
 @media(min-width:1000px){
   #mediji .md-video .md-tekst{display:block!important;min-height:122px}
 }
+
+/* Gdje kupiti: webshop blok na vrhu, prije Spar kutije i karte */
+#trgovine .uvod+.trg-web{margin:24px 0 0!important}
+#trgovine .trg-web+.spar-kutija{margin-top:20px!important}
+#trgovine .trg-ostale p{display:none}
+@media(min-width:1000px){
+  #trgovine .drzac>.trg-web{grid-column:1/-1!important;grid-row:3!important;max-width:none!important;width:100%!important;margin:12px 0 8px!important;background:#e4ecda!important;border-radius:22px;padding:22px 32px!important;display:flex!important;align-items:center;justify-content:space-between;gap:24px!important}
+  #trgovine .drzac>.trg-web p{font-size:20px!important}
+  #trgovine .drzac>.trg-web .trg-gumb{width:auto!important;min-width:240px;flex:none}
+  #trgovine .drzac>.spar-kutija{grid-row:4!important;margin-top:24px!important}
+  #trgovine .drzac>.trg-ostale{grid-row:5!important}
+  #trgovine .drzac>.filtri{grid-row:6!important}
+  #trgovine .drzac>.lista-filtri{grid-row:7!important}
+  #trgovine .drzac>.lista{grid-row:8!important}
+  #trgovine .drzac>.karta-okvir{grid-row:4/9!important;margin-top:24px!important}
+  #trgovine .drzac>.bilj{grid-row:9!important}
+}
