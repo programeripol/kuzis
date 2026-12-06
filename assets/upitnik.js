@@ -437,10 +437,11 @@
     if (d.firma) payload['Firma ili organizacija'] = d.firma;
     if (d.nap) payload[MODE === 'poruka' ? 'Pitanje' : 'Napomena'] = d.nap;
 
+    var finished = false;
     function fail() {
+      if (finished) return;
       BUSY = false; btn.textContent = label; btn.disabled = false;
-      window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Upitnik: ' + d.ime) + '&body=' + encodeURIComponent(plain(d, rows));
-      err.textContent = 'Otvorili smo ti mail s ispunjenim odgovorima. Pošalji ga i javljamo se. Ili piši izravno na ' + TO + '.';
+      showFallback(d, rows);
     }
     var to = setTimeout(fail, 9000);
     fetch('https://formsubmit.co/ajax/' + TO, {
@@ -448,8 +449,49 @@
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-      .then(function () { clearTimeout(to); BUSY = false; showDone(); })
+      .then(function () { finished = true; clearTimeout(to); BUSY = false; showDone(); })
       .catch(function () { clearTimeout(to); fail(); });
+  }
+
+  /* Ako slanje ne uspije: odgovori ostaju na ekranu da ih osoba može kopirati ili otvoriti u Gmailu.
+     (mailto: ne radi kad je Gmail samo otvoren u pregledniku, pa se ne koristi.) */
+  function showFallback(d, rows) {
+    var subject = 'Upitnik: ' + d.ime + (d.firma ? ' (' + d.firma + ')' : '');
+    var body = plain(d, rows);
+    var full = 'Za: ' + TO + '\nNaslov: ' + subject + '\n\n' + body;
+    var card = h('div', { class: 'kzu-card' });
+    card.appendChild(h('h2', { class: 'kzu-q', text: 'Slanje nije uspjelo' }));
+    card.appendChild(h('p', { class: 'kzu-hint', text: 'Odgovori su spremljeni ovdje, pošalji ih jednim klikom.' }));
+    var ta = h('textarea', { rows: '10', readonly: 'readonly', 'aria-label': 'Tvoji odgovori' });
+    ta.value = full;
+    card.appendChild(ta);
+    var note = h('p', { class: 'kzu-err', role: 'status' });
+    var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(TO) + '&su=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    var tooLong = url.length > 6000;
+    if (tooLong) url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(TO) + '&su=' + encodeURIComponent(subject);
+    function okMsg(t) { note.style.color = '#1B6B3A'; note.textContent = t; }
+    function copy() {
+      function manual() {
+        ta.focus(); ta.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        if (ok) okMsg('Kopirano. Zalijepi u mail (Ctrl+V).');
+        else { note.style.color = ''; note.textContent = 'Označi tekst iznad i kopiraj ga (Ctrl+C).'; }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(function () { okMsg('Kopirano. Zalijepi u mail (Ctrl+V).'); }, manual);
+      } else manual();
+    }
+    var gm = h('a', { class: 'kzu-btn pri', href: url, target: '_blank', rel: 'noopener', text: 'Otvori u Gmailu',
+      style: 'text-decoration:none;display:inline-block;text-align:center' });
+    gm.addEventListener('click', function () {
+      if (tooLong) { copy(); okMsg('Odgovori su kopirani. U Gmailu ih zalijepi u poruku (Ctrl+V).'); }
+    });
+    var cp = h('button', { type: 'button', class: 'kzu-btn', text: 'Kopiraj odgovore', onclick: copy });
+    card.appendChild(note);
+    card.appendChild(h('div', { class: 'kzu-nav' }, [gm, cp]));
+    card.appendChild(h('p', { class: 'kzu-priv' }, ['Koristiš drugi mail? Kopiraj odgovore i pošalji ih na ', h('b', { text: TO }), '.']));
+    mount(card);
   }
 
   /* ---------- pokretanje ---------- */
