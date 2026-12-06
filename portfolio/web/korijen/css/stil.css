@@ -2379,3 +2379,6 @@ main,.hero,.sekcija,footer,header{overflow-x:clip}
   #trgovine .drzac>.karta-okvir{grid-row:4/9!important;margin-top:24px!important}
   #trgovine .drzac>.bilj{grid-row:9!important}
 }
+@media(min-width:1000px){
+  #trgovine .drzac>.trg-web{background:none!important;padding:0!important;border-radius:0;justify-content:flex-start!important;gap:28px!important;margin:4px 0 12px!important}
+}
