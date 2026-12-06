@@ -24,7 +24,7 @@
 #kz-upit .kzu-opt.on{background:#FFF3C4;box-shadow:4px 4px 0 var(--ink)}
 #kz-upit .kzu-opt.on .kzu-let{background:var(--yel)}
 #kz-upit .kzu-opt.multi .kzu-let{border-radius:8px}
-#kz-upit .kzu-opt:focus-within{outline:3px solid #6B4EFF;outline-offset:2px}
+#kz-upit .kzu-opt:focus-within{outline:none}
 #kz-upit .kzu-extra{margin:10px 0 0 42px}
 #kz-upit input[type=text],#kz-upit input[type=email],#kz-upit textarea{width:100%;padding:13px 14px;
   border:2.5px solid var(--ink);border-radius:12px;background:#fff;font:400 16px/1.4 Inter;color:var(--ink);outline:none}
@@ -41,12 +41,12 @@
 #kz-upit .kzu-btn:disabled{opacity:.6;cursor:default;transform:none}
 #kz-upit .kzu-btn.pri{background:var(--yel);box-shadow:5px 5px 0 var(--ink);margin-left:auto;order:3}
 #kz-upit .kzu-btn.ghost{border-color:transparent;background:transparent;padding:14px 10px;font-weight:700;color:var(--mute);text-decoration:underline}
-#kz-upit .kzu-btn:focus-visible{outline:3px solid #6B4EFF;outline-offset:2px}
+#kz-upit .kzu-btn:focus-visible{outline:none}
 #kz-upit .kzu-mode{display:grid;gap:14px;grid-template-columns:1fr;margin-top:18px}
 #kz-upit .kzu-mode button{text-align:left;cursor:pointer;padding:20px 18px;background:#fff;border:2.5px solid var(--ink);
   border-radius:20px 16px 22px 14px;box-shadow:5px 5px 0 var(--yel);font-family:Inter;color:var(--ink);transition:transform .2s ease}
 #kz-upit .kzu-mode button:hover{transform:translateY(-2px)}
-#kz-upit .kzu-mode button:focus-visible{outline:3px solid #6B4EFF;outline-offset:2px}
+#kz-upit .kzu-mode button:focus-visible{outline:none}
 #kz-upit .kzu-mode b{display:block;font:800 21px/1.2 'Baloo 2',Inter,sans-serif;margin-bottom:6px}
 #kz-upit .kzu-mode span{display:block;font:400 15px/1.5 Inter;color:var(--mute)}
 #kz-upit .kzu-priv{margin:18px 0 0;font:400 13px/1.55 Inter;color:rgba(23,20,18,.55)}
@@ -66,3 +66,5 @@
   #kz-upit .kzu-btn.pri.last{order:-1}
 }
 @media (prefers-reduced-motion:reduce){#kz-upit *{transition:none!important}}
+/* bez plavog okvira nigdje u upitniku */
+#kz-upit *,#kz-upit *:focus,#kz-upit *:focus-visible{outline:none!important;-webkit-tap-highlight-color:transparent}
