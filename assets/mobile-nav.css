@@ -350,7 +350,7 @@ html body [style*="text-align: center"] span[style*="border-radius: 100px"][styl
 html body [style*="text-align: center"] div[style*="border-radius:100px"][style*="uppercase"],
 html body [style*="text-align: center"] div[style*="border-radius: 100px"][style*="uppercase"]{background-position:center bottom!important;}
 /* oznaka preko videa: bijela slova jer su ispod nje kadrovi */
-html body #kz-lp .vid-badge{color:#fff!important;text-shadow:0 1px 3px rgba(23,20,18,.9)!important;}
+html body #kz-lp .vid-badge{color:#fff!important;text-shadow:0 1px 3px rgba(23,20,18,.9)!important;background:none!important;padding:0!important;}
 
 @media (min-width:861px){html body header a.kz-nav-cta,html body header nav a.cta{border:2px solid #171412!important;}}
 
