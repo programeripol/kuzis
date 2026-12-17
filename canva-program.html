@@ -218,6 +218,15 @@ html{scroll-behavior:smooth}
 #kz-lp .step .min{font:700 12.5px Inter;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);margin-bottom:9px}
 #kz-lp .step .out{margin:16px 0 0;padding:12px 14px;background:var(--raise);
     border:2px dashed var(--ink);border-radius:12px;font:600 14.5px/1.5 Inter}
+/* poravnanje kartica programa: iste visine, naslovi, ilustracije i kutije "Nakon susreta" u istim redovima */
+#kz-lp .step{display:flex;flex-direction:column}
+#kz-lp .step .pic{width:100%;max-width:none;height:170px;object-fit:contain;flex:none}
+#kz-lp .step h3{flex:none}
+#kz-lp .step .min{flex:none}
+#kz-lp .step .out{margin-top:auto}
+#kz-lp .step p:not(.min):not(.out){margin-bottom:18px}
+@media(min-width:1101px){#kz-lp .step:nth-child(n+3) h3{min-height:calc(2 * 1.26em)}}
+@media(min-width:821px) and (max-width:1100px){#kz-lp .step h3{min-height:calc(2 * 1.26em)}}
 /* liste s kvacicama */
 #kz-lp ul.ticks{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-direction:column;gap:14px}
 #kz-lp ul.ticks li{display:flex;gap:14px;align-items:flex-start}
