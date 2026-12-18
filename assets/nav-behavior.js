@@ -1157,7 +1157,7 @@
       ov.innerHTML='<div class="kzz-box"><button type="button" class="kzz-x" aria-label="Zatvori">&times;</button>'
       +'<h3>Želim ovaj web</h3><p>Ostavite kontakt i javit ćemo vam se. Složimo sličan web s vašim fotografijama i informacijama, sve dogovorimo i web imate vrlo brzo, često već u jednom danu. Može imati i online rezervacije koje se same upisuju u vaš Google kalendar, uz WhatsApp gumb za brze upite.</p>'
       +'<form novalidate><label for="kzzN">Naziv vašeg salona</label><input id="kzzN" name="salon" autocomplete="organization">'
-      +'<label for="kzzK">Telefon ili e-mail</label><input id="kzzK" name="kontakt" autocomplete="tel">'
+      +'<label for="kzzT">Telefon</label><input id="kzzT" name="telefon" type="tel" autocomplete="tel"><label for="kzzK">E-mail</label><input id="kzzK" name="email" type="email" autocomplete="email">'
       +'<label for="kzzI">Vaše ime</label><input id="kzzI" name="ime" autocomplete="name">'
       +'<label for="kzzP">Poruka</label><textarea id="kzzP" name="poruka"></textarea>'
       +'<button class="kzz-go" type="submit">Pošalji</button><div class="kzz-msg" role="status"></div>'
@@ -1172,12 +1172,13 @@
       setTimeout(function(){var i=ov.querySelector('#kzzN');if(i)i.focus()},50);
       f.addEventListener('submit',function(e){
         e.preventDefault();m.className='kzz-msg';m.textContent='';
-        var salon=f.salon.value.trim(),k=f.kontakt.value.trim();
+        var salon=f.salon.value.trim(),k=f.email.value.trim(),tl=f.telefon.value.trim();
         var im=f.ime.value.trim(),po=f.poruka.value.trim();
-        if(!salon||!k||!im||!po){m.className='kzz-msg err';m.textContent='Molimo ispunite sva polja.';return}
+        if(!salon||!k||!tl||!im||!po){m.className='kzz-msg err';m.textContent='Molimo ispunite sva polja.';return}
+        if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(k)){m.className='kzz-msg err';m.textContent='Provjerite e-mail adresu.';return}
         s.disabled=true;s.textContent='Poslano';m.className='kzz-msg';m.textContent='Hvala, javit ćemo vam se uskoro.';var ok=false;
         fetch('https://formsubmit.co/ajax/info@kuzis.hr',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},
-          body:JSON.stringify({_subject:'ŽELIM WEB ('+primjer+'): '+salon,_template:'table',_captcha:'false',primjer:primjer,salon:salon,kontakt:k,ime:im,poruka:po})})
+          body:JSON.stringify({_subject:'ŽELIM WEB ('+primjer+'): '+salon,_template:'table',_captcha:'false',primjer:primjer,salon:salon,telefon:tl,email:k,ime:im,poruka:po})})
         .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success==='false')throw 1;f.reset()})})
         .catch(function(){m.className='kzz-msg err';m.textContent='Slanje nije uspjelo. Javite se na info@kuzis.hr.';s.disabled=false;s.textContent='Pošalji'});
       });
