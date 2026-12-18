@@ -1135,3 +1135,55 @@
 
 /* 6.12.2026: kategorija u breadcrumbu clanka vodi na /blog vec filtriran po toj kategoriji */
 (function(){try{var p=document.querySelector('.crumb-pill');if(!p)return;var c=(p.textContent||'').trim();if(c)p.setAttribute('href','/blog?kategorija='+encodeURIComponent(c));}catch(e){}})();
+
+/* 18.12.2026: gumb "Zelim ovaj web" na karticama primjera (izrada-web-stranica). Prozor se stvara tek pri kliku. Salje na FormSubmit (info@kuzis.hr). */
+(function(){
+  try{
+    if(window.__kzZelim)return;window.__kzZelim=1;
+    var css='.kzz-ov{position:fixed;inset:0;z-index:100000;background:rgba(23,20,18,.6);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}'
+    +'.kzz-box{background:#FFFCF2;color:#171412;width:100%;max-width:440px;border:2.5px solid #171412;border-radius:20px;box-shadow:6px 6px 0 #171412;padding:26px 22px 22px;position:relative;font:400 16px/1.45 Inter,system-ui,sans-serif;max-height:94vh;overflow-y:auto}'
+    +'.kzz-box h3{margin:0 0 8px;font:800 28px/1.1 "Baloo 2",Inter,sans-serif}.kzz-box p{margin:0 0 12px}'
+    +'.kzz-box label{display:block;font-size:14px;font-weight:600;margin:10px 0 4px}'
+    +'.kzz-box input,.kzz-box textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:2px solid #171412;border-radius:10px;background:#fff;color:#171412}'
+    +'.kzz-box textarea{min-height:76px;resize:vertical}'
+    +'.kzz-go{margin-top:16px;width:100%;cursor:pointer;background:#FFD048;color:#171412;font:700 16px Inter,sans-serif;padding:14px;border:2.5px solid #171412;border-radius:10px;box-shadow:4px 4px 0 #171412;min-height:48px}'
+    +'.kzz-go[disabled]{opacity:.6;cursor:default}'
+    +'.kzz-x{position:absolute;right:8px;top:6px;width:44px;height:44px;border:0;background:none;font-size:30px;cursor:pointer;color:#171412}'
+    +'.kzz-msg{margin-top:12px;font-size:15px;font-weight:600}.kzz-msg.err{color:#a3261d}.kzz-small{font-size:12px;color:#5a544c;margin-top:10px}';
+    function open(primjer){
+      if(document.getElementById('kzzOv'))return;
+      var st=document.createElement('style');st.id='kzzCss';st.textContent=css;document.head.appendChild(st);
+      var ov=document.createElement('div');ov.className='kzz-ov';ov.id='kzzOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+      ov.innerHTML='<div class="kzz-box"><button type="button" class="kzz-x" aria-label="Zatvori">&times;</button>'
+      +'<h3>Želim ovaj web</h3><p>Ostavite kontakt i javit ćemo vam se. Složimo sličan web s vašim fotografijama i informacijama, sve dogovorimo i web imate vrlo brzo, često već u jednom danu.</p>'
+      +'<form novalidate><label for="kzzN">Naziv vašeg salona</label><input id="kzzN" name="salon" autocomplete="organization">'
+      +'<label for="kzzK">Telefon ili e-mail</label><input id="kzzK" name="kontakt" autocomplete="tel">'
+      +'<label for="kzzI">Vaše ime (nije obavezno)</label><input id="kzzI" name="ime" autocomplete="name">'
+      +'<label for="kzzP">Poruka (nije obavezno)</label><textarea id="kzzP" name="poruka"></textarea>'
+      +'<button class="kzz-go" type="submit">Pošalji</button><div class="kzz-msg" role="status"></div>'
+      +'<div class="kzz-small">Slanjem pristajete da vas Kužiš kontaktira povodom ovog upita.</div></form></div>';
+      document.body.appendChild(ov);
+      function close(){var o=document.getElementById('kzzOv');if(o)o.remove();document.removeEventListener('keydown',esc)}
+      function esc(e){if(e.key==='Escape')close()}
+      document.addEventListener('keydown',esc);
+      ov.addEventListener('click',function(e){if(e.target===ov)close()});
+      ov.querySelector('.kzz-x').addEventListener('click',close);
+      var f=ov.querySelector('form'),m=ov.querySelector('.kzz-msg'),s=ov.querySelector('.kzz-go');
+      setTimeout(function(){var i=ov.querySelector('#kzzN');if(i)i.focus()},50);
+      f.addEventListener('submit',function(e){
+        e.preventDefault();m.className='kzz-msg';m.textContent='';
+        var salon=f.salon.value.trim(),k=f.kontakt.value.trim();
+        if(!salon||!k){m.className='kzz-msg err';m.textContent='Upišite naziv salona i telefon ili e-mail.';return}
+        s.disabled=true;s.textContent='Šaljem...';
+        fetch('https://formsubmit.co/ajax/info@kuzis.hr',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+          body:JSON.stringify({_subject:'ŽELIM WEB ('+primjer+'): '+salon,_template:'table',_captcha:'false',primjer:primjer,salon:salon,kontakt:k,ime:f.ime.value||'',poruka:f.poruka.value||''})})
+        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success==='false')throw 1;f.reset();m.textContent='Hvala, javit ćemo vam se uskoro.';s.textContent='Poslano'})})
+        .catch(function(){m.className='kzz-msg err';m.textContent='Slanje nije uspjelo. Javite se na info@kuzis.hr.';s.disabled=false;s.textContent='Pošalji'});
+      });
+    }
+    document.addEventListener('click',function(e){
+      var b=e.target&&e.target.closest?e.target.closest('[data-zelim]'):null;
+      if(!b)return;e.preventDefault();open(b.getAttribute('data-zelim')||'primjer');
+    });
+  }catch(e){}
+})();
