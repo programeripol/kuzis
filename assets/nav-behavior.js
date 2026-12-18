@@ -1155,7 +1155,7 @@
       var st=document.createElement('style');st.id='kzzCss';st.textContent=css;document.head.appendChild(st);
       var ov=document.createElement('div');ov.className='kzz-ov';ov.id='kzzOv';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
       ov.innerHTML='<div class="kzz-box"><button type="button" class="kzz-x" aria-label="Zatvori">&times;</button>'
-      +'<h3>Želim ovaj web</h3><p>Ostavite kontakt i javit ćemo vam se. Složimo sličan web s vašim fotografijama i informacijama, sve dogovorimo i web imate vrlo brzo, često već u jednom danu. Može imati i online rezervacije s kalendarom.</p>'
+      +'<h3>Želim ovaj web</h3><p>Ostavite kontakt i javit ćemo vam se. Složimo sličan web s vašim fotografijama i informacijama, sve dogovorimo i web imate vrlo brzo, često već u jednom danu. Može imati i online rezervacije koje se same upisuju u vaš Google kalendar, uz WhatsApp gumb za brze upite.</p>'
       +'<form novalidate><label for="kzzN">Naziv vašeg salona</label><input id="kzzN" name="salon" autocomplete="organization">'
       +'<label for="kzzK">Telefon ili e-mail</label><input id="kzzK" name="kontakt" autocomplete="tel">'
       +'<label for="kzzI">Vaše ime</label><input id="kzzI" name="ime" autocomplete="name">'
