@@ -347,7 +347,32 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 <h2 style="margin:0">Nastavite čitati</h2>
 <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
 </div>
-<div class="related-grid" id="related-grid"></div>
+<div class="related-grid" id="related-grid">
+        <a class="related-card" href="/blog/canva-learn-grid-diferencirana-nastava">
+          <div class="thumb"><img src="/assets/canva-learn-grid-diferencirana-nastava.webp" alt="Canva Learn Grid: kako za 10 minuta napraviti tri razine iste lekcije" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Canva</div>
+            <h3>Canva Learn Grid: kako za 10 minuta napraviti tri razine iste lekcije</h3>
+            <div class="rc-meta">18. srp 2026.&ensp;&ensp;4 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/canva-konektori-gmail-slack-drive">
+          <div class="thumb"><img src="/assets/canva-konektori-gmail-slack-drive.webp" alt="Canva konektori: poveži Gmail, Slack i Drive pa dizajn nastaje sam" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Canva</div>
+            <h3>Canva konektori: poveži Gmail, Slack i Drive pa dizajn nastaje sam</h3>
+            <div class="rc-meta">31. srp 2026.&ensp;&ensp;4 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/canva-print-shop">
+          <div class="thumb"><img src="/assets/canva-print-shop.webp" alt="Canva sad i tiska: kako naručiti posjetnice, letke i još 60-ak proizvoda izravno iz dizajna" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Canva</div>
+            <h3>Canva sad i tiska: kako naručiti posjetnice, letke i još 60-ak proizvoda izravno iz dizajna</h3>
+            <div class="rc-meta">13. srp 2026.&ensp;&ensp;3 min čitanja</div>
+          </div>
+        </a>
+      </div>
 </div>
 </section>
 
@@ -493,6 +518,7 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
 var grid = document.getElementById('related-grid');
 var section = document.querySelector('.related-section');
 if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
 var currentHref = section.getAttribute('data-current-href') || '';
 var pillEl = document.querySelector('.crumb-pill');
 var currentCategory = pillEl ? pillEl.textContent.trim() : '';

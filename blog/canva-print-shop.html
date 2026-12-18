@@ -316,28 +316,28 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
       </div>
       <div class="related-grid" id="related-grid">
-        <a class="related-card" href="/blog/canva-grow-oglasi">
-          <div class="thumb"><img src="/assets/canva-grow-oglasi.webp" alt="Canva Grow 2.0: AI koji ti sam radi i pušta oglase" loading="lazy"></div>
+        <a class="related-card" href="/blog/canva-za-pocetnike-7-dana">
+          <div class="thumb"><img src="/assets/canva-za-pocetnike-7-dana.webp" alt="Canva za apsolutne početnike: plan za prvih 7 dana" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge" data-cat="Canva">Canva</div>
-            <h3>Canva Grow 2.0: AI koji ti sam radi i pušta oglase</h3>
-            <div class="rc-meta">19. srp 2026.&ensp;&ensp;4 min čitanja</div>
+            <div class="rc-badge">Canva</div>
+            <h3>Canva za apsolutne početnike: plan za prvih 7 dana</h3>
+            <div class="rc-meta">8. srp 2026.&ensp;&ensp;1 min čitanja</div>
           </div>
         </a>
-        <a class="related-card" href="/blog/canva-learn-grid-diferencirana-nastava">
-          <div class="thumb"><img src="/assets/canva-learn-grid-diferencirana-nastava.webp" alt="Canva Learn Grid: kako za 10 minuta napraviti tri razine iste lekcije" loading="lazy"></div>
+        <a class="related-card" href="/blog/canva-ai-kontrole-iskljuci-generativni-ai">
+          <div class="thumb"><img src="/assets/canva-ai-kontrole-iskljuci-generativni-ai.webp" alt="Canva sad može isključiti AI: gdje je prekidač i što ostaje" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge" data-cat="Canva">Canva</div>
-            <h3>Canva Learn Grid: kako za 10 minuta napraviti tri razine iste lekcije</h3>
-            <div class="rc-meta">18. srp 2026.&ensp;&ensp;4 min čitanja</div>
+            <div class="rc-badge">Canva</div>
+            <h3>Canva sad može isključiti AI: gdje je prekidač i što ostaje</h3>
+            <div class="rc-meta">29. stu 2026.&ensp;&ensp;5 min čitanja</div>
           </div>
         </a>
-        <a class="related-card" href="/blog/canva-sheets-ai-tablice">
-          <div class="thumb"><img src="/assets/canva-sheets-ai-tablice.webp" alt="Canva Sheets AI: napravi proračunsku tablicu iz obične rečenice" loading="lazy"></div>
+        <a class="related-card" href="/blog/canva-affinity-besplatan">
+          <div class="thumb"><img src="/assets/canva-affinity-besplatan.webp" alt="Affinity je besplatan: zamjena za Photoshop i Illustrator" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge" data-cat="Canva">Canva</div>
-            <h3>Canva Sheets AI: napravi proračunsku tablicu iz obične rečenice</h3>
-            <div class="rc-meta">16. srp 2026.&ensp;&ensp;2 min čitanja</div>
+            <div class="rc-badge">Canva</div>
+            <h3>Affinity je besplatan: zamjena za Photoshop i Illustrator</h3>
+            <div class="rc-meta">6. ruj 2026.&ensp;&ensp;6 min čitanja</div>
           </div>
         </a>
       </div>
@@ -486,6 +486,7 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
   var grid = document.getElementById('related-grid');
   var section = document.querySelector('.related-section');
   if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
   var currentHref = section.getAttribute('data-current-href') || '';
   var pillEl = document.querySelector('.crumb-pill');
   var currentCategory = pillEl ? pillEl.textContent.trim() : '';

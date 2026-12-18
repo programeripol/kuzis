@@ -362,7 +362,32 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 <h2 style="margin:0">Nastavite čitati</h2>
 <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
 </div>
-<div class="related-grid" id="related-grid"></div>
+<div class="related-grid" id="related-grid">
+        <a class="related-card" href="/blog/web-dizajn-obavezni-podaci-obrt">
+          <div class="thumb"><img src="/assets/web-dizajn-obavezni-podaci-obrt.webp" alt="Što po zakonu mora pisati na stranici obrta" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Web dizajn</div>
+            <h3>Što po zakonu mora pisati na stranici obrta</h3>
+            <div class="rc-meta">15. ruj 2026.&ensp;&ensp;7 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/web-dizajn-trendovi-2026">
+          <div class="thumb"><img src="/assets/web-dizajn-trendovi-2026.webp" alt="Web dizajn trendovi 2026: što stvarno podiže konverzije (a što je hype)" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Web dizajn</div>
+            <h3>Web dizajn trendovi 2026: što stvarno podiže konverzije (a što je hype)</h3>
+            <div class="rc-meta">19. srp 2026.&ensp;&ensp;4 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/web-dizajn-hero-sekcija">
+          <div class="thumb"><img src="/assets/web-dizajn-hero-sekcija.webp" alt="Hero sekcija: 5 sekundi koje odlučuju hoće li posjetitelj ostati" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Web dizajn</div>
+            <h3>Hero sekcija: 5 sekundi koje odlučuju hoće li posjetitelj ostati</h3>
+            <div class="rc-meta">18. srp 2026.&ensp;&ensp;3 min čitanja</div>
+          </div>
+        </a>
+      </div>
 </div>
 </section>
 
@@ -508,6 +533,7 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
 var grid = document.getElementById('related-grid');
 var section = document.querySelector('.related-section');
 if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
 var currentHref = section.getAttribute('data-current-href') || '';
 var pillEl = document.querySelector('.crumb-pill');
 var currentCategory = pillEl ? pillEl.textContent.trim() : '';

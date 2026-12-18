@@ -373,7 +373,32 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 <h2 style="margin:0">Nastavite čitati</h2>
 <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
 </div>
-<div class="related-grid" id="related-grid"></div>
+<div class="related-grid" id="related-grid">
+        <a class="related-card" href="/blog/excel-sheets-ai-funkcija">
+          <div class="thumb"><img src="/assets/excel-sheets-ai-funkcija.webp" alt="AI u Excelu i Google Sheetsu: što radi, a što ne" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Excel i Google Sheets</div>
+            <h3>AI u Excelu i Google Sheetsu: što radi, a što ne</h3>
+            <div class="rc-meta">6. ruj 2026.&ensp;&ensp;6 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/excel-countif-brojanje-pocetnici">
+          <div class="thumb"><img src="/assets/excel-countif-brojanje-pocetnici.webp" alt="Kako brojati ćelije po uvjetu u Excelu i Google Sheetsu (COUNTIF za apsolutne početnike)" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Excel i Google Sheets</div>
+            <h3>Kako brojati ćelije po uvjetu u Excelu i Google Sheetsu (COUNTIF za apsolutne početnike)</h3>
+            <div class="rc-meta">23. srp 2026.&ensp;&ensp;4 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/excel-average-prosjek-pocetnici">
+          <div class="thumb"><img src="/assets/excel-average-prosjek-pocetnici.webp" alt="Kako izračunati prosjek u Excelu i Google Sheetsu (AVERAGE za apsolutne početnike)" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Excel i Google Sheets</div>
+            <h3>Kako izračunati prosjek u Excelu i Google Sheetsu (AVERAGE za apsolutne početnike)</h3>
+            <div class="rc-meta">19. srp 2026.&ensp;&ensp;5 min čitanja</div>
+          </div>
+        </a>
+      </div>
 </div>
 </section>
 
@@ -519,6 +544,7 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
 var grid = document.getElementById('related-grid');
 var section = document.querySelector('.related-section');
 if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
 var currentHref = section.getAttribute('data-current-href') || '';
 var pillEl = document.querySelector('.crumb-pill');
 var currentCategory = pillEl ? pillEl.textContent.trim() : '';

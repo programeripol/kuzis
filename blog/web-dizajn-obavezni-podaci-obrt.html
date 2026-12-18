@@ -377,6 +377,30 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
       </div>
       <div class="related-grid" id="related-grid">
+        <a class="related-card" href="/blog/web-dizajn-koliko-kosta-web-stranica">
+          <div class="thumb"><img src="/assets/web-dizajn-koliko-kosta-web-stranica.webp" alt="Koliko košta web stranica i o čemu cijena zapravo ovisi" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Web dizajn</div>
+            <h3>Koliko košta web stranica i o čemu cijena zapravo ovisi</h3>
+            <div class="rc-meta">23. kol 2026.&ensp;&ensp;5 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/web-dizajn-hero-sekcija">
+          <div class="thumb"><img src="/assets/web-dizajn-hero-sekcija.webp" alt="Hero sekcija: 5 sekundi koje odlučuju hoće li posjetitelj ostati" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Web dizajn</div>
+            <h3>Hero sekcija: 5 sekundi koje odlučuju hoće li posjetitelj ostati</h3>
+            <div class="rc-meta">18. srp 2026.&ensp;&ensp;3 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/web-dizajn-greske-male-firme">
+          <div class="thumb"><img src="/assets/web-dizajn-greske-male-firme.webp" alt="7 grešaka na webu koje tjeraju klijente kod konkurencije" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Web dizajn</div>
+            <h3>7 grešaka na webu koje tjeraju klijente kod konkurencije</h3>
+            <div class="rc-meta">23. srp 2026.&ensp;&ensp;4 min čitanja</div>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -523,6 +547,7 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
   var grid = document.getElementById('related-grid');
   var section = document.querySelector('.related-section');
   if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
   var currentHref = section.getAttribute('data-current-href') || '';
   var pillEl = document.querySelector('.crumb-pill');
   var currentCategory = pillEl ? pillEl.textContent.trim() : '';

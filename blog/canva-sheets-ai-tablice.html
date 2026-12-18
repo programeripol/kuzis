@@ -340,28 +340,28 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
       </div>
       <div class="related-grid" id="related-grid">
+        <a class="related-card" href="/blog/kako-napraviti-qr-kod-u-canvi">
+          <div class="thumb"><img src="/assets/kako-napraviti-qr-kod-u-canvi.webp" alt="QR kod: tko ga je izmislio i kako ga napraviti u Canvi" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Canva</div>
+            <h3>QR kod: tko ga je izmislio i kako ga napraviti u Canvi</h3>
+            <div class="rc-meta">1. pro 2026.&ensp;&ensp;8 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/canva-novosti-rujan-2026">
+          <div class="thumb"><img src="/assets/canva-novosti-rujan-2026.webp" alt="Sto novosti u Canvi: koje ti stvarno trebaju" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Canva</div>
+            <h3>Sto novosti u Canvi: koje ti stvarno trebaju</h3>
+            <div class="rc-meta">6. ruj 2026.&ensp;&ensp;6 min čitanja</div>
+          </div>
+        </a>
         <a class="related-card" href="/blog/canva-grow-oglasi">
           <div class="thumb"><img src="/assets/canva-grow-oglasi.webp" alt="Canva Grow 2.0: AI koji ti sam radi i pušta oglase" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge" data-cat="Canva">Canva</div>
+            <div class="rc-badge">Canva</div>
             <h3>Canva Grow 2.0: AI koji ti sam radi i pušta oglase</h3>
             <div class="rc-meta">19. srp 2026.&ensp;&ensp;4 min čitanja</div>
-          </div>
-        </a>
-        <a class="related-card" href="/blog/canva-learn-grid-diferencirana-nastava">
-          <div class="thumb"><img src="/assets/canva-learn-grid-diferencirana-nastava.webp" alt="Canva Learn Grid: kako za 10 minuta napraviti tri razine iste lekcije" loading="lazy"></div>
-          <div class="rc-body">
-            <div class="rc-badge" data-cat="Canva">Canva</div>
-            <h3>Canva Learn Grid: kako za 10 minuta napraviti tri razine iste lekcije</h3>
-            <div class="rc-meta">18. srp 2026.&ensp;&ensp;4 min čitanja</div>
-          </div>
-        </a>
-        <a class="related-card" href="/blog/canva-code-web-stranica-bez-programiranja">
-          <div class="thumb"><img src="/assets/canva-code-web-stranica-bez-programiranja.webp" alt="Canva Code 2.0: besplatna izrada web stranice bez ijednog reda koda" loading="lazy"></div>
-          <div class="rc-body">
-            <div class="rc-badge" data-cat="Canva">Canva</div>
-            <h3>Canva Code 2.0: besplatna izrada web stranice bez ijednog reda koda</h3>
-            <div class="rc-meta">14. srp 2026.&ensp;&ensp;2 min čitanja</div>
           </div>
         </a>
       </div>
@@ -510,6 +510,7 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
   var grid = document.getElementById('related-grid');
   var section = document.querySelector('.related-section');
   if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
   var currentHref = section.getAttribute('data-current-href') || '';
   var pillEl = document.querySelector('.crumb-pill');
   var currentCategory = pillEl ? pillEl.textContent.trim() : '';

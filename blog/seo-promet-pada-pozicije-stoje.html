@@ -355,31 +355,31 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
   <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
 </div>
 <div class="related-grid" id="related-grid">
-<a class="related-card" href="/blog/seo-osnove-sto-je-seo">
-<div class="thumb"><img src="/assets/seo-osnove-sto-je-seo.webp" alt="Što je SEO i kako zapravo djeluje" loading="lazy"></div>
-<div class="rc-body">
-<div class="rc-badge" data-cat="SEO">SEO</div>
-<h3>Što je SEO i kako zapravo djeluje</h3>
-<div class="rc-meta">18. srp 2026.&ensp;&ensp;5 min čitanja</div>
-</div>
-</a>
-<a class="related-card" href="/blog/canva-grow-oglasi">
-<div class="thumb"><img src="/assets/canva-grow-oglasi.webp" alt="Canva Grow 2.0: AI koji ti sam radi i pušta oglase" loading="lazy"></div>
-<div class="rc-body">
-<div class="rc-badge" data-cat="Canva">Canva</div>
-<h3>Canva Grow 2.0: AI koji ti sam radi i pušta oglase</h3>
-<div class="rc-meta">19. srp 2026.&ensp;&ensp;4 min čitanja</div>
-</div>
-</a>
-<a class="related-card" href="/blog/excel-average-prosjek-pocetnici">
-<div class="thumb"><img src="/assets/excel-average-prosjek-pocetnici.webp" alt="Kako izračunati prosjek u Excelu i Google Sheetsu (AVERAGE za apsolutne početnike)" loading="lazy"></div>
-<div class="rc-body">
-<div class="rc-badge" data-cat="Excel i Google Sheets">Excel i Google Sheets</div>
-<h3>Kako izračunati prosjek u Excelu i Google Sheetsu (AVERAGE za apsolutne početnike)</h3>
-<div class="rc-meta">19. srp 2026.&ensp;&ensp;5 min čitanja</div>
-</div>
-</a>
-</div>
+        <a class="related-card" href="/blog/google-preferred-sources-objasnjeno">
+          <div class="thumb"><img src="/assets/google-preferred-sources-objasnjeno.webp" alt="Google Preferred Sources: kako da te kupci označe kao omiljeni izvor (i udvostruče ti klikove)" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">SEO</div>
+            <h3>Google Preferred Sources: kako da te kupci označe kao omiljeni izvor (i udvostruče ti klikove)</h3>
+            <div class="rc-meta">8. kol 2026.&ensp;&ensp;5 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/seo-osnove-sto-je-seo">
+          <div class="thumb"><img src="/assets/seo-osnove-sto-je-seo.webp" alt="Što je SEO i kako zapravo djeluje" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">SEO</div>
+            <h3>Što je SEO i kako zapravo djeluje</h3>
+            <div class="rc-meta">18. srp 2026.&ensp;&ensp;5 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/seo-sto-je-eeat-objasnjeno">
+          <div class="thumb"><img src="/assets/seo-sto-je-eeat-objasnjeno.webp" alt="Što je E-E-A-T i zašto Google (i AI) nekim stranicama vjeruje više nego drugima" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">SEO</div>
+            <h3>Što je E-E-A-T i zašto Google (i AI) nekim stranicama vjeruje više nego drugima</h3>
+            <div class="rc-meta">25. srp 2026.&ensp;&ensp;2 min čitanja</div>
+          </div>
+        </a>
+      </div>
 </div>
 </section>
 
@@ -525,6 +525,7 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
 var grid = document.getElementById('related-grid');
 var section = document.querySelector('.related-section');
 if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
 var currentHref = section.getAttribute('data-current-href') || '';
 var pillEl = document.querySelector('.crumb-pill');
 var currentCategory = pillEl ? pillEl.textContent.trim() : '';

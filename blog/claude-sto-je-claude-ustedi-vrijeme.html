@@ -319,7 +319,32 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <h2 style="margin:0">Nastavite čitati</h2>
         <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
       </div>
-      <div class="related-grid" id="related-grid"></div>
+      <div class="related-grid" id="related-grid">
+        <a class="related-card" href="/blog/claude-sazmi-duge-dokumente">
+          <div class="thumb"><img src="/assets/claude-sazmi-duge-dokumente.webp" alt="Sažmi duge dokumente i ugovore u par rečenica" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Claude</div>
+            <h3>Sažmi duge dokumente i ugovore u par rečenica</h3>
+            <div class="rc-meta">28. srp 2026.&ensp;&ensp;4 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/claude-ili-chatgpt-mali-biznis">
+          <div class="thumb"><img src="/assets/claude-ili-chatgpt-mali-biznis.webp" alt="Claude ili ChatGPT: koji plaćati za mali biznis?" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Claude</div>
+            <h3>Claude ili ChatGPT: koji plaćati za mali biznis?</h3>
+            <div class="rc-meta">6. ruj 2026.&ensp;&ensp;6 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/claude-projects-razgovori-na-jednom-mjestu">
+          <div class="thumb"><img src="/assets/claude-projects-razgovori-na-jednom-mjestu.webp" alt="Claude Projects: svi razgovori o istom klijentu na jednom mjestu" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Claude</div>
+            <h3>Claude Projects: svi razgovori o istom klijentu na jednom mjestu</h3>
+            <div class="rc-meta">31. srp 2026.&ensp;&ensp;4 min čitanja</div>
+          </div>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -465,6 +490,7 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
   var grid = document.getElementById('related-grid');
   var section = document.querySelector('.related-section');
   if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
   var currentHref = section.getAttribute('data-current-href') || '';
   var pillEl = document.querySelector('.crumb-pill');
   var currentCategory = pillEl ? pillEl.textContent.trim() : '';

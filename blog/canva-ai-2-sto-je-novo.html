@@ -415,28 +415,28 @@ figure.step-video figcaption { font:400 14px/1.6 Inter; color:rgba(23,18,15,.65)
         <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
       </div>
       <div class="related-grid" id="related-grid">
+        <a class="related-card" href="/blog/canva-forms-obrazac-prijave">
+          <div class="thumb"><img src="/assets/canva-forms-obrazac-prijave.webp" alt="Canva Forms: obrazac za prijave bez dodatnog alata" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Canva</div>
+            <h3>Canva Forms: obrazac za prijave bez dodatnog alata</h3>
+            <div class="rc-meta">3. pro 2026.&ensp;&ensp;5 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/canva-chronically-online-gen-z">
+          <div class="thumb"><img src="/assets/canva-chronically-online-gen-z.webp" alt="Canva sad priča Gen Z: uključi chronically online engleski" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Canva</div>
+            <h3>Canva sad priča Gen Z: uključi chronically online engleski</h3>
+            <div class="rc-meta">30. stu 2026.&ensp;&ensp;3 min čitanja</div>
+          </div>
+        </a>
         <a class="related-card" href="/blog/canva-grow-oglasi">
           <div class="thumb"><img src="/assets/canva-grow-oglasi.webp" alt="Canva Grow 2.0: AI koji ti sam radi i pušta oglase" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge" data-cat="Canva">Canva</div>
+            <div class="rc-badge">Canva</div>
             <h3>Canva Grow 2.0: AI koji ti sam radi i pušta oglase</h3>
             <div class="rc-meta">19. srp 2026.&ensp;&ensp;4 min čitanja</div>
-          </div>
-        </a>
-        <a class="related-card" href="/blog/canva-learn-grid-diferencirana-nastava">
-          <div class="thumb"><img src="/assets/canva-learn-grid-diferencirana-nastava.webp" alt="Canva Learn Grid: kako za 10 minuta napraviti tri razine iste lekcije" loading="lazy"></div>
-          <div class="rc-body">
-            <div class="rc-badge" data-cat="Canva">Canva</div>
-            <h3>Canva Learn Grid: kako za 10 minuta napraviti tri razine iste lekcije</h3>
-            <div class="rc-meta">18. srp 2026.&ensp;&ensp;4 min čitanja</div>
-          </div>
-        </a>
-        <a class="related-card" href="/blog/canva-sheets-ai-tablice">
-          <div class="thumb"><img src="/assets/canva-sheets-ai-tablice.webp" alt="Canva Sheets AI: napravi proračunsku tablicu iz obične rečenice" loading="lazy"></div>
-          <div class="rc-body">
-            <div class="rc-badge" data-cat="Canva">Canva</div>
-            <h3>Canva Sheets AI: napravi proračunsku tablicu iz obične rečenice</h3>
-            <div class="rc-meta">16. srp 2026.&ensp;&ensp;2 min čitanja</div>
           </div>
         </a>
       </div>
@@ -585,6 +585,7 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
   var grid = document.getElementById('related-grid');
   var section = document.querySelector('.related-section');
   if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
   var currentHref = section.getAttribute('data-current-href') || '';
   var pillEl = document.querySelector('.crumb-pill');
   var currentCategory = pillEl ? pillEl.textContent.trim() : '';

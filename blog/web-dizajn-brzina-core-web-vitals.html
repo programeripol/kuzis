@@ -337,28 +337,28 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
       </div>
       <div class="related-grid" id="related-grid">
-        <a class="related-card" href="/blog/excel-average-prosjek-pocetnici">
-          <div class="thumb"><img src="/assets/excel-average-prosjek-pocetnici.webp" alt="Kako izračunati prosjek u Excelu i Google Sheetsu (AVERAGE za apsolutne početnike)" loading="lazy"></div>
+        <a class="related-card" href="/blog/web-dizajn-obavezni-podaci-obrt">
+          <div class="thumb"><img src="/assets/web-dizajn-obavezni-podaci-obrt.webp" alt="Što po zakonu mora pisati na stranici obrta" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge">Excel i Google Sheets</div>
-            <h3>Kako izračunati prosjek u Excelu i Google Sheetsu (AVERAGE za apsolutne početnike)</h3>
-            <div class="rc-meta">19. srp 2026.&ensp;&ensp;5 min čitanja</div>
+            <div class="rc-badge">Web dizajn</div>
+            <h3>Što po zakonu mora pisati na stranici obrta</h3>
+            <div class="rc-meta">15. ruj 2026.&ensp;&ensp;7 min čitanja</div>
           </div>
         </a>
-        <a class="related-card" href="/blog/canva-grow-oglasi">
-          <div class="thumb"><img src="/assets/canva-grow-oglasi.webp" alt="Canva Grow 2.0: AI koji ti sam radi i pušta oglase" loading="lazy"></div>
+        <a class="related-card" href="/blog/web-dizajn-pristupacnost-zakon">
+          <div class="thumb"><img src="/assets/web-dizajn-pristupacnost-zakon.webp" alt="Mora li tvoja web stranica biti pristupačna?" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge">Canva</div>
-            <h3>Canva Grow 2.0: AI koji ti sam radi i pušta oglase</h3>
-            <div class="rc-meta">19. srp 2026.&ensp;&ensp;4 min čitanja</div>
+            <div class="rc-badge">Web dizajn</div>
+            <h3>Mora li tvoja web stranica biti pristupačna?</h3>
+            <div class="rc-meta">6. ruj 2026.&ensp;&ensp;6 min čitanja</div>
           </div>
         </a>
-        <a class="related-card" href="/blog/seo-sto-je-geo-objasnjeno">
-          <div class="thumb"><img src="/assets/seo-sto-je-geo-objasnjeno.webp" alt="Što je GEO i zašto je važniji od klasičnog SEO-a u 2026." loading="lazy"></div>
+        <a class="related-card" href="/blog/web-dizajn-koliko-kosta-web-stranica">
+          <div class="thumb"><img src="/assets/web-dizajn-koliko-kosta-web-stranica.webp" alt="Koliko košta web stranica i o čemu cijena zapravo ovisi" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge">SEO</div>
-            <h3>Što je GEO i zašto je važniji od klasičnog SEO-a u 2026.</h3>
-            <div class="rc-meta">19. srp 2026.&ensp;&ensp;5 min čitanja</div>
+            <div class="rc-badge">Web dizajn</div>
+            <h3>Koliko košta web stranica i o čemu cijena zapravo ovisi</h3>
+            <div class="rc-meta">23. kol 2026.&ensp;&ensp;5 min čitanja</div>
           </div>
         </a>
       </div>
@@ -507,6 +507,7 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
   var grid = document.getElementById('related-grid');
   var section = document.querySelector('.related-section');
   if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
   var currentHref = section.getAttribute('data-current-href') || '';
   var pillEl = document.querySelector('.crumb-pill');
   var currentCategory = pillEl ? pillEl.textContent.trim() : '';

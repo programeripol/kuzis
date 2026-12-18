@@ -350,7 +350,32 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 <h2 style="margin:0">Nastavite čitati</h2>
 <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
 </div>
-<div class="related-grid" id="related-grid"></div>
+<div class="related-grid" id="related-grid">
+        <a class="related-card" href="/blog/canva-learn-grid-diferencirana-nastava">
+          <div class="thumb"><img src="/assets/canva-learn-grid-diferencirana-nastava.webp" alt="Canva Learn Grid: kako za 10 minuta napraviti tri razine iste lekcije" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Canva</div>
+            <h3>Canva Learn Grid: kako za 10 minuta napraviti tri razine iste lekcije</h3>
+            <div class="rc-meta">18. srp 2026.&ensp;&ensp;4 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/canva-za-tvrtke-profesionalno">
+          <div class="thumb"><img src="/assets/canva-za-tvrtke-profesionalno.webp" alt="Canva nije samo za amatere: kako je koriste tvrtke i agencije" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Canva</div>
+            <h3>Canva nije samo za amatere: kako je koriste tvrtke i agencije</h3>
+            <div class="rc-meta">8. srp 2026.&ensp;&ensp;4 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/canva-za-udruge-izvjestaji">
+          <div class="thumb"><img src="/assets/canva-za-udruge-izvjestaji.webp" alt="Kako u Canvi napraviti izvještaj ili prezentaciju koja uvjerava donatore" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge">Canva</div>
+            <h3>Kako u Canvi napraviti izvještaj ili prezentaciju koja uvjerava donatore</h3>
+            <div class="rc-meta">8. srp 2026.&ensp;&ensp;4 min čitanja</div>
+          </div>
+        </a>
+      </div>
 </div>
 </section>
 
@@ -496,6 +521,7 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
 var grid = document.getElementById('related-grid');
 var section = document.querySelector('.related-section');
 if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
 var currentHref = section.getAttribute('data-current-href') || '';
 var pillEl = document.querySelector('.crumb-pill');
 var currentCategory = pillEl ? pillEl.textContent.trim() : '';

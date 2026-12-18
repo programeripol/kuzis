@@ -330,28 +330,28 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
       </div>
       <div class="related-grid" id="related-grid">
-        <a class="related-card" href="/blog/seo-sto-je-aeo-objasnjeno">
-          <div class="thumb"><img src="/assets/seo-sto-je-aeo-objasnjeno.webp" alt="Što je AEO i kako pisati odgovore koje Google i ChatGPT odmah preuzmu" loading="lazy"></div>
+        <a class="related-card" href="/blog/seo-google-core-update-studeni-2026">
+          <div class="thumb"><img src="/assets/seo-google-core-update-studeni-2026.webp" alt="Google core update u studenom 2026: što raditi, a što ne" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge" data-cat="SEO">SEO</div>
-            <h3>Što je AEO i kako pisati odgovore koje Google i ChatGPT odmah preuzmu</h3>
-            <div class="rc-meta">23. srp 2026.&ensp;&ensp;4 min čitanja</div>
+            <div class="rc-badge">SEO</div>
+            <h3>Google core update u studenom 2026: što raditi, a što ne</h3>
+            <div class="rc-meta">29. stu 2026.&ensp;&ensp;6 min čitanja</div>
           </div>
         </a>
-        <a class="related-card" href="/blog/seo-sto-je-geo-objasnjeno">
-          <div class="thumb"><img src="/assets/seo-sto-je-geo-objasnjeno.webp" alt="Što je GEO i zašto je važniji od klasičnog SEO-a u 2026." loading="lazy"></div>
+        <a class="related-card" href="/blog/seo-lokalni-seo-objasnjeno">
+          <div class="thumb"><img src="/assets/seo-lokalni-seo-objasnjeno.webp" alt="Lokalni SEO: kako te pronađu ljudi iz tvog grada" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge" data-cat="SEO">SEO</div>
-            <h3>Što je GEO i zašto je važniji od klasičnog SEO-a u 2026.</h3>
-            <div class="rc-meta">19. srp 2026.&ensp;&ensp;5 min čitanja</div>
+            <div class="rc-badge">SEO</div>
+            <h3>Lokalni SEO: kako te pronađu ljudi iz tvog grada</h3>
+            <div class="rc-meta">31. srp 2026.&ensp;&ensp;4 min čitanja</div>
           </div>
         </a>
-        <a class="related-card" href="/blog/seo-osnove-sto-je-seo">
-          <div class="thumb"><img src="/assets/seo-osnove-sto-je-seo.webp" alt="Što je SEO i kako zapravo djeluje" loading="lazy"></div>
+        <a class="related-card" href="/blog/seo-iskljuci-stranicu-iz-google-ai-odgovora">
+          <div class="thumb"><img src="/assets/seo-iskljuci-stranicu-iz-google-ai-odgovora.webp" alt="Treba li isključiti stranicu iz Googleovih AI odgovora?" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge" data-cat="SEO">SEO</div>
-            <h3>Što je SEO i kako zapravo djeluje</h3>
-            <div class="rc-meta">18. srp 2026.&ensp;&ensp;5 min čitanja</div>
+            <div class="rc-badge">SEO</div>
+            <h3>Treba li isključiti stranicu iz Googleovih AI odgovora?</h3>
+            <div class="rc-meta">3. pro 2026.&ensp;&ensp;6 min čitanja</div>
           </div>
         </a>
       </div>
@@ -500,6 +500,7 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
   var grid = document.getElementById('related-grid');
   var section = document.querySelector('.related-section');
   if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
   var currentHref = section.getAttribute('data-current-href') || '';
   var pillEl = document.querySelector('.crumb-pill');
   var currentCategory = pillEl ? pillEl.textContent.trim() : '';

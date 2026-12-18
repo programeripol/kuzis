@@ -386,28 +386,28 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
       </div>
       <div class="related-grid" id="related-grid">
-        <a class="related-card" href="/blog/canva-grow-oglasi">
-          <div class="thumb"><img src="/assets/canva-grow-oglasi.webp" alt="Canva Grow 2.0: AI koji ti sam radi i pušta oglase" loading="lazy"></div>
+        <a class="related-card" href="/blog/canva-grafike-ai-trazilice">
+          <div class="thumb"><img src="/assets/canva-grafike-ai-trazilice.webp" alt="Grafike iz Canve koje AI tražilice mogu citirati" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge" data-cat="Canva">Canva</div>
-            <h3>Canva Grow 2.0: AI koji ti sam radi i pušta oglase</h3>
-            <div class="rc-meta">19. srp 2026.&ensp;&ensp;4 min čitanja</div>
+            <div class="rc-badge">Canva</div>
+            <h3>Grafike iz Canve koje AI tražilice mogu citirati</h3>
+            <div class="rc-meta">6. ruj 2026.&ensp;&ensp;5 min čitanja</div>
           </div>
         </a>
-        <a class="related-card" href="/blog/canva-learn-grid-diferencirana-nastava">
-          <div class="thumb"><img src="/assets/canva-learn-grid-diferencirana-nastava.webp" alt="Canva Learn Grid: kako za 10 minuta napraviti tri razine iste lekcije" loading="lazy"></div>
+        <a class="related-card" href="/blog/canva-video-suite-vodic">
+          <div class="thumb"><img src="/assets/canva-video-suite-vodic.webp" alt="Canva Video Suite: kako napraviti profesionalan video bez iskustva u montaži" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge" data-cat="Canva">Canva</div>
-            <h3>Canva Learn Grid: kako za 10 minuta napraviti tri razine iste lekcije</h3>
-            <div class="rc-meta">18. srp 2026.&ensp;&ensp;4 min čitanja</div>
+            <div class="rc-badge">Canva</div>
+            <h3>Canva Video Suite: kako napraviti profesionalan video bez iskustva u montaži</h3>
+            <div class="rc-meta">8. srp 2026.&ensp;&ensp;4 min čitanja</div>
           </div>
         </a>
-        <a class="related-card" href="/blog/canva-sheets-ai-tablice">
-          <div class="thumb"><img src="/assets/canva-sheets-ai-tablice.webp" alt="Canva Sheets AI: napravi proračunsku tablicu iz obične rečenice" loading="lazy"></div>
+        <a class="related-card" href="/blog/canva-za-tvrtke-profesionalno">
+          <div class="thumb"><img src="/assets/canva-za-tvrtke-profesionalno.webp" alt="Canva nije samo za amatere: kako je koriste tvrtke i agencije" loading="lazy"></div>
           <div class="rc-body">
-            <div class="rc-badge" data-cat="Canva">Canva</div>
-            <h3>Canva Sheets AI: napravi proračunsku tablicu iz obične rečenice</h3>
-            <div class="rc-meta">16. srp 2026.&ensp;&ensp;2 min čitanja</div>
+            <div class="rc-badge">Canva</div>
+            <h3>Canva nije samo za amatere: kako je koriste tvrtke i agencije</h3>
+            <div class="rc-meta">8. srp 2026.&ensp;&ensp;4 min čitanja</div>
           </div>
         </a>
       </div>
@@ -556,6 +556,7 @@ document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeU
   var grid = document.getElementById('related-grid');
   var section = document.querySelector('.related-section');
   if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
   var currentHref = section.getAttribute('data-current-href') || '';
   var pillEl = document.querySelector('.crumb-pill');
   var currentCategory = pillEl ? pillEl.textContent.trim() : '';
