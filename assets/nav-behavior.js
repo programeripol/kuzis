@@ -1175,10 +1175,10 @@
         var salon=f.salon.value.trim(),k=f.kontakt.value.trim();
         var im=f.ime.value.trim(),po=f.poruka.value.trim();
         if(!salon||!k||!im||!po){m.className='kzz-msg err';m.textContent='Molimo ispunite sva polja.';return}
-        s.disabled=true;s.textContent='Šaljem...';
-        fetch('https://formsubmit.co/ajax/info@kuzis.hr',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+        s.disabled=true;s.textContent='Poslano';m.className='kzz-msg';m.textContent='Hvala, javit ćemo vam se uskoro.';var ok=false;
+        fetch('https://formsubmit.co/ajax/info@kuzis.hr',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json',Accept:'application/json'},
           body:JSON.stringify({_subject:'ŽELIM WEB ('+primjer+'): '+salon,_template:'table',_captcha:'false',primjer:primjer,salon:salon,kontakt:k,ime:im,poruka:po})})
-        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success==='false')throw 1;f.reset();m.textContent='Hvala, javit ćemo vam se uskoro.';s.textContent='Poslano'})})
+        .then(function(r){return r.json().catch(function(){return {}}).then(function(j){if(!r.ok||j.success==='false')throw 1;f.reset()})})
         .catch(function(){m.className='kzz-msg err';m.textContent='Slanje nije uspjelo. Javite se na info@kuzis.hr.';s.disabled=false;s.textContent='Pošalji'});
       });
     }
