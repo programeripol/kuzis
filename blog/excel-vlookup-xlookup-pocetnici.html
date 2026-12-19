@@ -218,6 +218,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 <div class="layout-grid">
   <article class="post-body">
     <p class="lead">Imaš dvije tablice: u jednoj popis narudžbi sa šiframa proizvoda, a u drugoj cjenik. Svaki put kad stigne nova narudžba, šifru moraš ručno pronaći u cjeniku i prepisati cijenu. Formule VLOOKUP, HLOOKUP i XLOOKUP to rade umjesto tebe: upišeš šifru, a cijena se pojavi sama. U ovom vodiču objašnjavamo sve tri, korak po korak, na jednom jednostavnom primjeru.</p>
+    <p class="lead">Ukratko o znaku $: sa znakom $ (=VLOOKUP(A2,Cjenik!$A$2:$B$6,2,FALSE)) cjenik ostaje na mjestu kad formulu povučeš dolje, pa sve tri narudžbe dobiju točnu cijenu (12,9, 3,2 i 4,5). Bez znaka $ (=VLOOKUP(A2,Cjenik!A2:B6,2,FALSE)) raspon se pomiče redak po redak, pa treća narudžba umjesto cijene dobije grešku #N/A.</p>
       <div class="section-head">
         <span class="section-num">01</span>
         <h2 id="zasto-ti-treba">Što VLOOKUP, HLOOKUP i XLOOKUP rade i zašto ti trebaju</h2>
