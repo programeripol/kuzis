@@ -10,28 +10,28 @@
 <meta name="theme-color" content="#FFD048">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<title>VLOOKUP i XLOOKUP objašnjeno za početnike | Kužiš</title>
-<meta name="description" content="Kako pomoću VLOOKUP i XLOOKUP formule pronaći podatak u drugoj tablici automatski - objašnjeno korak po korak, s primjerom iz svakodnevnog posla.">
+<title>VLOOKUP, HLOOKUP i XLOOKUP objašnjeno za početnike | Kužiš</title>
+<meta name="description" content="Kako da se cijena sama pojavi uz šifru proizvoda: VLOOKUP, HLOOKUP i XLOOKUP objašnjeni korak po korak, na jednostavnom primjeru, uz usporedbu sve tri.">
 <link rel="canonical" href="https://kuzis.hr/blog/excel-vlookup-xlookup-pocetnici">
-<meta property="og:title" content="Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP i XLOOKUP za apsolutne početnike)">
-<meta property="og:description" content="Kako pomoću VLOOKUP i XLOOKUP formule pronaći podatak u drugoj tablici automatski - objašnjeno korak po korak, s primjerom iz svakodnevnog posla.">
+<meta property="og:title" content="Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP, HLOOKUP i XLOOKUP za apsolutne početnike)">
+<meta property="og:description" content="Kako da se cijena sama pojavi uz šifru proizvoda: VLOOKUP, HLOOKUP i XLOOKUP objašnjeni korak po korak, na jednostavnom primjeru, uz usporedbu sve tri.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kuzis.hr/assets/excel-vlookup-xlookup-pocetnici.webp">
-<meta property="og:image:alt" content="Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP i XLOOKUP za apsolutne početnike)">
+<meta property="og:image:alt" content="Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP, HLOOKUP i XLOOKUP za apsolutne početnike)">
 <meta property="og:image:width" content="1672">
 <meta property="og:image:height" content="941">
 <meta property="og:url" content="https://kuzis.hr/blog/excel-vlookup-xlookup-pocetnici">
 <meta property="og:site_name" content="Kužiš">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP i XLOOKUP za apsolutne početnike)">
-<meta name="twitter:description" content="Kako pomoću VLOOKUP i XLOOKUP formule pronaći podatak u drugoj tablici automatski - objašnjeno korak po korak, s primjerom iz svakodnevnog posla.">
+<meta name="twitter:title" content="Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP, HLOOKUP i XLOOKUP za apsolutne početnike)">
+<meta name="twitter:description" content="Kako da se cijena sama pojavi uz šifru proizvoda: VLOOKUP, HLOOKUP i XLOOKUP objašnjeni korak po korak, na jednostavnom primjeru, uz usporedbu sve tri.">
 <meta name="twitter:image" content="https://kuzis.hr/assets/excel-vlookup-xlookup-pocetnici.webp">
-<meta name="twitter:image:alt" content="Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP i XLOOKUP za apsolutne početnike)">
+<meta name="twitter:image:alt" content="Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP, HLOOKUP i XLOOKUP za apsolutne početnike)">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "image": {"@type": "ImageObject", "url": "https://kuzis.hr/assets/excel-vlookup-xlookup-pocetnici.webp", "width": 1600, "height": 900, "caption": "Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP i XLOOKUP za apsolutne početnike)"}, "headline": "Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP i XLOOKUP za apsolutne početnike)", "datePublished": "2026-07-24", "author": {"@type": "Person", "name": "Dora Šušković Stipanović", "jobTitle": "Specijalistica digitalnog marketinga"}, "publisher": {"@type": "Organization", "name": "Kužiš"}}
+{"@context": "https://schema.org", "@type": "Article", "image": {"@type": "ImageObject", "url": "https://kuzis.hr/assets/excel-vlookup-xlookup-pocetnici.webp", "width": 1600, "height": 900, "caption": "Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP, HLOOKUP i XLOOKUP za apsolutne početnike)"}, "headline": "Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP, HLOOKUP i XLOOKUP za apsolutne početnike)", "datePublished": "2026-07-24", "dateModified": "2026-12-19", "author": {"@type": "Person", "name": "Dora Šušković Stipanović", "jobTitle": "Specijalistica digitalnog marketinga"}, "publisher": {"@type": "Organization", "name": "Kužiš"}}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Koja je razlika između VLOOKUP i XLOOKUP formule?", "acceptedAnswer": {"@type": "Answer", "text": "VLOOKUP traži samo prema desno od stupca sa šifrom i rezultat određuje brojem stupca, dok XLOOKUP direktno navodi raspon za pretragu i raspon za rezultat te može tražiti i lijevo i desno. XLOOKUP je noviji i manje podložan grešci, ali nije dostupan u starijim, jednokratno kupljenim verzijama Excela."}}, {"@type": "Question", "name": "Zašto mi VLOOKUP vraća grešku #N/A?", "acceptedAnswer": {"@type": "Answer", "text": "Najčešće zato što tražena vrijednost stvarno ne postoji u prvom stupcu odabranog raspona, ili postoji razlika u zapisu (razmak, veliko/malo slovo, broj zapisan kao tekst umjesto broja)."}}, {"@type": "Question", "name": "Mogu li koristiti VLOOKUP između dva različita lista (sheeta)?", "acceptedAnswer": {"@type": "Answer", "text": "Da - to je i najčešća upotreba. U formulu samo dodaš naziv lista i uskličnik ispred raspona, na primjer Cjenik!A2:B20, kako je pokazano u primjeru gore."}}, {"@type": "Question", "name": "Treba li mi VLOOKUP ili mi je dovoljan SUM/COUNTIF?", "acceptedAnswer": {"@type": "Answer", "text": "Ovisi što radiš: SUM i COUNTIF zbrajaju ili broje, dok VLOOKUP i XLOOKUP dohvaćaju konkretan podatak (npr. cijenu, ime, status) iz druge tablice na temelju zajedničkog podatka poput šifre ili OIB-a."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Koja je razlika između VLOOKUP, HLOOKUP i XLOOKUP formule?", "acceptedAnswer": {"@type": "Answer", "text": "VLOOKUP traži šifru u prvom stupcu tablice i vraća podatak iz stupca desno od nje. HLOOKUP radi isto, ali po retku: traži šifru u prvom retku i vraća podatak iz retka ispod nje. XLOOKUP je najnoviji i radi u oba smjera, a rezultat označiš rasponom umjesto brojem stupca ili retka, pa je manje podložan greškama. Dostupan je u Excelu 2021 i novijem, u Excelu 365 i u Google Sheetsu."}}, {"@type": "Question", "name": "Zašto mi VLOOKUP vraća grešku #N/A?", "acceptedAnswer": {"@type": "Answer", "text": "Greška #N/A znači da formula nije pronašla šifru koju tražiš. Najčešće te šifre nema u prvom stupcu raspona ili je zapisana malo drukčije: s dodatnim razmakom, drugim slovom ili kao broj koji je zapisan kao tekst."}}, {"@type": "Question", "name": "Mogu li koristiti VLOOKUP između dva različita lista (sheeta)?", "acceptedAnswer": {"@type": "Answer", "text": "Da, to je česta upotreba i upravo to radimo u ovom vodiču. Ispred raspona upišeš naziv lista i uskličnik, na primjer =VLOOKUP(A2;Cjenik!A2:B6;2;NETOČNO). Ako su obje tablice na istom listu, naziv lista izostaviš: =VLOOKUP(A2;D2:E6;2;NETOČNO)."}}, {"@type": "Question", "name": "Treba li mi VLOOKUP ili mi je dovoljan SUM/COUNTIF?", "acceptedAnswer": {"@type": "Answer", "text": "Ovisi što radiš: SUM i COUNTIF zbrajaju ili broje, dok VLOOKUP, HLOOKUP i XLOOKUP dohvaćaju konkretan podatak (npr. cijenu, ime, status) iz druge tablice na temelju zajedničkog podatka poput šifre ili OIB-a."}}, {"@type": "Question", "name": "Postoji li HLOOKUP i kada se koristi?", "acceptedAnswer": {"@type": "Answer", "text": "Da, HLOOKUP postoji i u Excelu i u Google Sheetsu. To je vodoravni parnjak VLOOKUP-a: traži vrijednost u prvom retku tablice i vraća podatak iz retka ispod nje, a koristi se kad su šifre ili mjeseci poslagani s lijeva na desno. Formula izgleda ovako: =HLOOKUP(A2;Cjenik!A1:F2;2;NETOČNO)."}}, {"@type": "Question", "name": "Koju formulu odabrati: VLOOKUP, HLOOKUP ili XLOOKUP?", "acceptedAnswer": {"@type": "Answer", "text": "Ako su podaci u stupcima, koristi VLOOKUP ili XLOOKUP, a ako su u retcima, HLOOKUP ili XLOOKUP. Ako imaš Excel 2021 ili noviji, Excel 365 ili Google Sheets, XLOOKUP radi u oba smjera pa ti druge dvije formule gotovo nikad ne trebaju."}}]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://kuzis.hr/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kuzis.hr/blog"}, {"@type": "ListItem", "position": 3, "name": "Excel i Google Sheets"}]}
@@ -205,77 +205,117 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 </nav>
 
 <header class="article-header">
-  <h1>Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP i XLOOKUP za apsolutne početnike)</h1>
+  <h1>Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP, HLOOKUP i XLOOKUP za apsolutne početnike)</h1>
   <div class="article-meta">
     <time datetime="2026-07-24">24. srp 2026.</time>
-    <span>3 min čitanja</span><span>Dora Šušković Stipanović</span></div>
+    <span>6 min čitanja</span><span>Dora Šušković Stipanović</span></div>
 </header>
 
 <div class="hero-wrap">
-    <div class="hero-frame"><img src="/assets/excel-vlookup-xlookup-pocetnici.webp" alt="Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP i XLOOKUP za apsolutne početnike)" width="1600" height="900" fetchpriority="high"></div>
+    <div class="hero-frame"><img src="/assets/excel-vlookup-xlookup-pocetnici.webp" alt="Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP, HLOOKUP i XLOOKUP za apsolutne početnike)" width="1600" height="900" fetchpriority="high"></div>
 </div>
 
 <div class="layout-grid">
   <article class="post-body">
-    <p class="lead">VLOOKUP i XLOOKUP su formule koje umjesto tebe pretražuju veliku tablicu i vrate točan podatak koji tražiš - na primjer, upišeš šifru proizvoda i formula sama pronađe njegovu cijenu, umjesto da je tražiš ručno skrolajući kroz stotine redaka. U ovom vodiču prolazimo oboje, korak po korak, uz konkretan primjer s popisom proizvoda.</p>
+    <p class="lead">Imaš dvije tablice: u jednoj popis narudžbi sa šiframa proizvoda, a u drugoj cjenik. Svaki put kad stigne nova narudžba, šifru moraš ručno pronaći u cjeniku i prepisati cijenu. Formule VLOOKUP, HLOOKUP i XLOOKUP to rade umjesto tebe: upišeš šifru, a cijena se pojavi sama. U ovom vodiču objašnjavamo sve tri, korak po korak, na jednom jednostavnom primjeru.</p>
       <div class="section-head">
         <span class="section-num">01</span>
-        <h2 id="zasto-ti-treba">Zašto ti ove formule trebaju (i kad ih koristiš)</h2>
+        <h2 id="zasto-ti-treba">Što VLOOKUP, HLOOKUP i XLOOKUP rade i zašto ti trebaju</h2>
       </div>
-      <p>Zamisli da vodiš dvije tablice: jednu s narudžbama kupaca (samo šifra proizvoda i količina), i drugu sa svim proizvodima i njihovim cijenama. Bez formule, za svaku narudžbu moraš ručno otvoriti drugu tablicu, pronaći šifru i prepisati cijenu - sporo je i lako se pogriješi.</p>
-<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-vlookup-korak-1.gif" alt="Animirani prikaz: VLOOKUP traži šifru i vraća cijenu" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">VLOOKUP traži šifru i vraća cijenu</figcaption></figure>
-      <p>VLOOKUP (i noviji XLOOKUP) rade to umjesto tebe: kažeš formuli \u201cuzmi ovu šifru, potraži je u toj tablici, i vrati mi cijenu koja stoji pored nje\u201d - i to se automatski ponovi za svaki redak kad formulu prekopiraš dolje.</p>
-      <p>Ime VLOOKUP dolazi od \u201cvertical lookup\u201d, dakle pretraga koja ide okomito, po stupcu - to je i njeno glavno ograničenje, koje XLOOKUP rješava, o čemu više u nastavku.</p>
+      <p>Zamisli telefonski imenik. Znaš ime, a trebaš broj: pronađeš ime i pogledaš što stoji pored njega. Ove formule rade točno to, samo u tablici i za djelić sekunde, čak i kad tablica ima tisuće redaka.</p>
+      <p>Na našem primjeru imaš dva lista u istoj Excel datoteci. List je kartica na dnu prozora, a jedna datoteka može imati više listova. List „Narudžbe“ ima samo šifru proizvoda (oznaka poput B07), a list „Cjenik“ ima sve šifre i njihove cijene. Bez formule moraš za svaku narudžbu otvoriti cjenik, pronaći šifru i prepisati cijenu. To je sporo i lako je pogriješiti.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-lookup-listovi-korak-1.gif" alt="Animirani prikaz: formula pronalazi šifru na listu Cjenik i vraća cijenu na list Narudžbe" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Formula pronađe šifru na listu Cjenik i vrati cijenu koja stoji pored nje</figcaption></figure>
+      <p>Formuli moraš reći samo tri stvari: što tražiš (šifru iz narudžbe), gdje to tražiš (u cjeniku) i što da vrati (cijenu). Sve ostalo napravi sama. Kad formulu povučeš prema dolje, isto se ponovi za svaku narudžbu.</p>
+      <p>Imena formula kriju smjer pretrage. V je od „vertical“, što znači okomito: šifre u cjeniku poslagane su jedna ispod druge, pa formula gleda dolje po stupcu. H je od „horizontal“, što znači vodoravno: šifre su jedna pored druge, pa formula gleda udesno po retku. XLOOKUP je najnoviji i radi u oba smjera. Svaku prolazimo redom, na istom primjeru.</p>
+      <p>Tablice ne moraju biti na dva lista: mogu biti i na istom listu. Formuli je važan samo raspon koji joj zadaš, a ne gdje se nalazi. U ovom vodiču koristimo dva lista jer je to čest slučaj u svakodnevnom radu.</p>
       <div class="section-head">
         <span class="section-num">02</span>
-        <h2 id="vlookup-korak-po-korak">VLOOKUP korak po korak, na konkretnom primjeru</h2>
+        <h2 id="vlookup-korak-po-korak">Kako napisati VLOOKUP, korak po korak</h2>
       </div>
-      <p>Recimo da u listu \u201cCjenik\u201d imaš stupac A sa šiframa proizvoda (A2:A20) i stupac B s cijenama (B2:B20). U drugom listu, \u201cNarudžbe\u201d, u stupcu A imaš šifre koje su naručene, a u stupac B želiš automatski dobiti cijenu.</p>
-<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-vlookup-korak-2.gif" alt="Animirani prikaz: upisivanje prve VLOOKUP formule u ćeliju B2" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Prva VLOOKUP formula u B2</figcaption></figure>
-      <p>U ćeliju B2 lista \u201cNarudžbe\u201d upišeš: =VLOOKUP(A2;Cjenik!A2:B20;2;NETOČNO</p>
+      <p>Na listu „Narudžbe“ su u stupcu A naručene šifre (B07, C33, A12), a u stupcu B želiš da se sama pojavi cijena. Na listu „Cjenik“ su šifre u stupcu A, a cijene u stupcu B, od retka 2 do retka 6.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-lookup-listovi-korak-2.gif" alt="Animirani prikaz: upisivanje prve VLOOKUP formule u ćeliju B2" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Prva VLOOKUP formula u ćeliji B2</figcaption></figure>
+      <p>Na listu „Narudžbe“ klikni u ćeliju B2, upiši formulu =VLOOKUP(A2;Cjenik!A2:B6;2;NETOČNO) i pritisni Enter. U B2 se pojavi 12,9, a to je cijena šifre B07. Formula ima četiri dijela, a odvajaš ih točkom-zarezom:</p>
       <ul>
-        <li>A2 - šifra koju tražiš (iz trenutnog lista)</li>
-        <li>Cjenik!A2:B20 - raspon u kojem se traži, uvijek počevši od stupca gdje je šifra</li>
-        <li>2 - redni broj stupca s rezultatom unutar tog raspona (stupac B je drugi po redu, pa ide 2)</li>
-        <li>NETOČNO (ili FALSE na engleskom sučelju) - tražiš točno podudaranje, ne približno</li>
+        <li>A2 - šifra koju tražiš, ona iz narudžbe</li>
+        <li>Cjenik!A2:B6 - gdje tražiš, dakle cijeli cjenik: ime lista, uskličnik i raspon. Šifre moraju biti u prvom stupcu tog raspona (ovdje je to stupac A)</li>
+        <li>2 - iz kojeg stupca raspona formula vraća rezultat. Stupac A je prvi, stupac B s cijenama je drugi, pa upisuješ 2</li>
+        <li>NETOČNO (na engleskom sučelju FALSE) - tražiš baš tu šifru, a ne sličnu</li>
       </ul>
-<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-vlookup-korak-3.gif" alt="Animirani prikaz: objašnjenje argumenata VLOOKUP formule" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Što znači svaki dio formule</figcaption></figure>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-lookup-listovi-korak-3.gif" alt="Animirani prikaz: objašnjenje dijelova VLOOKUP formule" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Što znači svaki dio formule</figcaption></figure>
+      <p>Kad je B2 gotova, uhvati mali kvadratić u donjem desnom kutu ćelije i povuci ga prema dolje. Formula se prekopira na ostale narudžbe. Da bi pritom radila ispravno, cjenik treba zaključati znakom $, što objašnjava zadnji odjeljak.</p>
       <div class="tip-box">
         <span class="tip-label"><img src="/assets/cesta greska.png" alt="Upozorenje" width="40" height="40" loading="lazy">Čest problem početnika</span>
-        <p>Najčešća greška je kad zaboraviš zadnji argument (NETOČNO/FALSE) ili staviš TOČNO/TRUE umjesto njega. Bez njega Excel ponekad vrati najbliži sličan rezultat umjesto točnog - za šifre proizvoda, cijene ili OIB-ove to gotovo uvijek želiš izbjeći, pa taj argument nikad ne izostavljaj.</p>
+        <p>Najčešća greška je izostaviti zadnji dio (NETOČNO) ili umjesto njega upisati TOČNO. Tada Excel ne traži točno tu šifru nego najbližu sličnu, pa može vratiti krivu cijenu, a da to ne primijetiš. Kod šifri, cijena ili OIB-ova uvijek upiši NETOČNO.</p>
       </div>
       <div class="section-head">
         <span class="section-num">03</span>
-        <h2 id="xlookup-razlika">XLOOKUP: novija i jednostavnija verzija</h2>
+        <h2 id="xlookup-razlika">XLOOKUP: ista pretraga, ali jednostavnije</h2>
       </div>
-      <p>XLOOKUP je noviji nasljednik VLOOKUP-a, dostupan u Excelu 365 i Google Sheetsu (ali ne u starijim verzijama Excela s licencom kupljenom jednokratno). Ista pretraga izgleda ovako: =XLOOKUP(A2;Cjenik!A2:A20;Cjenik!B2:B20)</p>
-<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-vlookup-korak-4.gif" alt="Animirani prikaz: XLOOKUP bez brojanja stupaca" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">XLOOKUP: bez brojanja stupaca</figcaption></figure>
-      <p>Razlika je u tome što VLOOKUP uvijek traži prema desno od stupca sa šifrom i broji stupce ("2", "3"...), dok XLOOKUP direktno kažeš koji je raspon za pretragu, a koji za rezultat - pa čak može tražiti i lijevo od šifre, što VLOOKUP uopće ne zna napraviti.</p>
-      <div class="pull-quote"><p>&quot;Ako imaš pristup XLOOKUP-u, koristi njega - manje je podložan grešci jer se ne oslanja na brojanje stupaca koje se lako pomakne kad naknadno dodaš novi stupac u tablicu.&quot;</p></div>
+      <p>XLOOKUP je noviji nasljednik VLOOKUP-a. Isti primjer s njim izgleda ovako: =XLOOKUP(A2;Cjenik!A2:A6;Cjenik!B2:B6)</p>
+      <p>Čita se gotovo kao rečenica: traži A2 u stupcu sa šiframa (Cjenik!A2:A6) i vrati odgovarajuću vrijednost iz stupca s cijenama (Cjenik!B2:B6). Ne moraš brojati stupce, a zadnji dio NETOČNO ne treba jer XLOOKUP sam traži točno podudaranje.</p>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-lookup-listovi-korak-4.gif" alt="Animirani prikaz: XLOOKUP bez brojanja stupaca" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">XLOOKUP: bez brojanja stupaca</figcaption></figure>
+      <p>Ima dvije velike prednosti pred VLOOKUP-om. Prvo, ne ovisi o broju stupca, pa formula i dalje radi kad kasnije u tablicu dodaš novi stupac. Drugo, može tražiti i ulijevo: ako je cijena u stupcu lijevo od šifre, VLOOKUP to ne zna, a XLOOKUP zna. Radi i vodoravno, pa zamjenjuje i HLOOKUP iz sljedećeg odjeljka.</p>
+      <p>XLOOKUP je dostupan u Excelu 2021 i novijem, u Excelu 365 i u Google Sheetsu, a nema ga u Excelu 2019 i starijem. Ako ga imaš, koristi njega.</p>
       <div class="section-head">
         <span class="section-num">04</span>
-        <h2 id="excel-vs-sheets-i-greske">Excel i Google Sheets - razlike i najčešće greške</h2>
+        <h2 id="hlookup-vodoravna-pretraga">HLOOKUP: što napraviti kad je cjenik poslagan vodoravno</h2>
       </div>
-      <p>Obje formule postoje i u Excelu i u Google Sheetsu, s identičnom logikom. Jedina razlika je razdjelnik unutar formule - hrvatske regionalne postavke koriste točku-zarez (;), dok engleske koriste zarez (,).</p>
-      <p>Najčešća greška kod VLOOKUP-a nije u samoj formuli nego u rasponu: ako šifra koju tražiš nije u prvom stupcu odabranog raspona, formula neće raditi - VLOOKUP uvijek gleda prvi stupac raspona kao onaj po kojem se traži.</p>
-      <p>Druga česta greška je zaboravljeno \u201czamrzavanje\u201d raspona (dodavanjem znaka $) kad formulu kopiraš niz cijeli stupac - raspon za pretragu treba ostati isti za svaki redak, pa je pravilnije pisati Cjenik!$A$2:$B$20.</p>
+      <p>Ponekad je cjenik okrenut: šifre idu s lijeva na desno u jednom retku, a cijene su ispod njih. Takve su tablice česte kad su u gornjem retku mjeseci ili imena. Tada koristiš HLOOKUP, koji radi isto kao VLOOKUP, samo gleda po retku umjesto po stupcu.</p>
+      <p>Zamisli da je list „Cjenik“ ovako okrenut: šifre su u retku 1 (od B1 do F1), a cijene u retku 2. Na listu „Narudžbe“ u ćeliju B2 upišeš: =HLOOKUP(A2;Cjenik!A1:F2;2;NETOČNO)</p>
+      <ul>
+        <li>A2 - šifra koju tražiš</li>
+        <li>Cjenik!A1:F2 - gdje tražiš, dakle dva retka cjenika. Šifre moraju biti u gornjem retku tog raspona (ovdje je to redak 1)</li>
+        <li>2 - iz kojeg retka raspona formula vraća rezultat. Redak 1 je prvi, redak 2 s cijenama je drugi, pa upisuješ 2</li>
+        <li>NETOČNO - tražiš baš tu šifru, kao i kod VLOOKUP-a</li>
+      </ul>
+<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-lookup-listovi-korak-5.gif" alt="Animirani prikaz: HLOOKUP traži šifru u gornjem retku i vraća cijenu iz retka ispod" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">HLOOKUP: šifre su u retku, a cijene ispod njih</figcaption></figure>
+      <p>HLOOKUP ima isto ograničenje kao VLOOKUP, samo okrenuto: traži u gornjem retku raspona i vraća podatak samo iz redaka ispod njega. Ako su cijene iznad šifri, formula ne radi. Tada, ili kad ne želiš brojati retke, upotrijebi XLOOKUP, koji se isto može okrenuti vodoravno: =XLOOKUP(A2;Cjenik!B1:F1;Cjenik!B2:F2)</p>
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2 id="koju-formulu-odabrati">Koju od tri formule odabrati</h2>
+      </div>
+      <p>Odabir ovisi o tome kako je poslagan tvoj cjenik i koju verziju programa imaš. Ako su šifre jedna ispod druge, koristi VLOOKUP ili XLOOKUP. Ako su jedna pored druge, koristi HLOOKUP ili XLOOKUP. Ako imaš XLOOKUP, on pokriva oba slučaja pa ti druge dvije formule ne trebaju.</p>
+      <div style="overflow-x:auto;margin:22px 0"><table style="width:100%;border-collapse:collapse;font:400 14.5px/1.5 Inter,sans-serif;color:#171412;border:2px solid #171412">
+        <thead><tr style="background:#9FC58C"><th style="text-align:left;padding:10px 12px;border:1.5px solid #171412;font-weight:700"></th><th style="text-align:left;padding:10px 12px;border:1.5px solid #171412;font-weight:700">VLOOKUP</th><th style="text-align:left;padding:10px 12px;border:1.5px solid #171412;font-weight:700">HLOOKUP</th><th style="text-align:left;padding:10px 12px;border:1.5px solid #171412;font-weight:700">XLOOKUP</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:10px 12px;border:1.5px solid #171412;font-weight:700">Kamo gleda</td><td style="padding:10px 12px;border:1.5px solid #171412">dolje, po stupcu</td><td style="padding:10px 12px;border:1.5px solid #171412">udesno, po retku</td><td style="padding:10px 12px;border:1.5px solid #171412">u oba smjera</td></tr>
+          <tr><td style="padding:10px 12px;border:1.5px solid #171412;font-weight:700">Kad ga koristiš</td><td style="padding:10px 12px;border:1.5px solid #171412">šifre su jedna ispod druge</td><td style="padding:10px 12px;border:1.5px solid #171412">šifre su jedna pored druge</td><td style="padding:10px 12px;border:1.5px solid #171412">šifre su bilo kako</td></tr>
+          <tr><td style="padding:10px 12px;border:1.5px solid #171412;font-weight:700">Kako odabireš rezultat</td><td style="padding:10px 12px;border:1.5px solid #171412">brojem stupca</td><td style="padding:10px 12px;border:1.5px solid #171412">brojem retka</td><td style="padding:10px 12px;border:1.5px solid #171412">označiš stupac ili redak s rezultatima</td></tr>
+          <tr><td style="padding:10px 12px;border:1.5px solid #171412;font-weight:700">Gdje radi</td><td style="padding:10px 12px;border:1.5px solid #171412">svi Excel i Google Sheets</td><td style="padding:10px 12px;border:1.5px solid #171412">svi Excel i Google Sheets</td><td style="padding:10px 12px;border:1.5px solid #171412">Excel 2021 i noviji, Excel 365, Google Sheets</td></tr>
+        </tbody></table></div>
+      <div class="section-head">
+        <span class="section-num">06</span>
+        <h2 id="excel-vs-sheets-i-greske">Razlike između Excela i Google Sheetsa i najčešće greške</h2>
+      </div>
+      <p>Sve tri formule postoje i u Excelu i u Google Sheetsu i rade na isti način. Jedina razlika je znak kojim odvajaš dijelove formule: hrvatske postavke koriste točku-zarez (;), a engleske zarez (,). Ako formula ne prolazi, probaj zamijeniti taj znak.</p>
+      <p>Prva česta greška je da šifre nisu u prvom stupcu raspona. VLOOKUP uvijek traži u prvom stupcu raspona koji odabereš. Kad bi raspon u našem primjeru počinjao stupcem B (s cijenama) umjesto stupcem A (sa šiframa), formula ne bi pronašla ništa.</p>
+      <p>Druga česta greška nastaje kad formulu povučeš prema dolje. Excel tada pomiče i raspon cjenika: u ćeliji B3 formula postane =VLOOKUP(A3;Cjenik!A3:B7;2;NETOČNO), pa cjenik počinje redak niže i zadnje šifre se ne pronađu. Znak $ drži raspon na mjestu: =VLOOKUP(A2;Cjenik!$A$2:$B$6;2;NETOČNO). Znak $ ne moraš tipkati: u formuli označi raspon A2:B6 i pritisni tipku F4 (na Windowsu).</p>
+      <p>Ako formula umjesto cijene prikaže #N/A, to znači da šifru nije pronašla. Provjeri postoji li u cjeniku i je li zapisana isto, bez dodatnog razmaka.</p>
       <div class="faq-block" id="faq">
         <h2>Najčešća pitanja</h2>
         <details class="faq-item">
-          <summary><span class="faq-q">Koja je razlika između VLOOKUP i XLOOKUP formule?</span></summary>
-          <p>VLOOKUP traži samo prema desno od stupca sa šifrom i rezultat određuje brojem stupca, dok XLOOKUP direktno navodi raspon za pretragu i raspon za rezultat te može tražiti i lijevo i desno. XLOOKUP je noviji i manje podložan grešci, ali nije dostupan u starijim, jednokratno kupljenim verzijama Excela.</p>
+          <summary><span class="faq-q">Koja je razlika između VLOOKUP, HLOOKUP i XLOOKUP formule?</span></summary>
+          <p>VLOOKUP traži šifru u prvom stupcu tablice i vraća podatak iz stupca desno od nje. HLOOKUP radi isto, ali po retku: traži šifru u prvom retku i vraća podatak iz retka ispod nje. XLOOKUP je najnoviji i radi u oba smjera, a rezultat označiš rasponom umjesto brojem stupca ili retka, pa je manje podložan greškama. Dostupan je u Excelu 2021 i novijem, u Excelu 365 i u Google Sheetsu.</p>
         </details>
         <details class="faq-item">
           <summary><span class="faq-q">Zašto mi VLOOKUP vraća grešku #N/A?</span></summary>
-          <p>Najčešće zato što tražena vrijednost stvarno ne postoji u prvom stupcu odabranog raspona, ili postoji razlika u zapisu (razmak, veliko/malo slovo, broj zapisan kao tekst umjesto broja).</p>
+          <p>Greška #N/A znači da formula nije pronašla šifru koju tražiš. Najčešće te šifre nema u prvom stupcu raspona ili je zapisana malo drukčije: s dodatnim razmakom, drugim slovom ili kao broj koji je zapisan kao tekst.</p>
         </details>
         <details class="faq-item">
           <summary><span class="faq-q">Mogu li koristiti VLOOKUP između dva različita lista (sheeta)?</span></summary>
-          <p>Da - to je i najčešća upotreba. U formulu samo dodaš naziv lista i uskličnik ispred raspona, na primjer Cjenik!A2:B20, kako je pokazano u primjeru gore.</p>
+          <p>Da, to je česta upotreba i upravo to radimo u ovom vodiču. Ispred raspona upišeš naziv lista i uskličnik, na primjer =VLOOKUP(A2;Cjenik!A2:B6;2;NETOČNO). Ako su obje tablice na istom listu, naziv lista izostaviš: =VLOOKUP(A2;D2:E6;2;NETOČNO).</p>
         </details>
         <details class="faq-item">
           <summary><span class="faq-q">Treba li mi VLOOKUP ili mi je dovoljan SUM/COUNTIF?</span></summary>
-          <p>Ovisi što radiš: SUM i COUNTIF zbrajaju ili broje, dok VLOOKUP i XLOOKUP dohvaćaju konkretan podatak (npr. cijenu, ime, status) iz druge tablice na temelju zajedničkog podatka poput šifre ili OIB-a.</p>
+          <p>Ovisi što radiš: SUM i COUNTIF zbrajaju ili broje, dok VLOOKUP, HLOOKUP i XLOOKUP dohvaćaju konkretan podatak (npr. cijenu, ime, status) iz druge tablice na temelju zajedničkog podatka poput šifre ili OIB-a.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q">Postoji li HLOOKUP i kada se koristi?</span></summary>
+          <p>Da, HLOOKUP postoji i u Excelu i u Google Sheetsu. To je vodoravni parnjak VLOOKUP-a: traži vrijednost u prvom retku tablice i vraća podatak iz retka ispod nje, a koristi se kad su šifre ili mjeseci poslagani s lijeva na desno. Formula izgleda ovako: =HLOOKUP(A2;Cjenik!A1:F2;2;NETOČNO).</p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q">Koju formulu odabrati: VLOOKUP, HLOOKUP ili XLOOKUP?</span></summary>
+          <p>Ako su podaci u stupcima, koristi VLOOKUP ili XLOOKUP, a ako su u retcima, HLOOKUP ili XLOOKUP. Ako imaš Excel 2021 ili noviji, Excel 365 ili Google Sheets, XLOOKUP radi u oba smjera pa ti druge dvije formule gotovo nikad ne trebaju.</p>
         </details>
       </div>
       <div style="margin:36px 0 0;padding:20px 22px;border:1px solid rgba(23,18,15,.1);border-radius:14px;display:flex;gap:16px;align-items:flex-start">
@@ -317,10 +357,12 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
       <div class="toc-box">
         <div class="toc-label">Sadržaj</div>
         <nav aria-label="Sadržaj članka">
-          <a href="#zasto-ti-treba" data-toc-target="zasto-ti-treba">Zašto ti ove formule trebaju (i kad ih koristiš)</a>
-          <a href="#vlookup-korak-po-korak" data-toc-target="vlookup-korak-po-korak">VLOOKUP korak po korak, na konkretnom primjeru</a>
-          <a href="#xlookup-razlika" data-toc-target="xlookup-razlika">XLOOKUP: novija i jednostavnija verzija</a>
-          <a href="#excel-vs-sheets-i-greske" data-toc-target="excel-vs-sheets-i-greske">Excel i Google Sheets - razlike i najčešće greške</a>
+          <a href="#zasto-ti-treba" data-toc-target="zasto-ti-treba">Što VLOOKUP, HLOOKUP i XLOOKUP rade i zašto ti trebaju</a>
+          <a href="#vlookup-korak-po-korak" data-toc-target="vlookup-korak-po-korak">Kako napisati VLOOKUP, korak po korak</a>
+          <a href="#xlookup-razlika" data-toc-target="xlookup-razlika">XLOOKUP: ista pretraga, ali jednostavnije</a>
+          <a href="#hlookup-vodoravna-pretraga" data-toc-target="hlookup-vodoravna-pretraga">HLOOKUP: što napraviti kad je cjenik poslagan vodoravno</a>
+          <a href="#koju-formulu-odabrati" data-toc-target="koju-formulu-odabrati">Koju od tri formule odabrati</a>
+          <a href="#excel-vs-sheets-i-greske" data-toc-target="excel-vs-sheets-i-greske">Razlike između Excela i Google Sheetsa i najčešće greške</a>
           <a href="#faq" data-toc-target="faq">Najčešća pitanja</a>
 </nav>
       </div>
