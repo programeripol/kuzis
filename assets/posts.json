@@ -381,23 +381,23 @@
   },
   {
     "href": "/blog/claude-kako-postaviti-pitanje",
-    "title": "Kako postaviti pitanje da dobiješ točno ono što trebaš",
+    "title": "Kako pisati prompt za Claude: 5 pravila s primjerima na hrvatskom",
     "category": "Claude",
     "date": "28. srp 2026.",
     "iso": "2026-07-28",
-    "readingTime": 4,
+    "readingTime": 6,
     "img": "/assets/claude-kako-postaviti-pitanje.webp",
-    "excerpt": "Kako napisati dobar prompt za Claude: budi konkretna, daj kontekst i odredi ton. Primjeri lošeg i dobrog pitanja."
+    "excerpt": "Pet dijelova dobrog prompta, predložak za kopiranje i primjeri lošeg i dobrog prompta na hrvatskom."
   },
   {
     "href": "/blog/claude-pisi-emailove-kupcima",
-    "title": "Piši emailove i poruke kupcima brže uz Claude",
+    "title": "Emailovi kupcima uz Claude: 6 predložaka koje možeš kopirati",
     "category": "Claude",
     "date": "28. srp 2026.",
     "iso": "2026-07-28",
-    "readingTime": 4,
+    "readingTime": 7,
     "img": "/assets/claude-pisi-emailove-kupcima.webp",
-    "excerpt": "Gotovi predlošci za Claude: potvrda narudžbe, isprika za kašnjenje i podsjetnik na plaćanje."
+    "excerpt": "Šest gotovih prompta za Claude: potvrda narudžbe, isprika zbog kašnjenja, podsjetnik na plaćanje, odgovor na prigovor, upit za ponudu i zamolba za recenziju."
   },
   {
     "href": "/blog/claude-organiziraj-svoj-dan",
@@ -451,13 +451,13 @@
   },
   {
     "href": "/blog/claude-sto-je-claude-ustedi-vrijeme",
-    "title": "Što je Claude i kako ti štedi vrijeme svaki dan",
+    "title": "Što je Claude AI i kako ga početi koristiti na hrvatskom",
     "category": "Claude",
     "date": "27. srp 2026.",
     "iso": "2026-07-27",
-    "readingTime": 3,
+    "readingTime": 7,
     "img": "/assets/claude-sto-je-claude-ustedi-vrijeme.webp",
-    "excerpt": "Claude je AI chat koji ti piše emailove, sažima tekst i pomaže u organizaciji za par sekundi. Pročitaj kako napisati prvu poruku i odmah dobiti gotov rezultat."
+    "excerpt": "Što je Claude AI, tko ga je napravio, za što ga koristiti, koliko košta i što se događa s podacima. Vodič za početnike na hrvatskom."
   },
   {
     "href": "/blog/canva-brand-intelligence",
