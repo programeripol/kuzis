@@ -521,13 +521,13 @@
   },
   {
     "href": "/blog/excel-vlookup-xlookup-pocetnici",
-    "title": "Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP i XLOOKUP za apsolutne početnike)",
+    "title": "Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP, HLOOKUP i XLOOKUP za apsolutne početnike)",
     "category": "Excel i Google Sheets",
     "date": "24. srp 2026.",
     "iso": "2026-07-24",
-    "readingTime": 3,
+    "readingTime": 6,
     "img": "/assets/excel-vlookup-xlookup-pocetnici.webp",
-    "excerpt": "Kako pomoću VLOOKUP i XLOOKUP formule pronaći podatak u drugoj tablici automatski - objašnjeno korak po korak, s primjerom iz svakodnevnog posla."
+    "excerpt": "Kako da se cijena sama pojavi uz šifru proizvoda: VLOOKUP, HLOOKUP i XLOOKUP objašnjeni korak po korak, na jednostavnom primjeru, uz usporedbu sve tri."
   },
   {
     "href": "/blog/web-dizajn-ux-pojmovi-recnik",
