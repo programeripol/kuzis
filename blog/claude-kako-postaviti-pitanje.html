@@ -85,12 +85,9 @@ header.site-header nav a.cta:hover { transform:translateY(-2px); text-decoration
 .hero-frame { width:100%; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:linear-gradient(135deg,#FFD048,#fff3cf); display:flex; align-items:center; justify-content:center; }
 .hero-frame img { width:100%; height:100%; object-fit:cover; display:block; }
 .hero-frame span { font:600 14px Inter; color:rgba(23,18,15,.45); padding:0 24px; text-align:center; }
-.layout-grid { max-width:1160px; margin:0 auto; padding:0 24px clamp(48px,7vw,72px); display:grid; grid-template-columns:1fr 200px; gap:40px; }
+.layout-grid { max-width:960px; margin:0 auto; padding:0 24px clamp(48px,7vw,72px); display:grid; grid-template-columns:1fr 200px; gap:56px; }
 @media (max-width:800px) { .layout-grid { grid-template-columns:1fr; } .toc-aside { display:none; } }
 article.post-body { min-width:0; max-width:680px; }
-.main-col { min-width:0; }
-.main-col .article-header { max-width:none; padding:20px 0 24px; }
-.main-col .hero-wrap { max-width:none; padding:0 0 32px; }
 article.post-body .lead { margin:0 0 22px; font-weight:500; font-size:19px; line-height:1.7; color:#171412; }
 .section-head { display:flex; gap:16px; align-items:center; margin:36px 0 14px; }
 .section-num { flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; background:var(--accent); font:800 14px Inter; color:#171412; }
@@ -231,8 +228,6 @@ figure.kz-fig figcaption { font:400 14px/1.6 Inter; color:rgba(23,18,15,.65); te
 <a class="crumb-pill" href="/blog?kategorija=Claude">Claude</a>
 </nav>
 
-<div class="layout-grid">
-<div class="main-col">
 <header class="article-header">
 <h1>Kako pisati prompt za Claude: 5 pravila s primjerima na hrvatskom</h1>
 <div class="article-meta">
@@ -245,6 +240,7 @@ figure.kz-fig figcaption { font:400 14px/1.6 Inter; color:rgba(23,18,15,.65); te
 <div class="hero-wrap">
 <div class="hero-frame"><img src="/assets/claude-kako-postaviti-pitanje.webp" alt="Kako pisati prompt za Claude: pet pravila i primjeri na hrvatskom" width="1600" height="900" fetchpriority="high"></div>
 </div>
+<div class="layout-grid">
 <article class="post-body">
 <p class="lead"><strong>Dobar prompt za Claude ima pet dijelova: zadatak, kontekst, ton, oblik i primjer.</strong> Prompt je uputa ili upit koji napišeš Claudeu. Ako napišeš samo "Napiši email kupcu.", dobit ćeš općenit tekst. Ako dodaš kontekst, ton, oblik i primjer, dobit ćeš tekst koji možeš odmah poslati.</p>
 <p>Pravila niže slijede Anthropicove smjernice: budi konkretan, daj kontekst, pokaži primjer i dopusti Claudeu da kaže "ne znam". Razradili smo ih na primjerima malog biznisa.</p>
@@ -384,7 +380,6 @@ figure.kz-fig figcaption { font:400 14px/1.6 Inter; color:rgba(23,18,15,.65); te
 </div>
 <div class="toast-msg"></div>
 </article>
-</div>
 <aside class="toc-aside">
 <div class="toc-box">
 <div class="toc-label">Sadržaj</div>
