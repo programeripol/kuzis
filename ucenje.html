@@ -238,7 +238,7 @@ main{max-width:1120px;margin:0 auto;padding:22px 18px 70px}
       <div class="player">
         <div class="video">
           <span class="vt" id="vt"></span>
-          <span class="wm" id="wm"></span>
+          <span class="wm" id="wm" style="display:none"></span>
           <button class="play" type="button" id="playBtn" aria-label="Pokreni video"><svg viewBox="0 0 34 34"><path d="M7 4l23 13L7 30z" fill="#171412"/></svg></button>
         </div>
         <div class="ctl"><span>0:00</span><span class="bar2"><span></span></span><span>1x</span></div>
@@ -323,7 +323,7 @@ var VHTML=null;
 function renderVideo(l){
   var v=document.querySelector(".player .video"),c=document.querySelector(".player .ctl");
   if(VHTML===null)VHTML=v.innerHTML;
-  if(VIDEOS[l.id]){v.style.overflow="hidden";v.innerHTML='<iframe src="https://drive.google.com/file/d/'+VIDEOS[l.id]+'/preview" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;left:0;top:-64px;width:calc(100% + 64px);height:calc(100% + 64px);border:0;background:#000"></iframe><span class="vt" id="vt" style="display:none"></span><span class="wm" id="wm" style="z-index:3"></span>';c.style.display="none"}
+  if(VIDEOS[l.id]){v.style.overflow="hidden";v.innerHTML='<iframe src="https://drive.google.com/file/d/'+VIDEOS[l.id]+'/preview" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;left:0;top:-64px;width:calc(100% + 64px);height:calc(100% + 64px);border:0;background:#000"></iframe><span class="vt" id="vt" style="display:none"></span><span class="wm" id="wm" style="display:none"></span>';c.style.display="none"}
   else{v.innerHTML=VHTML;c.style.display=""}
 }
 
