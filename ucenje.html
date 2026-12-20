@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FFFCF2">
+<title>Moj pristup tečaju | Kužiš</title>
+<meta name="description" content="Područje za polaznike: lekcije, materijali i napredak na jednom mjestu.">
+<link rel="canonical" href="https://kuzis.hr/ucenje">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFCF2;--ink:#171412;--y:#FFD048;--coral:#FF896D;--lav:#E3D2FE;--green:#D6E9BC;--blue:#CBECFF;--mute:#5E564E;--line:#171412}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Baloo 2",Inter,sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+input:focus{outline:3px solid var(--ink);outline-offset:1px}
+
+/* gornja traka */
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2.5px solid var(--ink)}
+.bar-in{max-width:1120px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo img{height:30px;width:auto;display:block}
+.logo span{font-family:"Baloo 2";font-weight:800;font-size:15px;color:var(--mute);border-left:2.5px solid var(--ink);padding-left:10px;line-height:1}
+.bar-r{display:flex;align-items:center;gap:14px;font-size:14px;font-weight:600}
+.bar-r .who{color:var(--mute);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.linkbtn{font-weight:700;text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--y);text-underline-offset:4px}
+
+/* gumbi */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2.5px solid var(--ink);background:var(--y);font-weight:700;font-size:16px;box-shadow:4px 4px 0 var(--ink);transition:transform .08s,box-shadow .08s;text-decoration:none;text-align:center}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.w{background:#fff}
+.btn.off{background:#EFEAE0;color:var(--mute);box-shadow:none;cursor:default}
+.btn.off:hover,.btn.off:active{transform:none;box-shadow:none}
+.btn.full{width:100%}
+
+main{max-width:1120px;margin:0 auto;padding:22px 18px 70px}
+.view{display:none}.view.on{display:block}
+
+/* prijava */
+.login{max-width:460px;margin:30px auto 0;background:#fff;border:2.5px solid var(--ink);box-shadow:7px 7px 0 var(--ink);padding:28px 24px;transform:rotate(-.6deg)}
+.login h1{font-size:34px;margin-bottom:8px}
+.login p{color:var(--mute);margin-bottom:18px}
+.lbl{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.inp{width:100%;min-height:50px;border:2.5px solid var(--ink);padding:0 14px;font:inherit;font-size:16px;background:var(--bg);margin-bottom:16px;border-radius:0}
+.note{margin-top:16px;font-size:13px;color:var(--mute);border-top:2px dashed #CFC6B8;padding-top:12px}
+
+/* naslovna tečaja */
+.hero{display:grid;gap:18px;grid-template-columns:1fr}
+.hcard{background:var(--lav);border:2.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:24px 22px;position:relative;overflow:hidden}
+.hcard .eyebrow{font-family:"Baloo 2";font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;display:inline-block;border-bottom:4px solid var(--y);padding-bottom:2px;margin-bottom:12px}
+.hcard h1{font-size:clamp(30px,6vw,46px);margin-bottom:8px}
+.hcard p.sub{max-width:520px;margin-bottom:18px}
+.prog{margin:4px 0 18px}
+.prog-top{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:6px}
+.track{height:16px;border:2.5px solid var(--ink);background:#fff}
+.fill{height:100%;background:var(--coral);width:0;transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+.blob{position:absolute;right:-30px;top:-30px;width:150px;height:150px;background:var(--y);border-radius:58% 42% 55% 45%/50% 58% 42% 50%;opacity:.75;pointer-events:none}
+.blob.b2{right:auto;left:-40px;top:auto;bottom:-50px;width:120px;height:120px;background:var(--blue);opacity:.9}
+.hcard>*{position:relative}
+.access{background:#fff;border:2.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px 22px}
+.access h2{font-size:20px;margin-bottom:6px}
+.access .big{font-family:"Baloo 2";font-weight:800;font-size:34px;line-height:1}
+.access p{font-size:14px;color:var(--mute);margin-top:6px}
+.access .meter{margin-top:12px}
+
+.sec{margin-top:38px}
+.sec>h2{font-size:28px;margin-bottom:6px}
+.sec>p.lead{color:var(--mute);margin-bottom:16px}
+
+/* moduli */
+.mod{background:#fff;border:2.5px solid var(--ink);margin-bottom:16px;box-shadow:4px 4px 0 var(--ink)}
+.mod-h{width:100%;display:grid;grid-template-columns:84px 1fr 28px;gap:14px;align-items:center;text-align:left;padding:12px}
+.thumb{width:84px;height:84px;border:2.5px solid var(--ink);display:grid;place-items:center;position:relative;overflow:hidden}
+.thumb b{font-family:"Baloo 2";font-weight:800;font-size:44px;line-height:1;position:relative;z-index:1}
+.thumb i{position:absolute;border:2.5px solid var(--ink);background:rgba(255,255,255,.55)}
+.mod-t{font-family:"Baloo 2";font-weight:800;font-size:21px;line-height:1.15}
+.mod-m{font-size:13px;color:var(--mute);font-weight:600;margin:3px 0 8px}
+.mini{height:10px;border:2px solid var(--ink);background:#fff;max-width:240px}
+.mini span{display:block;height:100%;background:var(--coral);width:0}
+.chev{width:22px;height:22px;transition:transform .2s}
+.mod.open .chev{transform:rotate(180deg)}
+.lessons{display:none;border-top:2.5px solid var(--ink)}
+.mod.open .lessons{display:block}
+.les{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 16px;border-bottom:2px solid #E8E0D2;background:#fff}
+.les:last-child{border-bottom:0}
+.les:hover{background:#FFF7DB}
+.les.cur{background:#FFF1B8}
+.chk{width:28px;height:28px;border:2.5px solid var(--ink);display:grid;place-items:center;background:#fff}
+.les.done .chk{background:var(--green)}
+.chk svg{width:16px;height:16px;opacity:0}
+.les.done .chk svg{opacity:1}
+.les-t{font-weight:600;font-size:15px}
+.les.done .les-t{color:var(--mute)}
+.les-d{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+
+/* materijali */
+.grid2{display:grid;gap:16px;grid-template-columns:1fr}
+.box{background:#fff;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);padding:18px 18px 8px}
+.box h3{font-size:21px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.box h3 svg{width:28px;height:28px;flex:none}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:2px solid #E8E0D2;font-size:15px;font-weight:600}
+.row small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.row .btn{min-height:40px;padding:0 14px;font-size:14px;box-shadow:3px 3px 0 var(--ink);flex:none}
+
+/* lekcija */
+.back{margin-bottom:16px;font-weight:700;font-size:15px}
+.lgrid{display:grid;gap:22px;grid-template-columns:1fr}
+.video{position:relative;aspect-ratio:16/9;border:2.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--lav);overflow:hidden;display:grid;place-items:center}
+.video .sh{position:absolute;border-radius:50%;opacity:.8}
+.play{position:relative;width:84px;height:84px;background:var(--y);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:grid;place-items:center}
+.play svg{width:34px;height:34px;margin-left:4px}
+.vtxt{position:absolute;left:14px;bottom:12px;font-weight:700;font-size:13px;background:#fff;border:2px solid var(--ink);padding:3px 8px}
+.wm{position:absolute;left:8%;top:12%;font-size:12px;font-weight:700;color:rgba(23,20,18,.38);white-space:nowrap;pointer-events:none;animation:wm 24s linear infinite}
+@keyframes wm{0%{left:6%;top:10%}25%{left:52%;top:20%}50%{left:30%;top:72%}75%{left:58%;top:58%}100%{left:6%;top:10%}}
+.ltitle{margin-top:22px}
+.ltitle .k{font-family:"Baloo 2";font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;border-bottom:4px solid var(--y);display:inline-block;margin-bottom:8px}
+.ltitle h1{font-size:clamp(28px,5vw,40px);margin-bottom:10px}
+.ltitle p{max-width:640px}
+.lact{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.side{background:#fff;border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.side h3{font-size:19px;padding:14px 16px;border-bottom:2.5px solid var(--ink);background:var(--y)}
+.side .les{padding:12px 14px}
+.side .mh{font-family:"Baloo 2";font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:10px 14px 4px;background:var(--bg);border-bottom:2px solid #E8E0D2}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 18px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:all .25s;z-index:50;max-width:calc(100% - 28px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{margin-top:50px;font-size:13px;color:var(--mute);text-align:center}
+.foot a{font-weight:700}
+
+@media(min-width:820px){
+  .hero{grid-template-columns:1.7fr 1fr}
+  .grid2{grid-template-columns:1fr 1fr}
+  .lgrid{grid-template-columns:1fr 340px;align-items:start}
+  .side{position:sticky;top:84px}
+  .mod-h{grid-template-columns:96px 1fr 28px}
+  .thumb{width:96px;height:96px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="logo" href="/" aria-label="Kužiš, početna"><img src="/assets/logo.png" alt="Kužiš"><span>Učenje</span></a>
+    <div class="bar-r" id="barR" hidden>
+      <span class="who" id="who"></span>
+      <button class="linkbtn" id="out" type="button">Odjava</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- PRIJAVA -->
+<section class="view" id="v-login">
+  <form class="login" id="loginForm" novalidate>
+    <h1>Moj pristup</h1>
+    <p>Upiši e-mail s kojim si kupila ili kupio tečaj. Na njega ti šaljemo link za ulaz, lozinka ti ne treba.</p>
+    <label class="lbl" for="em">E-mail</label>
+    <input class="inp" id="em" type="email" autocomplete="email" inputmode="email" placeholder="ime@primjer.hr" required="required">
+    <button class="btn full" type="submit">Pošalji mi link za ulaz</button>
+    <p class="note">Ovo je probna verzija sučelja. Prijava još ne šalje pravi mail, a lekcije i materijali su primjeri.</p>
+  </form>
+</section>
+
+<!-- NASLOVNA -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div class="hcard">
+      <span class="blob"></span><span class="blob b2"></span>
+      <span class="eyebrow">Online radionica</span>
+      <h1>Canva kroz trend mjeseca</h1>
+      <p class="sub">Gledaš kad ti odgovara, radiš uz video i na kraju imaš vlastite vizuale. Materijale možeš skinuti, a video gledaš dok traje pristup.</p>
+      <div class="prog">
+        <div class="prog-top"><span id="progTxt"></span><span id="progPct"></span></div>
+        <div class="track"><div class="fill" id="progFill"></div></div>
+      </div>
+      <button class="btn" id="goNext" type="button"></button>
+    </div>
+    <aside class="access">
+      <h2>Tvoj pristup</h2>
+      <div class="big" id="daysLeft">30 dana</div>
+      <p id="accTxt">Video gledaš do 19. 1. 2027. Materijale koje skineš ostaju tebi.</p>
+      <div class="meter track" aria-hidden="true"><div class="fill" style="width:100%;background:var(--green)"></div></div>
+    </aside>
+  </div>
+
+  <div class="sec">
+    <h2>Lekcije</h2>
+    <p class="lead">Idi redom ili preskoči na ono što ti treba. Napredak se sam sprema.</p>
+    <div id="mods"></div>
+  </div>
+
+  <div class="sec">
+    <div class="grid2">
+      <div class="box">
+        <h3><svg viewBox="0 0 32 32" fill="none" stroke="#171412" stroke-width="2.5" stroke-linejoin="round"><path d="M7 3h13l6 6v20H7z" fill="#CBECFF"/><path d="M20 3v6h6"/><path d="M11 17h10M11 22h10"/></svg>Materijali za skidanje</h3>
+        <div id="mats"></div>
+      </div>
+      <div class="box">
+        <h3><svg viewBox="0 0 32 32" fill="none" stroke="#171412" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="9" width="12" height="12" rx="6" fill="#D6E9BC"/><rect x="17" y="11" width="12" height="12" rx="6" fill="#FFD048"/><path d="M12 15h8"/></svg>Korisni linkovi</h3>
+        <div id="links"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEKCIJA -->
+<section class="view" id="v-lesson">
+  <button class="linkbtn back" id="backBtn" type="button">Natrag na sve lekcije</button>
+  <div class="lgrid">
+    <div>
+      <div class="video" id="video">
+        <span class="sh" style="left:-30px;top:-30px;width:150px;height:150px;background:var(--y)"></span>
+        <span class="sh" style="right:-40px;bottom:-40px;width:190px;height:190px;background:var(--blue)"></span>
+        <span class="wm" id="wm"></span>
+        <button class="play" type="button" id="playBtn" aria-label="Pokreni video"><svg viewBox="0 0 34 34"><path d="M7 4l23 13L7 30z" fill="#171412"/></svg></button>
+        <span class="vtxt" id="vtxt">Ovdje će biti video</span>
+      </div>
+      <div class="ltitle">
+        <span class="k" id="lk"></span>
+        <h1 id="lt"></h1>
+        <p id="ld"></p>
+        <div class="lact">
+          <button class="btn" id="markBtn" type="button"></button>
+          <button class="btn w" id="prevBtn" type="button">Prethodna lekcija</button>
+          <button class="btn w" id="nextBtn" type="button">Sljedeća lekcija</button>
+        </div>
+      </div>
+    </div>
+    <aside class="side" id="side"></aside>
+  </div>
+</section>
+
+<p class="foot">Treba ti pomoć? Piši na <a href="mailto:info@kuzis.hr">info@kuzis.hr</a></p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+var COURSE_END="19. 1. 2027.";
+var MODS=[
+ {id:1,t:"Prije početka",c:"var(--y)",l:[
+  {id:"1a",t:"Kako ovaj tečaj radi",d:3,x:"Kratki uvod: kako je tečaj posložen, kako koristiš materijale i što ti treba pri ruci."},
+  {id:"1b",t:"Što ti treba prije početka",d:4,x:"Računi, postavke i datoteke koje pripremiš prije prve lekcije, da poslije ne moraš stati usred rada."}]},
+ {id:2,t:"Trend ovog mjeseca",c:"var(--blue)",l:[
+  {id:"2a",t:"Što je trend i zašto ga koristimo",d:8,x:"Kako prepoznati trend koji vrijedi iskoristiti i kako ga prevesti na svoj brend."},
+  {id:"2b",t:"Primjeri na koje se ugledamo",d:10,x:"Nekoliko primjera i što se u svakome od njih točno događa."}]},
+ {id:3,t:"Radimo zajedno",c:"var(--green)",l:[
+  {id:"3a",t:"Postavljanje dizajna",d:15,x:"Dimenzije, mreža i raspored elemenata. Radiš u svojoj Canvi dok gledaš."},
+  {id:"3b",t:"Boje, fontovi i animacija",d:20,x:"Biraš boje i fontove u skladu s brendom i oživljavaš dizajn animacijom."},
+  {id:"3c",t:"Izvoz za društvene mreže",d:12,x:"Pravi format i kvaliteta za objavu, uz provjeru prije slanja."}]},
+ {id:4,t:"Tvoj zadatak",c:"var(--lav)",l:[
+  {id:"4a",t:"Napravi vlastiti vizual",d:25,x:"Samostalan rad uz kratku kontrolnu listu. Pauziraj video kad ti zatreba."},
+  {id:"4b",t:"Što dalje",d:6,x:"Kako iskoristiti napravljeno i što te čeka sljedeći mjesec."}]}
+];
+var MATS=[["Predložak za objavu","Canva predložak, link za kopiju"],["Kontrolna lista prije objave","PDF, 1 stranica"],["Paleta i fontovi mjeseca","PDF, 2 stranice"]];
+var LINKS=[["Službena Canva pomoć","canva.com/help"],["Pregled trendova ovog mjeseca","Link stiže uz svaku radionicu"],["Blog Kužiš: Canva","kuzis.hr/blog"]];
+var ALL=[];MODS.forEach(function(m){m.l.forEach(function(l){l.m=m;ALL.push(l)})});
+var $=function(i){return document.getElementById(i)};
+var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+var done={};try{done=JSON.parse(store.get("kz_uc_done")||"{}")}catch(e){}
+var email=store.get("kz_uc_email")||"";
+var cur=null;
+
+var CHECK='<svg viewBox="0 0 16 16" fill="none" stroke="#171412" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5l4 4 8-9"/></svg>';
+var CHEV='<svg class="chev" viewBox="0 0 22 22" fill="none" stroke="#171412" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l7 7 7-7"/></svg>';
+
+function save(){store.set("kz_uc_done",JSON.stringify(done))}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){e.classList.remove("on")},2400)}
+function cnt(m){var n=0;m.l.forEach(function(l){if(done[l.id])n++});return n}
+function total(){var n=0;ALL.forEach(function(l){if(done[l.id])n++});return n}
+function nextLesson(){for(var i=0;i<ALL.length;i++){if(!done[ALL[i].id])return ALL[i]}return null}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function thumb(m){
+  var shapes=['<i style="left:-12px;top:-12px;width:44px;height:44px;border-radius:50%"></i><i style="right:-10px;bottom:-10px;width:36px;height:36px"></i>',
+              '<i style="right:-14px;top:-10px;width:46px;height:46px;border-radius:50%"></i><i style="left:-8px;bottom:-12px;width:40px;height:30px;transform:rotate(12deg)"></i>',
+              '<i style="left:-10px;bottom:-14px;width:50px;height:50px;border-radius:50%"></i><i style="right:-8px;top:-8px;width:30px;height:30px;transform:rotate(20deg)"></i>',
+              '<i style="right:-12px;bottom:-12px;width:46px;height:46px;border-radius:50%"></i><i style="left:-8px;top:-8px;width:34px;height:34px;transform:rotate(-10deg)"></i>'];
+  return '<div class="thumb" style="background:'+m.c+'">'+shapes[(m.id-1)%4]+'<b>'+m.id+'</b></div>';
+}
+function lessonRow(l,c){
+  var cls="les"+(done[l.id]?" done":"")+(c&&cur&&cur.id===l.id?" cur":"");
+  return '<button type="button" class="'+cls+'" data-l="'+l.id+'"><span class="chk">'+CHECK+'</span><span class="les-t">'+esc(l.t)+'</span><span class="les-d">'+l.d+' min</span></button>';
+}
+
+function renderHome(){
+  var n=total(),t=ALL.length,pct=Math.round(n/t*100);
+  $("progTxt").textContent=n+" od "+t+" lekcija gotovo";
+  $("progPct").textContent=pct+" %";
+  $("progFill").style.width=pct+"%";
+  var nx=nextLesson();
+  var b=$("goNext");
+  if(nx){b.textContent=(n===0?"Započni s lekcijom ":"Nastavi s lekcijom ")+(ALL.indexOf(nx)+1);b.dataset.l=nx.id}
+  else{b.textContent="Pregledaj lekcije ponovno";b.dataset.l=ALL[0].id}
+  var open=nx?nx.m.id:1;
+  var h="";
+  MODS.forEach(function(m){
+    var c=cnt(m),p=Math.round(c/m.l.length*100),mins=0;m.l.forEach(function(l){mins+=l.d});
+    h+='<div class="mod'+(m.id===open?" open":"")+'" data-m="'+m.id+'">'+
+      '<button type="button" class="mod-h" aria-expanded="'+(m.id===open)+'">'+thumb(m)+
+      '<span><span class="mod-t" style="display:block">'+m.id+'. '+esc(m.t)+'</span>'+
+      '<span class="mod-m" style="display:block">'+c+' od '+m.l.length+' lekcija, ukupno '+mins+' min</span>'+
+      '<span class="mini" style="display:block"><span style="width:'+p+'%"></span></span></span>'+CHEV+'</button>'+
+      '<div class="lessons">'+m.l.map(function(l){return lessonRow(l)}).join("")+'</div></div>';
+  });
+  $("mods").innerHTML=h;
+  $("mats").innerHTML=MATS.map(function(r){return '<div class="row"><span>'+esc(r[0])+'<small>'+esc(r[1])+'</small></span><button type="button" class="btn w" data-soon="1">Skini</button></div>'}).join("");
+  $("links").innerHTML=LINKS.map(function(r){return '<div class="row"><span>'+esc(r[0])+'<small>'+esc(r[1])+'</small></span><button type="button" class="btn w" data-soon="1">Otvori</button></div>'}).join("");
+}
+
+function renderLesson(){
+  var l=cur,i=ALL.indexOf(l);
+  $("lk").textContent="Lekcija "+(i+1)+" od "+ALL.length+", "+l.m.t;
+  $("lt").textContent=l.t;$("ld").textContent=l.x;
+  $("vtxt").textContent="Ovdje će biti video, "+l.d+" min";
+  $("wm").textContent=email?("Kopija za: "+email):"Kopija za: tvoj@email.hr";
+  var mb=$("markBtn");mb.textContent=done[l.id]?"Označi kao neodgledano":"Označi kao odgledano";
+  mb.className="btn"+(done[l.id]?" w":"");
+  $("prevBtn").className="btn w"+(i===0?" off":"");$("nextBtn").className="btn w"+(i===ALL.length-1?" off":"");
+  var h='<h3>Sve lekcije</h3>',last=0;
+  ALL.forEach(function(x){if(x.m.id!==last){last=x.m.id;h+='<div class="mh">'+x.m.id+'. '+esc(x.m.t)+'</div>'}h+=lessonRow(x,true)});
+  $("side").innerHTML=h;
+}
+
+function show(v){["login","home","lesson"].forEach(function(k){$("v-"+k).classList.toggle("on",k===v)});
+  $("barR").hidden=(v==="login");window.scrollTo(0,0)}
+function route(){
+  var h=location.hash||"";
+  if(!email){show("login");return}
+  $("who").textContent=email;
+  var m=h.match(/^#\/lekcija\/(\w+)/);
+  if(m){var f=ALL.filter(function(x){return x.id===m[1]})[0];if(f){cur=f;renderLesson();show("lesson");return}}
+  cur=null;renderHome();show("home");
+}
+function go(h){if(location.hash===h)route();else location.hash=h}
+
+document.addEventListener("click",function(e){
+  var t=e.target;
+  var le=t.closest("[data-l]");
+  if(le&&!le.id){go("#/lekcija/"+le.dataset.l);return}
+  var mh=t.closest(".mod-h");
+  if(mh){var mod=mh.parentNode;var o=mod.classList.toggle("open");mh.setAttribute("aria-expanded",o);return}
+  if(t.closest("[data-soon]")){toast("U probnoj verziji još nema datoteka. U pravoj ovdje skidaš materijal.");return}
+});
+$("goNext").addEventListener("click",function(){go("#/lekcija/"+this.dataset.l)});
+$("backBtn").addEventListener("click",function(){go("#/")});
+$("playBtn").addEventListener("click",function(){toast("U pravoj verziji ovdje počinje video.")});
+$("markBtn").addEventListener("click",function(){
+  if(!cur)return;
+  done[cur.id]=!done[cur.id];if(!done[cur.id])delete done[cur.id];save();
+  renderLesson();
+  if(done[cur.id]){var n=nextLesson();toast(n?"Gotovo. Sljedeće: "+n.t:"Sve lekcije su gotove.")}
+});
+$("prevBtn").addEventListener("click",function(){var i=ALL.indexOf(cur);if(i>0)go("#/lekcija/"+ALL[i-1].id)});
+$("nextBtn").addEventListener("click",function(){var i=ALL.indexOf(cur);if(i<ALL.length-1)go("#/lekcija/"+ALL[i+1].id)});
+$("loginForm").addEventListener("submit",function(e){
+  e.preventDefault();var v=$("em").value.trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast("Upiši ispravnu e-mail adresu.");$("em").focus();return}
+  email=v;store.set("kz_uc_email",v);go("#/");route();
+});
+$("out").addEventListener("click",function(){email="";store.set("kz_uc_email","");location.hash="";route()});
+window.addEventListener("hashchange",route);
+route();
+})();
+</script>
+</body>
+</html>
