@@ -154,6 +154,9 @@ main{max-width:1120px;margin:0 auto;padding:22px 18px 70px}
 @media(max-width:520px){.item{grid-template-columns:118px 1fr;gap:12px}.th b{font-size:28px}.nxt{grid-template-columns:110px 1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .btn{border-radius:14px}.login{border-radius:26px}.inp{border-radius:12px}.cover{border-radius:26px}.c2 b{border-radius:10px}.track,.mini,.ctl .bar2{border-radius:99px}.access,.box,.side,.nxt,.empty{border-radius:22px}.side{overflow:hidden}.th{border-radius:14px}.th.done:after{border-radius:6px}.item{border-radius:20px}.player{border-radius:26px;overflow:hidden}.play{border-radius:50%}
+.cm{margin-top:26px}.cm h3{font-size:22px;margin:0 0 12px}.cm h3 span{font-family:Inter,sans-serif;font-size:14px;font-weight:600;opacity:.6;margin-left:6px}
+.cm textarea{width:100%;box-sizing:border-box;font:500 15px Inter,sans-serif;padding:12px 14px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;resize:vertical;margin-bottom:10px}
+.cm .c{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:12px 16px;margin-top:12px}.cm .c b{font-size:14px}.cm .c small{opacity:.55;margin-left:8px;font-size:12px}.cm .c p{margin:6px 0 0;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.cm .none{opacity:.6;font-size:15px}
 </style>
 </head>
 <body>
@@ -248,6 +251,11 @@ main{max-width:1120px;margin:0 auto;padding:22px 18px 70px}
         <h1 id="lt"></h1>
         <button class="linkbtn" id="lm" type="button"></button>
       </div>
+      <div class="cm" id="cm">
+        <h3>Komentari i pitanja <span id="cmN"></span></h3>
+        <form id="cmF"><textarea id="cmT" rows="3" maxlength="600" placeholder="Napiši komentar ili pitanje uz ovu lekciju" required></textarea><button class="btn" type="submit">Objavi komentar</button></form>
+        <div id="cmL"></div>
+      </div>
     </div>
     <aside class="side" id="side"></aside>
   </div>
@@ -315,12 +323,22 @@ var VHTML=null;
 function renderVideo(l){
   var v=document.querySelector(".player .video"),c=document.querySelector(".player .ctl");
   if(VHTML===null)VHTML=v.innerHTML;
-  if(VIDEOS[l.id]){v.innerHTML='<iframe src="https://drive.google.com/file/d/'+VIDEOS[l.id]+'/preview" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000"></iframe><span class="vt" id="vt" style="display:none"></span><span class="wm" id="wm" style="z-index:3"></span>';c.style.display="none"}
+  if(VIDEOS[l.id]){v.style.overflow="hidden";v.innerHTML='<iframe src="https://drive.google.com/file/d/'+VIDEOS[l.id]+'/preview" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;left:0;top:-64px;width:calc(100% + 64px);height:calc(100% + 64px);border:0;background:#000"></iframe><span class="vt" id="vt" style="display:none"></span><span class="wm" id="wm" style="z-index:3"></span>';c.style.display="none"}
   else{v.innerHTML=VHTML;c.style.display=""}
 }
+
+function cmGet(){try{return JSON.parse(store.get("kz_uc_comments")||"{}")}catch(e){return{}}}
+function renderComments(){
+  var all=cmGet(),a=all[cur.id]||[];
+  $("cmN").textContent=a.length?"("+a.length+")":"";
+  $("cmL").innerHTML=a.length?a.slice().reverse().map(function(c){return '<div class="c"><b>'+esc(c.n)+'</b><small>'+esc(c.d)+'</small><p>'+esc(c.t)+'</p></div>'}).join(""):'<p class="none">Još nema komentara. Budi prva.</p>';
+}
+$("cmF").addEventListener("submit",function(e){e.preventDefault();var t=$("cmT").value.trim();if(!t)return;
+  var all=cmGet();(all[cur.id]=all[cur.id]||[]).push({n:(email||"polaznik").split("@")[0],t:t,d:new Date().toLocaleDateString("hr-HR")});
+  store.set("kz_uc_comments",JSON.stringify(all));$("cmT").value="";renderComments()});
 function renderLesson(){
   var l=cur,m=l.m,idx=ALL.indexOf(l);
-  renderVideo(l);
+  renderVideo(l);renderComments();
   $("lcrumbs").innerHTML=crumbs([[COURSE,"#/"],["Moduli","#/"],[m.n+". "+m.t,"#/modul/"+m.n],[l.i+". "+l.t]]);
   $("vt").textContent=l.t;
   $("wm").textContent="Kopija za: "+(email||"tvoj@email.hr");
