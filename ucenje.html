@@ -310,8 +310,17 @@ function renderModule(){
   if(!m.lessons.length){$("mles").innerHTML='<div class="empty">Popis lekcija ovog modula još nije unesen u probnu verziju.</div>';return}
   $("mles").innerHTML=m.lessons.map(function(l){return '<button type="button" class="item les" data-go="#/lekcija/'+l.id+'">'+th(m,l.i,done[l.id])+'<span class="t">'+l.i+'. '+esc(l.t)+'</span></button>'}).join("");
 }
+var VIDEOS={"1.2":"1cbjyl81REWdMZJM6CRQ9VygmPCp2aGYB"};
+var VHTML=null;
+function renderVideo(l){
+  var v=document.querySelector(".player .video"),c=document.querySelector(".player .ctl");
+  if(VHTML===null)VHTML=v.innerHTML;
+  if(VIDEOS[l.id]){v.innerHTML='<iframe src="https://drive.google.com/file/d/'+VIDEOS[l.id]+'/preview" allow="autoplay; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0;background:#000"></iframe><span class="vt" id="vt" style="display:none"></span><span class="wm" id="wm" style="z-index:3"></span>';c.style.display="none"}
+  else{v.innerHTML=VHTML;c.style.display=""}
+}
 function renderLesson(){
   var l=cur,m=l.m,idx=ALL.indexOf(l);
+  renderVideo(l);
   $("lcrumbs").innerHTML=crumbs([[COURSE,"#/"],["Moduli","#/"],[m.n+". "+m.t,"#/modul/"+m.n],[l.i+". "+l.t]]);
   $("vt").textContent=l.t;
   $("wm").textContent="Kopija za: "+(email||"tvoj@email.hr");
@@ -341,7 +350,7 @@ document.addEventListener("click",function(e){
   if(t.closest("[data-soon]")){toast("U probnoj verziji još nema datoteka. U pravoj ovdje skidaš materijal.")}
 });
 $("lm").addEventListener("click",function(){go("#/modul/"+cur.m.n)});
-$("playBtn").addEventListener("click",function(){toast("U pravoj verziji ovdje počinje video.")});
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#playBtn"))toast("U pravoj verziji ovdje počinje video.")});
 $("markBtn").addEventListener("click",function(){
   if(!cur)return;
   if(done[cur.id])delete done[cur.id];else done[cur.id]=true;save();renderLesson();
