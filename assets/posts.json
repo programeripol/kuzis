@@ -1,5 +1,35 @@
 [
   {
+    "href": "/blog/excel-greske-iferror-kako-ukloniti",
+    "title": "Excel greške #N/A i #DIV/0!: što znače i kako ih ukloniti",
+    "category": "Excel i Google Sheets",
+    "date": "27. pro 2026.",
+    "iso": "2026-12-27",
+    "readingTime": 3,
+    "img": "/assets/excel-greske-iferror-kako-ukloniti.webp",
+    "excerpt": "Što znače greške #N/A, #DIV/0! i #VALUE! u Excelu i kako ih ukloniti funkcijom IFERROR. Primjeri s cjenikom i prosjekom, korak po korak, s animacijama."
+  },
+  {
+    "href": "/blog/excel-countifs-averageifs-vise-uvjeta",
+    "title": "COUNTIFS i AVERAGEIFS: brojanje i prosjek po više uvjeta",
+    "category": "Excel i Google Sheets",
+    "date": "27. pro 2026.",
+    "iso": "2026-12-27",
+    "readingTime": 3,
+    "img": "/assets/excel-countifs-averageifs-vise-uvjeta.webp",
+    "excerpt": "COUNTIFS broji retke, a AVERAGEIFS računa prosjek samo za retke koji ispunjavaju više uvjeta odjednom. Primjer prodaje po gradovima u Excelu, korak po korak."
+  },
+  {
+    "href": "/blog/excel-ifs-funkcija-vise-uvjeta",
+    "title": "Excel IFS funkcija: više uvjeta bez gniježđenja IF-ova",
+    "category": "Excel i Google Sheets",
+    "date": "27. pro 2026.",
+    "iso": "2026-12-27",
+    "readingTime": 4,
+    "img": "/assets/excel-ifs-funkcija-vise-uvjeta.webp",
+    "excerpt": "IFS funkcija provjerava više uvjeta u jednoj formuli, bez IF-ova jedan u drugome. Primjer s kategorijama klijenata po iznosu, korak po korak u Excelu i Sheetsu."
+  },
+  {
     "href": "/blog/claude-tko-je-claude-shannon",
     "title": "Tko je Claude Shannon i zašto se AI asistent zove Claude",
     "category": "Claude",
@@ -481,13 +511,13 @@
   },
   {
     "href": "/blog/excel-pivot-tablice-pocetnici",
-    "title": "Pivot tablice u Excelu i Google Sheetsu: sažetak od 1000 redaka za 5 minuta",
+    "title": "Pivot tablica u Excelu: sažetak tisuća redaka bez formula",
     "category": "Excel i Google Sheets",
     "date": "25. srp 2026.",
     "iso": "2026-07-25",
-    "readingTime": 2,
+    "readingTime": 3,
     "img": "/assets/excel-pivot-tablice-pocetnici.webp",
-    "excerpt": "Pivot tablica pretvara tisuće redaka u kratak, jasan sažetak bez ijedne formule. Objašnjeno korak po korak, s primjerom prodaje po mjesecima."
+    "excerpt": "Pivot tablica pretvara tisuće redaka u kratak sažetak po proizvodu i mjesecu, bez formula. Korak po korak u Excelu i Google Sheetsu, s primjerom prodaje."
   },
   {
     "href": "/blog/web-dizajn-prije-poslije-primjer",
