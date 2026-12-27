@@ -157,6 +157,8 @@ main{max-width:1120px;margin:0 auto;padding:22px 18px 70px}
 .cm{margin-top:26px}.cm h3{font-size:22px;margin:0 0 12px}.cm h3 span{font-family:Inter,sans-serif;font-size:14px;font-weight:600;opacity:.6;margin-left:6px}
 .cm textarea{width:100%;box-sizing:border-box;font:500 15px Inter,sans-serif;padding:12px 14px;border:2.5px solid var(--ink);border-radius:14px;background:#fff;resize:vertical;margin-bottom:10px}
 .cm .c{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:12px 16px;margin-top:12px}.cm .c b{font-size:14px}.cm .c small{opacity:.55;margin-left:8px;font-size:12px}.cm .c p{margin:6px 0 0;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.cm .none{opacity:.6;font-size:15px}
+.cover-art.cover-img{padding:0;min-height:0;background:#fff;display:block}.cover-art.cover-img:before{display:none}.cover-art.cover-img img{display:block;width:100%;height:auto}
+.th.th-img{padding:0;background:#fff}.th.th-img:before{display:none}.th.th-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.th.th-img b{position:absolute;right:6px;bottom:6px;left:auto;top:auto;font-size:15px;line-height:1;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--y);color:var(--ink);-webkit-text-stroke:0;border:2px solid var(--ink)}
 </style>
 </head>
 <body>
@@ -186,12 +188,8 @@ main{max-width:1120px;margin:0 auto;padding:22px 18px 70px}
 <section class="view" id="v-home">
   <div class="hero">
     <div class="cover">
-      <div class="cover-art">
-        <span class="cover-by">Kužiš</span>
-        <div class="c1">Osnove Canve</div>
-        <div class="c2"><b>Dizajn</b><span>za početnike</span></div>
-      </div>
-      <div class="cover-b">
+      <div class="cover-art cover-img"><img src="/assets/ucenje-osnove-canve.webp" width="1280" height="720" alt="Osnove Canve, dizajn za početnike" fetchpriority="high"></div>
+    <div class="cover-b">
         <div class="prog-top"><span id="progTxt"></span><span id="progPct"></span></div>
         <div class="track"><div class="fill" id="progFill"></div></div>
         <button class="btn" id="goNext" type="button"></button>
@@ -292,7 +290,8 @@ function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTi
 function cnt(m){var n=0;m.lessons.forEach(function(l){if(done[l.id])n++});return n}
 function total(){var n=0;ALL.forEach(function(l){if(done[l.id])n++});return n}
 function nextLesson(){for(var i=0;i<ALL.length;i++){if(!done[ALL[i].id])return ALL[i]}return null}
-function th(m,num,isDone){return '<div class="th'+(isDone?' done':'')+'"><small>'+esc(m.t)+'</small><b>'+num+'</b></div>'}
+var COV={1:"uvod-u-canvu",2:"trikovi-i-savjeti",3:"osnove-dizajna",4:"nacela-grafickog-dizajna",5:"canva-za-svaki-dan",6:"organizirajte-zivot",7:"od-dizajna-do-printa"};
+function th(m,num,isDone){var c=COV[m.n];return '<div class="th'+(c?' th-img':'')+(isDone?' done':'')+'">'+(c?'<img src="/assets/ucenje-'+c+'.webp" alt="" loading="lazy">':'<small>'+esc(m.t)+'</small>')+'<b>'+num+'</b></div>'}
 
 function renderHome(){
   var n=total(),t=ALL.length,pct=t?Math.round(n/t*100):0;
