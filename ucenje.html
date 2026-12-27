@@ -159,6 +159,60 @@ main{max-width:1120px;margin:0 auto;padding:22px 18px 70px}
 .cm .c{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:12px 16px;margin-top:12px}.cm .c b{font-size:14px}.cm .c small{opacity:.55;margin-left:8px;font-size:12px}.cm .c p{margin:6px 0 0;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.cm .none{opacity:.6;font-size:15px}
 .cover-art.cover-img{padding:0;min-height:0;background:#fff;display:block}.cover-art.cover-img:before{display:none}.cover-art.cover-img img{display:block;width:100%;height:auto}
 .th.th-img{padding:0;background:#fff}.th.th-img:before{display:none}.th.th-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.th.th-img b{position:absolute;right:6px;bottom:6px;left:auto;top:auto;font-size:15px;line-height:1;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;background:var(--y);color:var(--ink);-webkit-text-stroke:0;border:2px solid var(--ink)}
+
+/* === Kuzis portal v2: uskladjeno s webom === */
+.bar{background:#fff;border-bottom:1px solid #E6DECD}
+.bar-in{min-height:66px}
+.logo img{height:34px;width:auto}
+.logo span{font-family:Inter,sans-serif;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;background:var(--y);border:2px solid var(--ink)}
+.bar-r .who{color:var(--mute);font-size:14px}
+.linkbtn{border:2px solid var(--ink);background:#fff;padding:7px 14px;font-weight:700;font-size:14px;min-height:38px;border-radius:0;text-decoration:none}
+.linkbtn:hover{background:var(--y)}
+main{max-width:1160px;padding:40px 20px 90px}
+.hero{gap:28px}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);align-items:start}}
+.cover,.access{border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:18px}
+.cover-art.cover-img{border-radius:0}
+.cover-b{padding:22px 26px 26px;border-top:2px solid var(--ink)}
+.track{height:14px;border-width:2px;border-radius:99px;overflow:hidden}
+.fill{background:var(--y)}
+.btn{border-width:2px;box-shadow:3px 3px 0 var(--ink);min-height:50px;padding:0 26px;font-size:16px}
+.access{background:var(--y);padding:26px}
+.access h2{font-size:15px;letter-spacing:.1em;text-transform:uppercase;font-family:Inter,sans-serif}
+.access .big{font-family:"Baloo 2";font-size:56px;line-height:1;font-weight:800;margin:6px 0 10px}
+.access p{font-size:14px;color:var(--ink)}
+.sec{margin-top:56px}
+.sec>h2{font-size:clamp(30px,4vw,42px);display:inline-block;background:linear-gradient(transparent 62%,var(--y) 62% 92%,transparent 92%);padding:0 4px;margin-left:-4px}
+.sec>p.le,.sec>p{color:var(--mute);margin-top:10px;font-size:16px}
+#mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:26px;margin-top:26px}
+.item{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:16px}
+.item:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+#mods .item{display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden;text-align:left}
+#mods .item .th{width:100%;border:0;border-bottom:2px solid var(--ink);border-radius:0}
+#mods .item>span{display:block;padding:16px 18px 20px}
+#mods .item .t{font-size:21px}
+#mods .item .m{margin-top:4px;font-size:13px;color:var(--mute)}
+#mods .item .mini{display:block;height:8px;margin-top:12px;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:#fff}
+#mods .item .mini>span{display:block;height:100%;background:var(--y)}
+.th b{display:none!important}
+.th small{display:none}
+.th.th-img:before{display:none}
+.item.les{grid-template-columns:44px 1fr;gap:14px;padding:14px 18px;border-radius:14px}
+.item.les .th{width:34px;height:34px;aspect-ratio:1;padding:0;border:2px solid var(--ink);border-radius:50%;background:#fff;display:block}
+.item.les .th img{display:none}
+.item.les .th.done{background:var(--y)}
+.crumbs{margin-bottom:10px}
+#mods .item .mini{width:100%!important;max-width:none!important}
+.access .bar,.access .track{background:#fff}
+.srow{display:flex!important;align-items:center;gap:12px;padding:12px 16px}
+.srow .n{display:none!important}
+.srow .th{order:-1;width:26px!important;height:26px!important;min-width:26px;aspect-ratio:1;padding:0;border:2px solid var(--ink);border-radius:50%;background:#fff;flex:none}
+.srow .th img{display:none}
+.srow .th.done{background:var(--y)}
+.nxt .th{border-radius:10px;overflow:hidden}
+.nxt{border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);border-radius:16px}
+.item.les .th.done:before,.srow .th.done:before{display:none!important}
+.item.les .th.done:after,.srow .th.done:after{content:"\2713"!important;display:flex!important;position:absolute!important;inset:0!important;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--ink);background:none!important;border:0!important;width:auto!important;height:auto!important;transform:none!important}
 </style>
 </head>
 <body>
@@ -291,7 +345,7 @@ function cnt(m){var n=0;m.lessons.forEach(function(l){if(done[l.id])n++});return
 function total(){var n=0;ALL.forEach(function(l){if(done[l.id])n++});return n}
 function nextLesson(){for(var i=0;i<ALL.length;i++){if(!done[ALL[i].id])return ALL[i]}return null}
 var COV={1:"uvod-u-canvu",2:"trikovi-i-savjeti",3:"osnove-dizajna",4:"nacela-grafickog-dizajna",5:"canva-za-svaki-dan",6:"organizirajte-zivot",7:"od-dizajna-do-printa"};
-function th(m,num,isDone){var c=COV[m.n];return '<div class="th'+(c?' th-img':'')+(isDone?' done':'')+'">'+(c?'<img src="/assets/ucenje-'+c+'.webp" alt="" loading="lazy">':'<small>'+esc(m.t)+'</small>')+'<b>'+num+'</b></div>'}
+function th(m,num,isDone){var c=COV[m.n];return '<div class="th'+(c?' th-img':'')+(isDone?' done':'')+'">'+(c?'<img src="/assets/ucenje-'+c+'.webp" alt="" loading="lazy">':'')+'</div>'}
 
 function renderHome(){
   var n=total(),t=ALL.length,pct=t?Math.round(n/t*100):0;
