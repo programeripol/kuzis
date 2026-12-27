@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#FFD048">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Excel greške #N/A i #DIV/0!: što znače i kako ih ukloniti | Kužiš</title>
+<meta name="description" content="Što znače greške #N/A, #DIV/0! i #VALUE! u Excelu i kako ih ukloniti funkcijom IFERROR. Primjeri s cjenikom i prosjekom, korak po korak, s animacijama.">
+<link rel="canonical" href="https://kuzis.hr/blog/excel-greske-iferror-kako-ukloniti">
+<meta property="og:title" content="Excel greške #N/A i #DIV/0!: što znače i kako ih ukloniti">
+<meta property="og:description" content="Što znače greške #N/A, #DIV/0! i #VALUE! u Excelu i kako ih ukloniti funkcijom IFERROR. Primjeri s cjenikom i prosjekom, korak po korak, s animacijama.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://kuzis.hr/assets/excel-greske-iferror-kako-ukloniti.webp">
+<meta property="og:image:alt" content="Excel greške #N/A i #DIV/0!: što znače i kako ih ukloniti">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
+<meta property="og:url" content="https://kuzis.hr/blog/excel-greske-iferror-kako-ukloniti">
+<meta property="og:site_name" content="Kužiš">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Excel greške #N/A i #DIV/0!: što znače i kako ih ukloniti">
+<meta name="twitter:description" content="Što znače greške #N/A, #DIV/0! i #VALUE! u Excelu i kako ih ukloniti funkcijom IFERROR. Primjeri s cjenikom i prosjekom, korak po korak, s animacijama.">
+<meta name="twitter:image" content="https://kuzis.hr/assets/excel-greske-iferror-kako-ukloniti.webp">
+<meta name="twitter:image:alt" content="Excel greške #N/A i #DIV/0!: što znače i kako ih ukloniti">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "Article", "image": {"@type": "ImageObject", "url": "https://kuzis.hr/assets/excel-greske-iferror-kako-ukloniti.webp", "width": 1600, "height": 900, "caption": "Excel greške #N/A i #DIV/0!: što znače i kako ih ukloniti"}, "headline": "Excel greške #N/A i #DIV/0!: što znače i kako ih ukloniti", "datePublished": "2026-12-27", "author": {"@type": "Person", "name": "Dora Šušković Stipanović", "jobTitle": "Specijalistica digitalnog marketinga"}, "publisher": {"@type": "Organization", "name": "Kužiš"}}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Što znači #N/A u Excelu?", "acceptedAnswer": {"@type": "Answer", "text": "Vrijednost nije dostupna. Najčešće funkcija pretraživanja, poput VLOOKUP-a, ne pronalazi traženu riječ ili broj u popisu."}}, {"@type": "Question", "name": "Koja je razlika između IFERROR i IFNA?", "acceptedAnswer": {"@type": "Answer", "text": "IFERROR hvata sve vrste grešaka, a IFNA samo #N/A. IFNA je sigurniji kad očekuješ samo nepronađenu vrijednost, jer ostale greške ostaju vidljive."}}, {"@type": "Question", "name": "Kako ukloniti #DIV/0! u prosjeku?", "acceptedAnswer": {"@type": "Answer", "text": "Provjeri dijeli li formula s nulom ili praznom ćelijom. Zatim dodaj uvjet s IF funkcijom ili formulu zamotaj u IFERROR i odaberi poruku ili prazno polje."}}, {"@type": "Question", "name": "Radi li IFERROR u Google Sheetsu?", "acceptedAnswer": {"@type": "Answer", "text": "Da. IFERROR i IFNA rade jednako kao u Excelu, uz razliku da se u Sheetsu argumenti često odvajaju zarezom umjesto točkom sa zarezom."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://kuzis.hr/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kuzis.hr/blog"}, {"@type": "ListItem", "position": 3, "name": "Excel i Google Sheets"}]}
+</script>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+:root { --accent:#FFD048; }
+body { font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif; color:#171412; line-height:1.6; background:#fff; }
+a { color:inherit; }
+.progress-bar { position:fixed; top:0; left:0; height:3px; width:0%; background:var(--accent); z-index:100; transition:width .1s linear; }
+header.site-header { position:sticky; top:0; z-index:50; display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; padding:18px clamp(20px,4vw,48px); background:rgba(255,255,255,.92); backdrop-filter:blur(8px); border-bottom:1px solid #f1efec; }
+header.site-header a.logo { font:800 22px/1 Inter; color:#171412; text-decoration:none; letter-spacing:-.01em; }
+header.site-header nav { display:flex; flex-wrap:wrap; gap:clamp(14px,2.6vw,28px); align-items:center; font:500 14px Inter; }
+header.site-header nav a { text-decoration:none; color:rgba(23,18,15,.72); transition:color .2s ease; }
+header.site-header nav a:hover { color:#171412; text-decoration:underline; text-underline-offset:4px; }
+header.site-header nav a.active { color:#171412; font-weight:700; border-bottom:2.5px solid #FFD048; padding-bottom:2px; }
+header.site-header nav a.cta { display:inline-flex; align-items:center; padding:10px 20px; background:#FFD048; color:#171412; border-radius:8px; font-weight:600; transition:transform .2s ease; }
+header.site-header nav a.cta:hover { transform:translateY(-2px); text-decoration:none; }
+.breadcrumb { max-width:960px; margin:0 auto; padding:24px 24px 0; font:500 13px Inter; color:rgba(23,18,15,.5); }
+.breadcrumb a { text-decoration:none; }
+.breadcrumb a:hover { color:#171412; }
+.breadcrumb .sep { margin:0 6px; }
+.breadcrumb .current { color:#171412; }
+.article-header { max-width:960px; margin:0 auto; padding:20px 24px 28px; }
+.badge, .crumb-pill { display:inline-block; font:700 11px Inter; color:#171412; background:var(--accent); padding:5px 12px; border-radius:100px; letter-spacing:.03em; text-transform:uppercase; }
+.crumb-pill { transition:filter .2s ease; }
+.crumb-pill:hover { filter:brightness(.93); }
+.badge { margin-bottom:16px; }
+.article-header h1 { margin:0 0 18px; font-weight:800; font-size:clamp(28px,4.6vw,44px); line-height:1.18; letter-spacing:-.02em; }
+.article-meta { display:flex; align-items:center; gap:12px; font:400 14px Inter; color:rgba(23,18,15,.55); }
+.hero-wrap { max-width:960px; margin:0 auto; padding:0 24px 40px; }
+.hero-frame { width:100%; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:linear-gradient(135deg,#FFD048,#fff3cf); display:flex; align-items:center; justify-content:center; }
+.hero-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+.hero-frame span { font:600 14px Inter; color:rgba(23,18,15,.45); padding:0 24px; text-align:center; }
+.layout-grid { max-width:960px; margin:0 auto; padding:0 24px clamp(48px,7vw,72px); display:grid; grid-template-columns:1fr 200px; gap:56px; }
+@media (max-width:800px) { .layout-grid { grid-template-columns:1fr; } .toc-aside { display:none; } }
+article.post-body { min-width:0; max-width:680px; }
+article.post-body .lead { margin:0 0 22px; font-weight:500; font-size:19px; line-height:1.7; color:#171412; }
+.section-head { display:flex; gap:16px; align-items:center; margin:36px 0 14px; }
+.section-num { flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; background:var(--accent); font:800 14px Inter; color:#171412; }
+.section-head h2 { margin:0; font-weight:800; font-size:24px; line-height:1.3; letter-spacing:-.01em; }
+article.post-body p { margin:0 0 18px; font:400 16px/1.75 Inter; color:rgba(23,18,15,.8); }
+article.post-body ul { margin:0 0 18px; padding-left:22px; font:400 16px/1.85 Inter; color:rgba(23,18,15,.8); }
+article.post-body li { margin-bottom:6px; }
+.pull-quote { margin:28px 0; padding:22px 24px; background:color-mix(in srgb, var(--accent) 18%, white); border-radius:14px; border-left:4px solid var(--accent); }
+.pull-quote p { margin:0 !important; font:500 16px/1.6 Inter; font-style:italic; color:#171412 !important; }
+.faq-block { margin:40px 0 0; }
+.faq-block h2 { margin:0 0 18px; font-weight:800; font-size:22px; letter-spacing:-.01em; }
+
+
+
+.tag-chips { margin:36px 0 0; display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.tag-chips .label { font:600 13px Inter; color:rgba(23,18,15,.5); margin-right:4px; }
+.tag-chips a { text-decoration:none; padding:7px 14px; border-radius:100px; background:#FFF8E1; color:#171412; font:600 13px Inter; transition:background .2s ease,transform .15s ease; }
+.tag-chips a:hover { background:#FFD048; transform:translateY(-2px); }
+.engage-row { margin:40px 0 0; padding-top:24px; border-top:1px solid rgba(23,18,15,.1); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+.engage-row .label { font:600 14px Inter; color:#171412; }
+.engage-actions { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+.like-btn { display:flex; align-items:center; gap:8px; padding:9px 16px; border-radius:100px; border:1.5px solid rgba(23,18,15,.15); background:#FFFFFF; color:#171412; font:600 13.5px Inter; cursor:pointer; transition:transform .15s ease,background .2s ease,border-color .2s ease; }
+.like-btn:hover { transform:translateY(-2px); }
+.like-btn.liked { background:#FFD048; border-color:#FFD048; }
+.divider-v { width:1px; height:22px; background:rgba(23,18,15,.12); }
+.icon-btn { display:flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:50%; background:#FFF8E1; color:#171412; text-decoration:none; border:none; cursor:pointer; transition:background .2s ease,transform .2s ease; }
+.icon-btn:hover { background:#FFD048; transform:translateY(-2px); }
+.toast-msg { margin-top:8px; text-align:right; font:500 13px Inter; color:rgba(23,18,15,.5); min-height:18px; }
+.post-body h2, .faq-block, .src-list { scroll-margin-top:112px; }
+.toc-aside { min-width:0; }
+.toc-box { position:sticky; top:96px; padding:20px; border:1px solid rgba(23,18,15,.14); border-radius:14px; }
+.toc-box .toc-label { font:700 12px Inter; color:#171412; letter-spacing:.06em; text-transform:uppercase; margin-bottom:14px; }
+.toc-box nav { display:flex; flex-direction:column; gap:2px; font:500 13.5px Inter; }
+.toc-box nav a { text-decoration:none; padding:6px 0 6px 12px; border-left:2px solid transparent; color:rgba(23,18,15,.6); transition:color .2s ease,border-color .2s ease; }
+.toc-box nav a:hover { color:#171412; }
+.toc-box nav a.active { color:#171412; border-left-color:var(--accent); }
+.related-section { padding:0 24px clamp(56px,8vw,80px); }
+.related-inner { max-width:1120px; margin:0 auto; }
+.related-inner h2 { margin:0 0 22px; font-weight:800; font-size:clamp(19px,2.4vw,24px); letter-spacing:-.01em; }
+.related-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
+.related-card { display:flex; flex-direction:column; height:100%; text-decoration:none; color:inherit; border-radius:16px; overflow:hidden; border:1px solid rgba(23,18,15,.08); transition:transform .25s ease,box-shadow .25s ease; }
+.related-card:hover { transform:translateY(-4px); box-shadow:0 14px 28px rgba(23,18,15,.1); }
+.related-card .thumb { width:100%; aspect-ratio:16/9; background:#FFF8E1; }
+.related-card .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+.related-card .rc-body { display:flex; flex-direction:column; flex:1; padding:18px; }
+.rc-badge{display:inline-block;align-self:flex-start;font:600 11.5px Inter;color:#A8790A;border-bottom:3px solid #FFC93C;padding:0 0 3px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.rc-badge[data-cat="Excel i Google Sheets"]{color:#5E8C4A;border-bottom-color:#9FC58C}
+.rc-badge[data-cat="Web dizajn"]{color:#6F55B8;border-bottom-color:#D8C8F7}
+.rc-badge[data-cat="SEO"]{color:#2E7FA8;border-bottom-color:#8ECAE6}
+.rc-badge[data-cat="Claude"]{color:#8A3D1F;border-bottom-color:#D97757}
+.related-card h3 { margin:0 0 8px; font-weight:700; font-size:16px; line-height:1.35; letter-spacing:-.005em; }
+.related-card .rc-meta { margin-top:auto; font:400 12.5px Inter; color:rgba(23,18,15,.5); }
+footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px solid rgba(255,255,255,.1); }
+.footer-grid { max-width:1120px; margin:0 auto 40px; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:32px; }
+@media (max-width:860px) { .footer-grid { grid-template-columns:repeat(3,1fr)!important; } footer.site-footer{padding:44px 20px 26px!important} .footer-grid{gap:14px!important;margin-bottom:32px!important} .footer-grid>div:first-child{grid-column:1/-1!important;margin-bottom:12px} header.site-header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important} }
+.footer-grid .brand { font:800 22px Inter; color:#FFFFFF; margin-bottom:34px; }
+.footer-grid .brand img { height:35px; margin:-12px 0; filter:brightness(0) invert(1); display:block; }
+.footer-grid p { font:400 14px/1.6 Inter; color:rgba(255,255,255,.5); max-width:260px; margin-bottom:20px; }
+.footer-cta { display:inline-flex; align-items:center; justify-content:center; padding:11px 20px; background:#FFD048; color:#171412; border-radius:8px; font:600 13.5px Inter; text-decoration:none; transition:transform .25s ease; }
+.footer-cta:hover { transform:translateY(-2px); }
+.footer-col-title { font:700 12px Inter; color:rgba(255,255,255,.4); margin-bottom:16px; text-transform:uppercase; letter-spacing:.08em; }
+.footer-links { display:flex; flex-direction:column; gap:12px; font:400 14.5px Inter; color:rgba(255,255,255,.7); }
+.footer-links a { text-decoration:none; color:inherit; transition:color .2s ease; }
+.footer-links a:hover { color:#FFD048; }
+.footer-bottom { max-width:1120px; margin:0 auto; padding-top:24px; border-top:1px solid rgba(255,255,255,.1); display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; font:400 13px Inter; color:rgba(255,255,255,.4); }
+.footer-bottom a { text-decoration:none; color:inherit; transition:color .2s ease; }
+.footer-bottom a:hover { color:#FFD048; }
+.footer-bottom-links { display:flex; gap:20px; }
+.back-to-top { position:fixed; right:24px; bottom:24px; width:46px; height:46px; border-radius:50%; background:#FFD048; color:#171412; border:none; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(23,18,15,.28); opacity:0; transform:translateY(12px) scale(.9); pointer-events:none; transition:opacity .3s ease,transform .3s ease; z-index:60; }
+.back-to-top.visible { opacity:1; transform:translateY(0) scale(1); pointer-events:auto; }
+.cta-underline { position:relative; text-decoration:none; padding-bottom:3px; display:inline-block; }
+.cta-underline::after { content:''; position:absolute; left:0; bottom:0; width:100%; height:1.5px; background:#FFD048; border-radius:2px; transform:scaleX(0); transform-origin:left; transition:transform .35s cubic-bezier(.4,0,.2,1); }
+.cta-underline:hover::after { transform:scaleX(1); }
+.cta-underline:hover { transform:translateY(-1px); transition:transform .3s ease; }
+@keyframes underline-swipe { 0%{transform:scaleX(1)} 45%{transform:scaleX(0)} 100%{transform:scaleX(1)} }
+.faq-item { margin:0 0 12px; border:1px solid color-mix(in srgb, var(--accent) 45%, white); border-radius:10px; overflow:hidden; }
+.faq-item summary { list-style:none; cursor:pointer; padding:16px 44px 16px 18px; position:relative; font:500 16px Inter; color:#171412; }
+.faq-item summary::-webkit-details-marker { display:none; }
+.faq-item summary::after { content:''; position:absolute; right:16px; top:50%; width:14px; height:9px; background-color:var(--accent); -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5l5.5 6 5.5-6' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='M1.5 1.5l5.5 6 5.5-6' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat; transform:translateY(-50%); transition:transform .25s ease; }
+.faq-item[open] summary::after { transform:translateY(-50%) rotate(180deg); }
+.faq-item p { margin:0; padding:0 18px 18px; font:400 16px/1.75 Inter; color:rgba(23,18,15,.8); }
+  .kz-hamb{display:none}
+  #kz-nav-toggle{display:none}
+  @media (max-width:860px){
+    .kz-nav{display:none!important;position:fixed!important;top:0;left:0;right:0;bottom:0;height:100vh!important;height:100dvh!important;flex-direction:column!important;align-items:stretch!important;flex-wrap:nowrap!important;gap:0!important;background:#fff;padding:84px 24px 22px;margin:0;overflow-y:auto;z-index:40}
+    .kz-nav a{width:100%!important;padding:18px 0!important;font-size:24px!important}
+    .kz-nav a.active{width:auto!important;display:inline-block!important;align-self:flex-start!important}
+    .kz-nav a.cta{width:auto!important;align-self:flex-start!important;font-size:0!important;background:#FFD048!important;color:#171412!important;border-radius:9px!important;border:2px solid #171412!important;padding:9px 20px!important;box-shadow:0 6px 16px rgba(23,18,15,.22)!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;margin-top:6px!important}
+    .kz-nav a.cta::after{content:"Javite se";font:700 14px Inter;color:#171412}
+    .kz-hamb{display:flex;flex-direction:column;justify-content:center;gap:5px;width:36px;height:36px;cursor:pointer;margin-left:auto;flex-shrink:0}
+    .kz-hamb span{display:block;width:24px;height:2.5px;background:#171412;border-radius:2px;transition:transform .2s ease,opacity .2s ease}
+    #kz-nav-toggle:checked ~ .kz-nav{display:flex!important}
+    #kz-nav-toggle:checked ~ .kz-hamb span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+    #kz-nav-toggle:checked ~ .kz-hamb span:nth-child(2){opacity:0}
+    #kz-nav-toggle:checked ~ .kz-hamb span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+    header.site-header img[alt="Kužiš"]{height:35px!important;margin:-12px 0!important}
+  }
+</style>
+<link rel="stylesheet" href="/assets/mobile-nav.css">
+<script defer src="/assets/nav-behavior.js"></script>
+<style id="kz-space">article.post-body p{margin:0 0 24px;line-height:1.85}article.post-body .lead{margin:0 0 30px}article.post-body ul,article.post-body ol{margin:0 0 30px}article.post-body li{margin-bottom:12px}.section-head{margin:60px 0 24px}article.post-body h3{margin:40px 0 14px}.faq-block{margin:64px 0 0}.faq-block h2{margin:0 0 24px}.src-list{margin:64px 0 0}.src-list h2{margin:0 0 18px}.src-list p{margin:0 0 16px!important}.src-list ul{margin:0 0 12px}.src-list li{margin-bottom:6px}</style></head>
+<body style="--accent:#9FC58C;">
+
+<div class="progress-bar"></div>
+
+<header class="site-header">
+  <a class="logo" href="/"><img src="/assets/logo.png" alt="Kužiš" style="height:44px;margin:-15px 0;display:block"></a>
+<input type="checkbox" id="kz-nav-toggle"><label for="kz-nav-toggle" class="kz-hamb" aria-label="Izbornik"><span></span><span></span><span></span></label>
+    <nav class="kz-nav">
+      <a href="/">Početna</a>
+      <a href="/edukacije">Edukacije</a>
+      <a href="/za-tvrtke">Za tvrtke</a>
+      <a href="/mentorstvo">Mentorstvo</a>
+      <a href="/izrada-web-stranica">Web stranice</a><a href="/o-nama">O nama</a>
+      <a href="/blog" class="active">Blog</a>
+      <a href="/kontakt" class="cta">Pošaljite upit</a>
+    </nav>
+</header>
+
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">Početna</a>
+  <span class="sep">/</span>
+  <a href="/blog">Blog</a>
+  <span class="sep">/</span>
+  <a class="crumb-pill" href="/blog">Excel i Google Sheets</a>
+</nav>
+
+<header class="article-header">
+  <h1>Excel greške #N/A i #DIV/0!: što znače i kako ih ukloniti</h1>
+  <div class="article-meta">
+    <time datetime="2026-12-27">27. pro 2026.</time>
+    <span>3 min čitanja</span><span>Dora Šušković Stipanović</span></div>
+</header>
+
+<div class="hero-wrap">
+    <div class="hero-frame"><img src="/assets/excel-greske-iferror-kako-ukloniti.webp" alt="Excel greške #N/A i #DIV/0!: što znače i kako ih ukloniti" width="1600" height="900" fetchpriority="high"></div>
+</div>
+
+<div class="layout-grid">
+  <article class="post-body">
+    <p class="lead">Greška u ćeliji nije kvar, nego poruka da formula ne može izračunati rezultat. #N/A znači da traženo nije pronađeno, #DIV/0! da se dijeli s nulom ili praznom ćelijom, a #VALUE! da formula umjesto broja dobiva tekst. Ukloniš ih tako da popraviš uzrok ili da formulu zamotaš u IFERROR, koji umjesto greške prikaže poruku koju sam odabereš.</p>
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2 id="greska-na">Što znači #N/A i kako ga ukloniti?</h2>
+      </div>
+      <p>#N/A dolazi od riječi „not available”, nedostupno. Najčešće se pojavi kod funkcija koje nešto traže, poput <a href="/blog/excel-vlookup-xlookup-pocetnici">VLOOKUP-a i XLOOKUP-a</a>, kad traženog nema u popisu.</p>
+      <p>Primjer: cjenik ima Torbu, Šal, Kapu i Ruksak. U ćeliji E3 stoji <code>=VLOOKUP(D3;A2:B5;2;0)</code>, a u D3 piše Ceger. Takvog proizvoda u cjeniku nema, pa je rezultat #N/A.</p>
+      <figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-greske-korak-1.gif" alt="Animirani prikaz: VLOOKUP vraća #N/A jer tražena riječ nije u popisu" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">#N/A: formula traži riječ koje nema u popisu</figcaption></figure>
+      <p>Što možeš učiniti: provjeri pravopis i razmake na kraju riječi, dodaj proizvod u popis ili prihvati da ga nema i prikaži poruku, kao u četvrtom odjeljku.</p>
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2 id="greska-div0">Zašto se pojavljuje #DIV/0!?</h2>
+      </div>
+      <p>Dijeliti se s nulom ne može, pa Excel umjesto rezultata javlja #DIV/0!. Tipičan primjer je prosječan iznos po narudžbi: prihod podijeljen s brojem narudžbi. U mjesecu u kojem nije bilo narudžbi ta je ćelija nula.</p>
+      <p>U ćeliji D4 formula <code>=B4/C4</code> dijeli prihod 0 s brojem narudžbi 0 i vrati grešku. Isto se događa kad dijeliš praznom ćelijom ili kad funkcija AVERAGE nema nijedan broj za prosjek.</p>
+      <figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-greske-korak-2.gif" alt="Animirani prikaz: dijeljenje s nulom daje #DIV/0!" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">#DIV/0!: formula dijeli s ćelijom u kojoj je nula</figcaption></figure>
+      <p>Rješenje je prvo provjeriti nulu: <code>=IF(C4=0;"";B4/C4)</code> upiše prazno polje kad nema narudžbi, a inače izračuna prosjek. Kako IF radi, objašnjeno je u članku o <a href="/blog/excel-if-funkcija-pocetnici">IF funkciji</a>.</p>
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2 id="ostale-greske">Što znače #VALUE!, #REF! i #NAME?</h2>
+      </div>
+      <p>#VALUE! znači da formula dobiva tekst tamo gdje očekuje broj. Ako u ćeliju s količinom upišeš riječ dvije umjesto 2, formula <code>=B3*C3</code> ne može množiti i vrati #VALUE!. Popravak je upisati broj.</p>
+      <p>Preostale dvije greške rjeđe zbunjuju, ali ih vrijedi prepoznati:</p>
+      <figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-greske-korak-3.gif" alt="Animirani prikaz: množenje teksta daje #VALUE!" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">#VALUE!: u ćeliji B3 piše riječ umjesto broja</figcaption></figure>
+      <ul><li><strong>#REF!</strong> znači da formula pokazuje na ćeliju, redak ili stupac koji je obrisan. Najčešće pomaže poništavanje brisanja (Ctrl + Z) ili ponovni upis raspona.</li><li><strong>#NAME?</strong> znači da Excel ne prepoznaje naziv u formuli. Uzrok je obično tipfeler u imenu funkcije, tekst bez navodnika ili funkcija koje starija verzija programa nema.</li></ul>
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2 id="iferror">Kako IFERROR zamjenjuje grešku porukom?</h2>
+      </div>
+      <p>IFERROR zamota postojeću formulu i kaže što prikazati ako ona vrati grešku. Piše se <code>=IFERROR(formula; poruka)</code>. Za cjenik iz prvog primjera to izgleda ovako:</p>
+      <p><code>=IFERROR(VLOOKUP(D3;A2:B5;2;0);"nema u cjeniku")</code></p>
+      <figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-greske-korak-4.gif" alt="Animirani prikaz: IFERROR zamjenjuje grešku porukom nema u cjeniku" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">IFERROR umjesto greške prikaže poruku koju sam odabereš</figcaption></figure>
+      <p>Ako je proizvod u popisu, vidiš cijenu. Ako nije, umjesto #N/A piše nema u cjeniku. Poruka može biti bilo što: prazno polje (dva navodnika bez razmaka), nula ili kratka napomena.</p>
+      <p>Postoji i uža varijanta, IFNA, koja hvata samo #N/A. Piše se isto: <code>=IFNA(formula; poruka)</code>. Obje funkcije rade u Excelu i u Google Sheetsu.</p>
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2 id="kad-iferror-nije-dobar">Kada IFERROR nije dobar izbor?</h2>
+      </div>
+      <p>IFERROR sakrije svaku grešku, pa i onu koju bi trebalo vidjeti. Ako u formuli pogriješiš raspon ili obrišeš stupac, umjesto upozorenja dobiješ mirnu poruku i krivi rezultati prođu neprimijećeni.</p>
+      <p>Zato vrijedi pravilo: prvo popravi uzrok, a poruku dodaj tek kad znaš da je greška očekivana, kao kad proizvoda doista nema u cjeniku. Ako očekuješ samo #N/A, bolje je koristiti IFNA, jer će ostale greške i dalje biti vidljive.</p>
+      <p>Pazi i na stupac s porukama: ako ćeliju s riječima množiš ili zbrajaš operatorom +, javit će se #VALUE!, dok ih funkcija SUM jednostavno preskače.</p>
+      <div class="faq-block" id="faq">
+        <h2>Najčešća pitanja</h2>
+        <details class="faq-item">
+          <summary><span class="faq-q">Što znači #N/A u Excelu?</span></summary>
+          <p>Vrijednost nije dostupna. Najčešće funkcija pretraživanja, poput VLOOKUP-a, ne pronalazi traženu riječ ili broj u popisu.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q">Koja je razlika između IFERROR i IFNA?</span></summary>
+          <p>IFERROR hvata sve vrste grešaka, a IFNA samo #N/A. IFNA je sigurniji kad očekuješ samo nepronađenu vrijednost, jer ostale greške ostaju vidljive.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q">Kako ukloniti #DIV/0! u prosjeku?</span></summary>
+          <p>Provjeri dijeli li formula s nulom ili praznom ćelijom. Zatim dodaj uvjet s IF funkcijom ili formulu zamotaj u IFERROR i odaberi poruku ili prazno polje.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q">Radi li IFERROR u Google Sheetsu?</span></summary>
+          <p>Da. IFERROR i IFNA rade jednako kao u Excelu, uz razliku da se u Sheetsu argumenti često odvajaju zarezom umjesto točkom sa zarezom.</p>
+        </details>
+      </div>
+<div style="margin:36px 0 0;padding:20px 22px;border:1px solid rgba(23,18,15,.1);border-radius:14px;display:flex;gap:16px;align-items:flex-start">
+  <img src="/assets/dora-autorica.jpg" alt="Dora Šušković Stipanović" width="44" height="44" loading="lazy" style="flex-shrink:0;width:44px;height:44px;border-radius:50%;object-fit:cover">
+  <div>
+    <div style="font:700 15px Inter;color:#171412;margin-bottom:4px">O autorici</div>
+    <p style="margin:0;font:400 14.5px/1.7 Inter;color:rgba(23,18,15,.75)">Dora Šušković Stipanović radi kao specijalistica digitalnog marketinga u jednom od najvećih webshopova u Hrvatskoj, uz freelance projekte u marketingu i web dizajnu. Vodila je Canva AI edukacije za međunarodnu tvrtku i javnu instituciju, a kroz Kužiš dijeli praktične digitalne alate i AI savjete za male biznise i obrte.</p>
+  </div>
+</div>
+<div class="engage-row">
+        <div class="label">Svidio vam se članak?</div>
+        <div class="engage-actions">
+          <button class="like-btn" type="button" aria-label="Sviđa mi se">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.6l-1-1a5.5 5.5 0 00-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 000-7.8z"></path></svg>
+            <span class="like-count">0</span>
+          </button>
+          <div class="divider-v"></div>
+          <button class="icon-btn" type="button" data-action="native-share" aria-label="Podijeli" style="display:none;width:auto;border-radius:100px;padding:9px 16px;gap:8px;background:#FFFFFF;border:1.5px solid rgba(23,18,15,.15)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"></line><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line></svg>
+            <span>Podijeli</span>
+          </button>
+          <a class="icon-btn" href="#" data-share-linkedin target="_blank" rel="noopener" aria-label="Podijeli na LinkedInu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.9 8.65 21 11.3 21 14.1V21h-4v-6c0-1.43-.03-3.27-2-3.27-2 0-2.3 1.56-2.3 3.16V21H9z"></path></svg>
+          </a>
+          <button class="icon-btn" type="button" data-action="share-instagram" aria-label="Podijeli na Instagramu" title="Podijeli na Instagramu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+          </button>
+          <a class="icon-btn" href="#" data-share-email aria-label="Podijeli e-mailom">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>
+          </a>
+          <button class="icon-btn" type="button" data-action="copy-link" aria-label="Kopiraj poveznicu" title="Kopiraj poveznicu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.07 0l2-2a5 5 0 00-7.07-7.07l-1.14 1.13"></path><path d="M14 11a5 5 0 00-7.07 0l-2 2a5 5 0 007.07 7.07l1.13-1.13"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class="toast-msg"></div>
+  </article>
+    <aside class="toc-aside">
+      <div class="toc-box">
+        <div class="toc-label">Sadržaj</div>
+        <nav aria-label="Sadržaj članka">
+          <a href="#greska-na" data-toc-target="greska-na">Što znači #N/A i kako ga ukloniti?</a>
+          <a href="#greska-div0" data-toc-target="greska-div0">Zašto se pojavljuje #DIV/0!?</a>
+          <a href="#ostale-greske" data-toc-target="ostale-greske">Što znače #VALUE!, #REF! i #NAME?</a>
+          <a href="#iferror" data-toc-target="iferror">Kako IFERROR zamjenjuje grešku porukom?</a>
+          <a href="#kad-iferror-nije-dobar" data-toc-target="kad-iferror-nije-dobar">Kada IFERROR nije dobar izbor?</a>
+          <a href="#faq" data-toc-target="faq">Najčešća pitanja</a>
+</nav>
+      </div>
+    </aside>
+</div>
+
+<div style="padding:0 24px clamp(48px,6vw,72px)"><style>.kz-cta2{max-width:1120px;margin:0 auto;box-sizing:border-box;background:#fff;border:2.5px solid #171412;border-radius:28px 22px 30px 20px;box-shadow:7px 7px 0 var(--c);padding:clamp(22px,3vw,32px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}.kz-cta2-t{flex:1 1 380px;min-width:0}.kz-cta2-k{display:inline-block;background:var(--c);border:2px solid #171412;border-radius:8px;padding:3px 10px;font:700 12px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#171412}.kz-cta2-h{margin:12px 0 8px;font:800 clamp(22px,3vw,28px)/1.2 'Baloo 2',Inter,sans-serif;color:#171412}.kz-cta2-p{margin:0;font:400 15.5px/1.55 Inter,sans-serif;color:rgba(23,18,15,.78)}.kz-cta2-b{display:flex;align-items:center}.kz-cta2-b a.kz-cta2-main{display:inline-flex;align-items:center;justify-content:center;padding:14px 28px;background:#FFD048;color:#171412;border:2.5px solid #171412;border-radius:10px;font:700 15px Inter,sans-serif;text-decoration:none;box-shadow:5px 5px 0 #171412;transition:transform .2s ease}.kz-cta2-b a.kz-cta2-main:hover{transform:translateY(-2px)}.kz-cta2-b a.kz-cta2-sec{font:600 14px Inter,sans-serif;color:#171412;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;text-decoration-color:var(--c)}@media(max-width:640px){.kz-cta2-b{width:100%}.kz-cta2-b a.kz-cta2-main{width:100%;box-sizing:border-box}}</style><aside class="kz-cta2" style="--c:#9FC58C"><div class="kz-cta2-t"><span class="kz-cta2-k">Edukacije</span><p class="kz-cta2-h">Treba ti pomoć s tablicama?</p><p class="kz-cta2-p">Praktične edukacije i mentorstvo za obrte i tvrtke, s primjerima iz svog posla.</p></div><div class="kz-cta2-b"><a class="kz-cta2-main" href="/edukacije">Pogledaj edukacije</a></div></aside></div>
+  <section class="related-section" data-current-href="/blog/excel-greske-iferror-kako-ukloniti">
+    <div class="related-inner">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px">
+        <h2 style="margin:0">Nastavite čitati</h2>
+        <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
+      </div>
+      <div class="related-grid" id="related-grid">
+        <a class="related-card" href="/blog/excel-vlookup-xlookup-pocetnici">
+          <div class="thumb"><img src="/assets/excel-vlookup-xlookup-pocetnici.webp" alt="Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP, HLOOKUP i XLOOKUP za apsolutne početnike)" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge" data-cat="Excel i Google Sheets">Excel i Google Sheets</div>
+            <h3>Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP, HLOOKUP i XLOOKUP za apsolutne početnike)</h3>
+            <div class="rc-meta">24. srp 2026.&ensp;&ensp;6 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/excel-if-funkcija-pocetnici">
+          <div class="thumb"><img src="/assets/excel-if-funkcija-pocetnici.webp" alt="Kako da tablica sama donese odluku: IF funkcija za apsolutne početnike" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge" data-cat="Excel i Google Sheets">Excel i Google Sheets</div>
+            <h3>Kako da tablica sama donese odluku: IF funkcija za apsolutne početnike</h3>
+            <div class="rc-meta">23. kol 2026.&ensp;&ensp;5 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/excel-average-prosjek-pocetnici">
+          <div class="thumb"><img src="/assets/excel-average-prosjek-pocetnici.webp" alt="Kako izračunati prosjek u Excelu i Google Sheetsu (AVERAGE za apsolutne početnike)" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge" data-cat="Excel i Google Sheets">Excel i Google Sheets</div>
+            <h3>Kako izračunati prosjek u Excelu i Google Sheetsu (AVERAGE za apsolutne početnike)</h3>
+            <div class="rc-meta">19. srp 2026.&ensp;&ensp;5 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/excel-ifs-funkcija-vise-uvjeta">
+          <div class="thumb"><img src="/assets/excel-ifs-funkcija-vise-uvjeta.webp" alt="Excel IFS funkcija: više uvjeta bez gniježđenja IF-ova" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge" data-cat="Excel i Google Sheets">Excel i Google Sheets</div>
+            <h3>Excel IFS funkcija: više uvjeta bez gniježđenja IF-ova</h3>
+            <div class="rc-meta">27. pro 2026.&ensp;&ensp;4 min čitanja</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="brand"><img src="/assets/logo.png" alt="Kužiš"></div>
+      <p>Praktična digitalna rješenja, sustavi, optimizacija procesa, edukacije i mentorstvo za organizacije koje žele raditi bolje i brže.</p>
+      <a class="footer-cta" href="/kontakt">Pošaljite upit</a>
+    </div>
+    <div>
+      <div class="footer-col-title">Program</div>
+      <div class="footer-links">
+        <a href="/edukacije">Edukacije</a>
+        <a href="/za-tvrtke">Za tvrtke</a>
+        <a href="/mentorstvo">Mentorstvo</a>
+        <a href="/o-nama">O nama</a>
+        <a href="/blog">Blog</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Kontakt</div>
+      <div class="footer-links">
+        <a href="mailto:info@kuzis.hr">info@kuzis.hr</a>
+        <a href="#">LinkedIn</a>
+        <a href="/kontakt">Pošaljite upit</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Pratite nas</div>
+      <div class="footer-links">
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Kužiš. Sva prava pridržana.</span>
+    <span class="footer-bottom-links">
+      <a href="#">Uvjeti korištenja</a>
+      <a href="#">Privatnost</a>
+    </span>
+  </div>
+</footer>
+
+<button class="back-to-top" type="button" aria-label="Povratak na vrh">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+</button>
+
+<script>
+(function () {
+  var progressBar = document.querySelector('.progress-bar');
+  var articleEl = document.querySelector('.post-body');
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc-box nav a'));
+  var backToTop = document.querySelector('.back-to-top');
+  var sectionEls = tocLinks.map(function (l) { return document.getElementById(l.getAttribute('data-toc-target')); });
+
+  function onScroll() {
+    if (articleEl) {
+      var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      var articleBottom = articleEl.offsetTop + articleEl.offsetHeight;
+      var total = articleBottom - window.innerHeight;
+      var progress = total > 0 ? Math.min(100, Math.max(0, (scrollTop / total) * 100)) : 0;
+      if (progressBar) progressBar.style.width = progress.toFixed(1) + '%';
+    }
+    var active = 0;
+    sectionEls.forEach(function (el, i) {
+      if (el && el.getBoundingClientRect().top < 140) active = i;
+    });
+    tocLinks.forEach(function (l, i) { l.classList.toggle('active', i === active); });
+
+    var doc = document.documentElement;
+    var scrollable = doc.scrollHeight - window.innerHeight;
+    var showTop = scrollable > 0 && (window.scrollY / scrollable) > 0.66;
+    if (backToTop) backToTop.classList.toggle('visible', showTop);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  if (backToTop) {
+    backToTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  var toast = document.querySelector('.toast-msg');
+  var toastTimer;
+  function flashToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.textContent = ''; }, 2200);
+  }
+
+  var likeBtn = document.querySelector('.like-btn');
+  if (likeBtn) {
+    var liked = false;
+    var countEl = likeBtn.querySelector('.like-count');
+    var baseCount = parseInt(countEl ? countEl.textContent : '0', 10) || 0;
+    likeBtn.addEventListener('click', function () {
+      liked = !liked;
+      likeBtn.classList.toggle('liked', liked);
+      if (countEl) countEl.textContent = String(baseCount + (liked ? 1 : 0));
+    });
+  }
+
+  var url = window.location.href;
+  var pageTitle = document.title;
+  var copyLinkBtn = document.querySelector('[data-action="copy-link"]');
+  if (copyLinkBtn) {
+    copyLinkBtn.addEventListener('click', function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
+      flashToast('Poveznica kopirana!');
+    });
+  }
+  var igBtn = document.querySelector('[data-action="share-instagram"]');
+  if (igBtn) {
+    igBtn.addEventListener('click', function () {
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
+      flashToast('Link kopiran - zalijepite ga u Instagram Story ili poruku.');
+    });
+  }
+  var nativeShareBtn = document.querySelector('[data-action="native-share"]');
+  if (nativeShareBtn) {
+    if (navigator.share) {
+      nativeShareBtn.style.display = 'flex';
+      nativeShareBtn.addEventListener('click', function () {
+        navigator.share({ title: pageTitle, url: url }).catch(function () {});
+      });
+    } else {
+      nativeShareBtn.style.display = 'none';
+    }
+  }
+})();
+
+document.querySelector('[data-share-linkedin]').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(window.location.href);
+document.querySelector('[data-share-email]').href = 'mailto:?subject=' + encodeURIComponent(document.title) + '&body=' + encodeURIComponent(window.location.href);
+</script>
+
+<script>
+(function () {
+  var grid = document.getElementById('related-grid');
+  var section = document.querySelector('.related-section');
+  if (!grid || !section) return;
+  if (grid.querySelector('a.related-card')) return;
+  var currentHref = section.getAttribute('data-current-href') || '';
+  var pillEl = document.querySelector('.crumb-pill');
+  var currentCategory = pillEl ? pillEl.textContent.trim() : '';
+  fetch('/assets/posts.json').then(function (r) { return r.json(); }).then(function (posts) {
+    var others = posts.filter(function (p) { return p.href !== currentHref; });
+    var sameCat = others.filter(function (p) { return p.category === currentCategory; });
+    var rest = others.filter(function (p) { return p.category !== currentCategory; });
+    var picks = sameCat.concat(rest).slice(0, 3);
+    if (!picks.length) return;
+    grid.innerHTML = picks.map(function (p) {
+      var alt = String(p.title).replace(/"/g, '&quot;');
+      return '<a class="related-card" href="' + p.href + '">' +
+        '<div class="thumb"><img src="' + p.img + '" alt="' + alt + '" loading="lazy"></div>' +
+        '<div class="rc-body"><div class="rc-badge" data-cat="' + p.category + '">' + p.category + '</div><h3>' + p.title + '</h3>' +
+        '<div class="rc-meta">' + p.date + '&ensp;&ensp;' + p.readingTime + ' min \u010ditanja</div></div></a>';
+    }).join('');
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

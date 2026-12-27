@@ -10,28 +10,28 @@
 <meta name="theme-color" content="#FFD048">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
-<title>Pivot tablice za početnike: sažmi podatke brzo | Kužiš</title>
-<meta name="description" content="Pivot tablica pretvara tisuće redaka u kratak, jasan sažetak bez ijedne formule. Objašnjeno korak po korak, s primjerom prodaje po mjesecima.">
+<title>Pivot tablica u Excelu: sažetak tisuća redaka bez formula | Kužiš</title>
+<meta name="description" content="Pivot tablica pretvara tisuće redaka u kratak sažetak po proizvodu i mjesecu, bez formula. Korak po korak u Excelu i Google Sheetsu, s primjerom prodaje.">
 <link rel="canonical" href="https://kuzis.hr/blog/excel-pivot-tablice-pocetnici">
-<meta property="og:title" content="Pivot tablice u Excelu i Google Sheetsu: sažetak od 1000 redaka za 5 minuta">
-<meta property="og:description" content="Pivot tablica pretvara tisuće redaka u kratak, jasan sažetak bez ijedne formule. Objašnjeno korak po korak, s primjerom prodaje po mjesecima.">
+<meta property="og:title" content="Pivot tablica u Excelu: sažetak tisuća redaka bez formula">
+<meta property="og:description" content="Pivot tablica pretvara tisuće redaka u kratak sažetak po proizvodu i mjesecu, bez formula. Korak po korak u Excelu i Google Sheetsu, s primjerom prodaje.">
 <meta property="og:type" content="article">
 <meta property="og:image" content="https://kuzis.hr/assets/excel-pivot-tablice-pocetnici.webp">
-<meta property="og:image:alt" content="Pivot tablice u Excelu i Google Sheetsu: sažetak od 1000 redaka za 5 minuta">
-<meta property="og:image:width" content="1672">
-<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="Pivot tablica u Excelu: sažetak tisuća redaka bez formula">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="900">
 <meta property="og:url" content="https://kuzis.hr/blog/excel-pivot-tablice-pocetnici">
 <meta property="og:site_name" content="Kužiš">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Pivot tablice u Excelu i Google Sheetsu: sažetak od 1000 redaka za 5 minuta">
-<meta name="twitter:description" content="Pivot tablica pretvara tisuće redaka u kratak, jasan sažetak bez ijedne formule. Objašnjeno korak po korak, s primjerom prodaje po mjesecima.">
+<meta name="twitter:title" content="Pivot tablica u Excelu: sažetak tisuća redaka bez formula">
+<meta name="twitter:description" content="Pivot tablica pretvara tisuće redaka u kratak sažetak po proizvodu i mjesecu, bez formula. Korak po korak u Excelu i Google Sheetsu, s primjerom prodaje.">
 <meta name="twitter:image" content="https://kuzis.hr/assets/excel-pivot-tablice-pocetnici.webp">
-<meta name="twitter:image:alt" content="Pivot tablice u Excelu i Google Sheetsu: sažetak od 1000 redaka za 5 minuta">
+<meta name="twitter:image:alt" content="Pivot tablica u Excelu: sažetak tisuća redaka bez formula">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "image": {"@type": "ImageObject", "url": "https://kuzis.hr/assets/excel-pivot-tablice-pocetnici.webp", "width": 1600, "height": 900, "caption": "Pivot tablice u Excelu i Google Sheetsu: sažetak od 1000 redaka za 5 minuta"}, "headline": "Pivot tablice u Excelu i Google Sheetsu: sažetak od 1000 redaka za 5 minuta", "datePublished": "2026-07-25", "author": {"@type": "Person", "name": "Dora Šušković Stipanović", "jobTitle": "Specijalistica digitalnog marketinga"}, "publisher": {"@type": "Organization", "name": "Kužiš"}}
+{"@context": "https://schema.org", "@type": "Article", "image": {"@type": "ImageObject", "url": "https://kuzis.hr/assets/excel-pivot-tablice-pocetnici.webp", "width": 1600, "height": 900, "caption": "Pivot tablica u Excelu: sažetak tisuća redaka bez formula"}, "headline": "Pivot tablica u Excelu: sažetak tisuća redaka bez formula", "datePublished": "2026-07-25", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Dora Šušković Stipanović", "jobTitle": "Specijalistica digitalnog marketinga"}, "publisher": {"@type": "Organization", "name": "Kužiš"}}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Što je pivot tablica u Excelu?", "acceptedAnswer": {"@type": "Answer", "text": "Alat koji automatski grupira, zbraja i sažima velike količine podataka u kratku, preglednu tablicu, bez pisanja formula."}}, {"@type": "Question", "name": "Radi li pivot tablica isto u Google Sheetsu kao u Excelu?", "acceptedAnswer": {"@type": "Answer", "text": "Da, princip je identičan - povlačiš stupce u Rows, Columns, Values i Filters - samo se izbornik zove \"Pivot table\" na oba, uz sitne razlike u rasporedu tipki."}}, {"@type": "Question", "name": "Zašto moja pivot tablica ne pokazuje nove podatke koje sam dodala?", "acceptedAnswer": {"@type": "Answer", "text": "Jer je treba ručno osvježiti - desni klik na tablicu pa \"Refresh\" u Excelu; u Google Sheetsu se to obično događa samo od sebe, ali provjeri raspon podataka."}}, {"@type": "Question", "name": "Trebam li znati formule prije nego počnem koristiti pivot tablice?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Pivot tablica je zamišljena baš za to da ne moraš pisati formule - dovoljno je da znaš koji stupac želiš grupirati, a koji zbrojiti."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Što je pivot tablica u Excelu?", "acceptedAnswer": {"@type": "Answer", "text": "Alat koji automatski grupira, zbraja i sažima velike količine podataka u kratku, preglednu tablicu, bez pisanja formula."}}, {"@type": "Question", "name": "Radi li pivot tablica isto u Google Sheetsu kao u Excelu?", "acceptedAnswer": {"@type": "Answer", "text": "Princip je isti: polja povlačiš u redove, stupce, vrijednosti i filtre. Izbornik se zove Insert, Pivot table, a u Sheetsu se tablica obično osvježava sama."}}, {"@type": "Question", "name": "Zašto moja pivot tablica ne pokazuje nove podatke?", "acceptedAnswer": {"@type": "Answer", "text": "U Excelu je treba ručno osvježiti: desni klik na tablicu pa Osvježi. Ako su redovi dodani ispod raspona, pretvori podatke u tablicu prečacem Ctrl + T."}}, {"@type": "Question", "name": "Trebam li znati formule prije pivot tablice?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Dovoljno je znati koji stupac želiš grupirati, a koji zbrojiti. Pivot tablica je izmišljena upravo da ne moraš pisati formule."}}]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://kuzis.hr/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kuzis.hr/blog"}, {"@type": "ListItem", "position": 3, "name": "Excel i Google Sheets"}]}
@@ -197,48 +197,57 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
 </nav>
 
 <header class="article-header">
-  <h1>Pivot tablice u Excelu i Google Sheetsu: sažetak od 1000 redaka za 5 minuta</h1>
+  <h1>Pivot tablica u Excelu: sažetak tisuća redaka bez formula</h1>
   <div class="article-meta">
     <time datetime="2026-07-25">25. srp 2026.</time>
-    <span>2 min čitanja</span><span>Dora Šušković Stipanović</span></div>
+    <span>3 min čitanja</span><span>Dora Šušković Stipanović</span></div>
 </header>
 
 <div class="hero-wrap">
-    <div class="hero-frame"><img src="/assets/excel-pivot-tablice-pocetnici.webp" alt="Pivot tablice u Excelu i Google Sheetsu: sažetak od 1000 redaka za 5 minuta" width="1600" height="900" fetchpriority="high"></div>
+    <div class="hero-frame"><img src="/assets/excel-pivot-tablice-pocetnici.webp" alt="Pivot tablica u Excelu: sažetak tisuća redaka bez formula" width="1600" height="900" fetchpriority="high"></div>
 </div>
 
 <div class="layout-grid">
   <article class="post-body">
-    <p class="lead">Pivot tablica je alat koji tisuće redaka podataka - recimo, svaku prodaju koju si upisala cijelu godinu - pretvori u kratak sažetak od par redaka, npr. "koliko sam prodala po mjesecu" ili "koji proizvod se najbolje prodaje", bez ijedne formule. Umjesto da ručno zbrajaš i filtriraš, samo povučeš stupce mišem na pravo mjesto i tablica sama izračuna sve za tebe. Radi identično u Excelu i Google Sheetsu, uz sitne razlike u nazivu izbornika.</p>
+    <p class="lead">Pivot tablica pretvara tisuće redaka podataka u kratak sažetak, na primjer koliko je prodano po proizvodu i po mjesecu, bez ijedne formule. Označiš podatke, umetneš pivot tablicu i povučeš nazive stupaca na pravo mjesto. Radi u Excelu i Google Sheetsu, a treba ti samo tablica s naslovom iznad svakog stupca i nekoliko minuta.</p>
       <div class="section-head">
         <span class="section-num">01</span>
-        <h2 id="sto-je-pivot-tablica">Što je pivot tablica i kad ti zapravo treba</h2>
+        <h2 id="sto-je-pivot-tablica">Što je pivot tablica i kada ti zapravo treba?</h2>
       </div>
-      <p>Zamisli da imaš tablicu od 800 redaka: svaki red je jedna prodaja, sa stupcima Datum, Proizvod, Kupac i Iznos. Šefu treba odgovor na jedno pitanje: "Koliko smo zaradili po mjesecu?" Ručno bi to značilo satima filtriranja i zbrajanja. Pivot tablica to napravi u par klikova - sama grupira, zbroji i posloži podatke onako kako joj kažeš.</p>
-<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-pivot-korak-1.gif" alt="Animirani prikaz: pivot tablica pretvara puno redaka u mali sažetak" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Puno redaka postane mali sažetak</figcaption></figure>
-      <p>Pivot tablica ti treba svaki put kad imaš puno sirovih redaka podataka i trebaš brz odgovor na pitanje tipa "koliko", "koji najviše" ili "kako se to mijenja kroz vrijeme" - a ne želiš pisati formule.</p>
+      <p>Zamisli tablicu od 800 redaka: svaki redak je jedna prodaja, sa stupcima Proizvod, Mjesec i Iznos. Netko pita koliko je prodano po proizvodu i mjesecu. Ručno bi to značilo sate filtriranja i zbrajanja. Pivot tablica to napravi sama, u nekoliko klikova.</p>
+      <figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-pivot-korak-1.gif" alt="Animirani prikaz: pivot tablica pretvara sirove retke u mali sažetak" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Sirovi podaci s lijeve strane postaju sažetak s desne</figcaption></figure>
+      <p>Treba ti kad imaš puno sirovih redaka i pitanje oblika „koliko”, „koji najviše” ili „kako se mijenja kroz vrijeme”, a ne želiš pisati formule. Ako ti treba samo jedan zbroj po uvjetu, dovoljan je <a href="/blog/excel-sumif-sumifs-pocetnici">SUMIFS</a>.</p>
       <div class="section-head">
         <span class="section-num">02</span>
-        <h2 id="kako-napraviti">Kako je napraviti korak po korak</h2>
+        <h2 id="kako-umetnuti">Kako umetnuti pivot tablicu korak po korak?</h2>
       </div>
-      <p>U Excelu: označi bilo koju ćeliju u tvojoj tablici s podacima, idi na Insert (Umetni) → PivotTable, i potvrdi da Excel prepoznaje cijeli raspon podataka. U Google Sheetsu: označi podatke, pa Insert (Umetni) → Pivot table. Otvorit će se novi list s praznim okvirom i popisom svih tvojih stupaca sa strane.</p>
-<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-pivot-korak-2.gif" alt="Animirani prikaz: Umetni, PivotTable, U redu" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Umetni, PivotTable, U redu</figcaption></figure>
-      <p>Sad samo povlačiš stupce mišem u četiri kućice: Rows (Redovi) - npr. Mjesec, jer po tome želiš grupirati; Values (Vrijednosti) - npr. Iznos, jer to želiš zbrojiti; Columns (Stupci) - koristiš rjeđe, npr. ako želiš prodaju po mjesecu I po proizvodu odjednom; Filters (Filtri) - ako želiš gledati samo jednog kupca ili jednu godinu. Čim povučeš Mjesec u Rows i Iznos u Values, tablica se sama popuni - vidiš zbroj po svakom mjesecu, gotovo.</p>
-      <div class="pull-quote"><p>&quot;Ne trebaš znati nijednu formulu da bi od 800 redaka dobila jedan jasan odgovor - dovoljno je povući dva stupca na pravo mjesto.&quot;</p></div>
+      <p>U Excelu klikni bilo koju ćeliju u tablici, otvori Insert (Umetni), pa PivotTable. Excel sam označi cijeli raspon podataka, na primjer A1:C7. Provjeri raspon i klikni U redu. Nova pivot tablica otvara se na novom radnom listu.</p>
+      <p>U Google Sheetsu označi podatke, pa odaberi Insert (Umetni) i Pivot table. I ovdje se otvara novi list s praznim okvirom.</p>
+      <figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-pivot-korak-2.gif" alt="Animirani prikaz: Umetni, PivotTable, potvrda raspona i U redu" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Insert, PivotTable, provjeri raspon i klikni U redu</figcaption></figure>
+      <p>Sa strane se pojavljuje popis svih stupaca iz tablice. Pivot tablica je još prazna, a popunjavaš je u sljedećem koraku.</p>
       <div class="section-head">
         <span class="section-num">03</span>
-        <h2 id="primjer-iz-prakse">Primjer iz prakse: prodaja po proizvodu i mjesecu</h2>
+        <h2 id="redovi-stupci-vrijednosti">Što staviti u redove, stupce i vrijednosti?</h2>
       </div>
-      <p>Recimo da vodiš mali online dućan i imaš tablicu narudžbi cijele godine. Povučeš Proizvod u Rows, Mjesec u Columns i Iznos u Values - dobiješ preglednu tablicu gdje u tren oka vidiš da se, primjerice, zimske jakne prodaju u studenom i prosincu, a majice u lipnju. Tu informaciju bi ručnim filtriranjem tražila satima, a ovako je vidiš odmah.</p>
-<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-pivot-korak-3.gif" alt="Animirani prikaz: povlačenje polja u Redove, Stupce i Vrijednosti" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Povuci polja u Redove, Stupce i Vrijednosti</figcaption></figure>
-      <p>Ako Values kućica automatski zbroji krivo (npr. broji redove umjesto da zbraja iznose), klikni na strelicu pored polja u Values i promijeni "Count" (Broj) u "Sum" (Zbroj) - to je najčešća sitnica koja zbunjuje početnike.</p>
+      <p>Polja iz popisa povlačiš mišem u četiri kućice:</p>
+      <ul><li><strong>Redovi (Rows):</strong> po čemu grupiraš, na primjer Proizvod</li><li><strong>Stupci (Columns):</strong> druga podjela uz prvu, na primjer Mjesec</li><li><strong>Vrijednosti (Values):</strong> ono što zbrajaš, na primjer Iznos</li><li><strong>Filtri (Filters):</strong> kad želiš gledati samo dio podataka, na primjer jednu godinu</li></ul>
+      <figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-pivot-korak-3.gif" alt="Animirani prikaz: povlačenje polja Proizvod, Mjesec i Iznos u redove, stupce i vrijednosti" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Polja se povlače u kućice: Redovi, Stupci i Vrijednosti</figcaption></figure>
+      <p>Kad povučeš Proizvod u Redove, Mjesec u Stupce i Iznos u Vrijednosti, tablica se sama složi. U primjeru sa šest prodaja Torbe ukupno donose 360, a Šalovi 135, što je zajedno 495. Ni jedna formula nije upisana.</p>
+      <div class="pull-quote"><p>&quot;Od 800 redaka do jasnog odgovora ne treba nijedna formula. Dovoljno je povući dva-tri polja na pravo mjesto.&quot;</p></div>
       <div class="section-head">
         <span class="section-num">04</span>
-        <h2 id="cesta-greska">Česta greška i kako osvježiti podatke</h2>
+        <h2 id="osvjezavanje">Zašto pivot tablica ne pokazuje nove podatke?</h2>
       </div>
-      <p>Najčešća greška je zaboraviti da pivot tablica ne prati promjene automatski - ako dodaš nove retke u izvornu tablicu, moraš kliknuti desnim klikom na pivot tablicu i odabrati "Refresh" (Osvježi), inače novi podaci neće ući u sažetak. U Google Sheetsu se to obično osvježi samo, ali kod većih raspona podataka svejedno provjeri.</p>
-<figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-pivot-korak-4.gif" alt="Animirani prikaz: osvježavanje pivot tablice nakon novog retka" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Novi redak ne ulazi sam, treba osvježiti</figcaption></figure>
-      <p>Druga česta greška: prazni redovi ili stupci bez naslova u izvornoj tablici znaju zbuniti pivot tablicu pa ona ne prepozna cijeli raspon. Prije nego kreneš, provjeri da svaki stupac ima jasan naziv u prvom redu i da nema praznih redaka usred podataka.</p>
+      <p>Excelova pivot tablica ne prati izvorne podatke u stvarnom vremenu. Ako promijeniš broj ili dodaš redak, pivot i dalje pokazuje staro stanje dok je ne osvježiš. Desni klik na tablicu, pa Osvježi (Refresh).</p>
+      <figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-pivot-korak-4.gif" alt="Animirani prikaz: nakon promjene podatka pivot tablica se osvježi desnim klikom" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Nakon promjene podatka desni klik na pivot tablicu i Osvježi</figcaption></figure>
+      <p>U primjeru iznos u zadnjem retku mijenjamo s 30 na 130. Pivot isprva pokazuje stari zbroj, a nakon osvježavanja Šalovi dobiju ukupno 235, a svi podaci 595. U Google Sheetsu se pivot tablica obično osvježava sama.</p>
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2 id="sto-jos-zbunjuje">Što još najčešće zbunjuje kod pivot tablica?</h2>
+      </div>
+      <p>Zbroj ili broj. Ako u polju Iznos ima praznih ćelija ili riječi, Excel umjesto zbroja ponudi broj redaka. Klikni strelicu uz polje u kućici Vrijednosti, odaberi postavke polja i promijeni Broj (Count) u Zbroj (Sum).</p>
+      <p>Praznine i naslovi. Pivot tablica traži naslov iznad svakog stupca i ne voli potpuno prazne retke usred podataka. Prije umetanja provjeri oboje.</p>
+      <p>Novi redovi. Ako redovi redovito dolaze, pretvori izvorne podatke u tablicu prečacem Ctrl + T. Raspon se tada sam proširuje, pa osvježavanje pivota uključi i nove retke.</p>
       <div class="faq-block" id="faq">
         <h2>Najčešća pitanja</h2>
         <details class="faq-item">
@@ -247,18 +256,18 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         </details>
         <details class="faq-item">
           <summary><span class="faq-q">Radi li pivot tablica isto u Google Sheetsu kao u Excelu?</span></summary>
-          <p>Da, princip je identičan - povlačiš stupce u Rows, Columns, Values i Filters - samo se izbornik zove "Pivot table" na oba, uz sitne razlike u rasporedu tipki.</p>
+          <p>Princip je isti: polja povlačiš u redove, stupce, vrijednosti i filtre. Izbornik se zove Insert, Pivot table, a u Sheetsu se tablica obično osvježava sama.</p>
         </details>
         <details class="faq-item">
-          <summary><span class="faq-q">Zašto moja pivot tablica ne pokazuje nove podatke koje sam dodala?</span></summary>
-          <p>Jer je treba ručno osvježiti - desni klik na tablicu pa "Refresh" u Excelu; u Google Sheetsu se to obično događa samo od sebe, ali provjeri raspon podataka.</p>
+          <summary><span class="faq-q">Zašto moja pivot tablica ne pokazuje nove podatke?</span></summary>
+          <p>U Excelu je treba ručno osvježiti: desni klik na tablicu pa Osvježi. Ako su redovi dodani ispod raspona, pretvori podatke u tablicu prečacem Ctrl + T.</p>
         </details>
         <details class="faq-item">
-          <summary><span class="faq-q">Trebam li znati formule prije nego počnem koristiti pivot tablice?</span></summary>
-          <p>Ne. Pivot tablica je zamišljena baš za to da ne moraš pisati formule - dovoljno je da znaš koji stupac želiš grupirati, a koji zbrojiti.</p>
+          <summary><span class="faq-q">Trebam li znati formule prije pivot tablice?</span></summary>
+          <p>Ne. Dovoljno je znati koji stupac želiš grupirati, a koji zbrojiti. Pivot tablica je izmišljena upravo da ne moraš pisati formule.</p>
         </details>
       </div>
-      <div style="margin:36px 0 0;padding:20px 22px;border:1px solid rgba(23,18,15,.1);border-radius:14px;display:flex;gap:16px;align-items:flex-start">
+<div style="margin:36px 0 0;padding:20px 22px;border:1px solid rgba(23,18,15,.1);border-radius:14px;display:flex;gap:16px;align-items:flex-start">
   <img src="/assets/dora-autorica.jpg" alt="Dora Šušković Stipanović" width="44" height="44" loading="lazy" style="flex-shrink:0;width:44px;height:44px;border-radius:50%;object-fit:cover">
   <div>
     <div style="font:700 15px Inter;color:#171412;margin-bottom:4px">O autorici</div>
@@ -297,10 +306,11 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
       <div class="toc-box">
         <div class="toc-label">Sadržaj</div>
         <nav aria-label="Sadržaj članka">
-          <a href="#sto-je-pivot-tablica" data-toc-target="sto-je-pivot-tablica">Što je pivot tablica i kad ti zapravo treba</a>
-          <a href="#kako-napraviti" data-toc-target="kako-napraviti">Kako je napraviti korak po korak</a>
-          <a href="#primjer-iz-prakse" data-toc-target="primjer-iz-prakse">Primjer iz prakse: prodaja po proizvodu i mjesecu</a>
-          <a href="#cesta-greska" data-toc-target="cesta-greska">Česta greška i kako osvježiti podatke</a>
+          <a href="#sto-je-pivot-tablica" data-toc-target="sto-je-pivot-tablica">Što je pivot tablica i kada ti zapravo treba?</a>
+          <a href="#kako-umetnuti" data-toc-target="kako-umetnuti">Kako umetnuti pivot tablicu korak po korak?</a>
+          <a href="#redovi-stupci-vrijednosti" data-toc-target="redovi-stupci-vrijednosti">Što staviti u redove, stupce i vrijednosti?</a>
+          <a href="#osvjezavanje" data-toc-target="osvjezavanje">Zašto pivot tablica ne pokazuje nove podatke?</a>
+          <a href="#sto-jos-zbunjuje" data-toc-target="sto-jos-zbunjuje">Što još najčešće zbunjuje kod pivot tablica?</a>
           <a href="#faq" data-toc-target="faq">Najčešća pitanja</a>
 </nav>
       </div>
@@ -315,6 +325,22 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <a href="/blog" class="cta-underline" style="font:600 14px Inter;color:#171412;white-space:nowrap">Pogledajte cijeli blog</a>
       </div>
       <div class="related-grid" id="related-grid">
+        <a class="related-card" href="/blog/excel-sumif-sumifs-pocetnici">
+          <div class="thumb"><img src="/assets/excel-sumif-sumifs-pocetnici.webp" alt="SUMIF i SUMIFS: zbroji u Excelu samo ono što trebaš" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge" data-cat="Excel i Google Sheets">Excel i Google Sheets</div>
+            <h3>SUMIF i SUMIFS: zbroji u Excelu samo ono što trebaš</h3>
+            <div class="rc-meta">29. stu 2026.&ensp;&ensp;6 min čitanja</div>
+          </div>
+        </a>
+        <a class="related-card" href="/blog/excel-countif-brojanje-pocetnici">
+          <div class="thumb"><img src="/assets/excel-countif-brojanje-pocetnici.webp" alt="Kako brojati ćelije po uvjetu u Excelu i Google Sheetsu (COUNTIF za apsolutne početnike)" loading="lazy"></div>
+          <div class="rc-body">
+            <div class="rc-badge" data-cat="Excel i Google Sheets">Excel i Google Sheets</div>
+            <h3>Kako brojati ćelije po uvjetu u Excelu i Google Sheetsu (COUNTIF za apsolutne početnike)</h3>
+            <div class="rc-meta">23. srp 2026.&ensp;&ensp;4 min čitanja</div>
+          </div>
+        </a>
         <a class="related-card" href="/blog/excel-uvjetno-oblikovanje-pocetnici">
           <div class="thumb"><img src="/assets/excel-uvjetno-oblikovanje-pocetnici.webp" alt="Uvjetno oblikovanje: neka tablica sama oboji ono što je važno" loading="lazy"></div>
           <div class="rc-body">
@@ -323,28 +349,12 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
             <div class="rc-meta">31. srp 2026.&ensp;&ensp;4 min čitanja</div>
           </div>
         </a>
-        <a class="related-card" href="/blog/excel-vlookup-xlookup-pocetnici">
-          <div class="thumb"><img src="/assets/excel-vlookup-xlookup-pocetnici.webp" alt="Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP i XLOOKUP za apsolutne početnike)" loading="lazy"></div>
+        <a class="related-card" href="/blog/excel-sum-formula-pocetnici">
+          <div class="thumb"><img src="/assets/excel-sum-formula-pocetnici.webp" alt="Kako zbrojiti brojeve u Excelu i Google Sheetsu (SUM formula za apsolutne početnike)" loading="lazy"></div>
           <div class="rc-body">
             <div class="rc-badge" data-cat="Excel i Google Sheets">Excel i Google Sheets</div>
-            <h3>Kako pretraživati podatke po uvjetu u Excelu i Google Sheetsu (VLOOKUP i XLOOKUP za apsolutne početnike)</h3>
-            <div class="rc-meta">24. srp 2026.&ensp;&ensp;3 min čitanja</div>
-          </div>
-        </a>
-        <a class="related-card" href="/blog/excel-if-funkcija-pocetnici">
-          <div class="thumb"><img src="/assets/excel-if-funkcija-pocetnici.webp" alt="Kako da tablica sama donese odluku: IF funkcija za apsolutne početnike" loading="lazy"></div>
-          <div class="rc-body">
-            <div class="rc-badge" data-cat="Excel i Google Sheets">Excel i Google Sheets</div>
-            <h3>Kako da tablica sama donese odluku: IF funkcija za apsolutne početnike</h3>
-            <div class="rc-meta">23. kol 2026.&ensp;&ensp;5 min čitanja</div>
-          </div>
-        </a>
-        <a class="related-card" href="/blog/claude-racuni-u-tablicu">
-          <div class="thumb"><img src="/assets/claude-racuni-u-tablicu.webp" alt="Slikaj račun, Claude ga prepiše u tablicu" loading="lazy"></div>
-          <div class="rc-body">
-            <div class="rc-badge" data-cat="Claude">Claude</div>
-            <h3>Slikaj račun, Claude ga prepiše u tablicu</h3>
-            <div class="rc-meta">15. ruj 2026.&ensp;&ensp;7 min čitanja</div>
+            <h3>Kako zbrojiti brojeve u Excelu i Google Sheetsu (SUM formula za apsolutne početnike)</h3>
+            <div class="rc-meta">18. srp 2026.&ensp;&ensp;5 min čitanja</div>
           </div>
         </a>
       </div>
