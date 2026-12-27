@@ -99,6 +99,27 @@
 <image:image><image:loc>https://kuzis.hr/assets/canva-magic-switch-jedan-dizajn-svi-formati.webp</image:loc><image:title>Jedan dizajn, svi formati: kako Canva sama prilagodi i prevede objavu</image:title></image:image>
 </url>
 <url>
+<loc>https://kuzis.hr/blog/excel-ifs-funkcija-vise-uvjeta</loc>
+<lastmod>2026-12-27</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-ifs-funkcija-vise-uvjeta.webp</image:loc><image:title>Excel IFS funkcija: više uvjeta bez gniježđenja IF-ova</image:title></image:image>
+</url>
+<url>
+<loc>https://kuzis.hr/blog/excel-countifs-averageifs-vise-uvjeta</loc>
+<lastmod>2026-12-27</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-countifs-averageifs-vise-uvjeta.webp</image:loc><image:title>COUNTIFS i AVERAGEIFS: brojanje i prosjek po više uvjeta</image:title></image:image>
+</url>
+<url>
+<loc>https://kuzis.hr/blog/excel-greske-iferror-kako-ukloniti</loc>
+<lastmod>2026-12-27</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.6</priority>
+<image:image><image:loc>https://kuzis.hr/assets/excel-greske-iferror-kako-ukloniti.webp</image:loc><image:title>Excel greške #N/A i #DIV/0!: što znače i kako ih ukloniti</image:title></image:image>
+</url>
+<url>
 <loc>https://kuzis.hr/blog/excel-if-funkcija-pocetnici</loc>
 <lastmod>2026-12-19</lastmod>
 <changefreq>monthly</changefreq>
@@ -254,7 +275,7 @@
 </url>
 <url>
 <loc>https://kuzis.hr/blog/excel-pivot-tablice-pocetnici</loc>
-<lastmod>2026-12-19</lastmod>
+<lastmod>2026-12-27</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.6</priority>
 <image:image><image:loc>https://kuzis.hr/assets/excel-pivot-tablice-pocetnici.webp</image:loc><image:title>Pivot tablice u Excelu i Google Sheetsu: sažetak od 1000 redaka za 5 minuta</image:title></image:image>
