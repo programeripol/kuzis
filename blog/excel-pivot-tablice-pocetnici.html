@@ -31,11 +31,13 @@
 {"@context": "https://schema.org", "@type": "Article", "image": {"@type": "ImageObject", "url": "https://kuzis.hr/assets/excel-pivot-tablice-pocetnici.webp", "width": 1600, "height": 900, "caption": "Pivot tablica u Excelu: sažetak tisuća redaka bez formula"}, "headline": "Pivot tablica u Excelu: sažetak tisuća redaka bez formula", "datePublished": "2026-07-25", "dateModified": "2026-12-27", "author": {"@type": "Person", "name": "Dora Šušković Stipanović", "jobTitle": "Specijalistica digitalnog marketinga"}, "publisher": {"@type": "Organization", "name": "Kužiš"}}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Što je pivot tablica u Excelu?", "acceptedAnswer": {"@type": "Answer", "text": "Alat koji automatski grupira, zbraja i sažima velike količine podataka u kratku, preglednu tablicu, bez pisanja formula."}}, {"@type": "Question", "name": "Radi li pivot tablica isto u Google Sheetsu kao u Excelu?", "acceptedAnswer": {"@type": "Answer", "text": "Princip je isti: polja povlačiš u redove, stupce, vrijednosti i filtre. Izbornik se zove Insert, Pivot table, a u Sheetsu se tablica obično osvježava sama."}}, {"@type": "Question", "name": "Zašto moja pivot tablica ne pokazuje nove podatke?", "acceptedAnswer": {"@type": "Answer", "text": "U Excelu je treba ručno osvježiti: desni klik na tablicu pa Osvježi. Ako su redovi dodani ispod raspona, pretvori podatke u tablicu prečacem Ctrl + T."}}, {"@type": "Question", "name": "Trebam li znati formule prije pivot tablice?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Dovoljno je znati koji stupac želiš grupirati, a koji zbrojiti. Pivot tablica je izmišljena upravo da ne moraš pisati formule."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Što je pivot tablica u Excelu?", "acceptedAnswer": {"@type": "Answer", "text": "Alat koji automatski grupira, zbraja i sažima velike količine podataka u kratku, preglednu tablicu, bez pisanja formula."}}, {"@type": "Question", "name": "Radi li pivot tablica isto u Google Sheetsu kao u Excelu?", "acceptedAnswer": {"@type": "Answer", "text": "Princip je isti: polja povlačiš u redove, stupce, vrijednosti i filtre. Izbornik se zove Insert, Pivot table, a u Sheetsu se tablica obično osvježava sama."}}, {"@type": "Question", "name": "Zašto moja pivot tablica ne pokazuje nove podatke?", "acceptedAnswer": {"@type": "Answer", "text": "U Excelu je treba ručno osvježiti: desni klik na tablicu pa Osvježi. Ako su redovi dodani ispod raspona, pretvori podatke u tablicu prečacem Ctrl + T."}}, {"@type": "Question", "name": "Trebam li znati formule prije pivot tablice?", "acceptedAnswer": {"@type": "Answer", "text": "Ne. Dovoljno je znati koji stupac želiš grupirati, a koji zbrojiti. Pivot tablica je izmišljena upravo da ne moraš pisati formule."}}, {"@type": "Question", "name": "Kako u pivot tablici dobiti prosjek umjesto zbroja?", "acceptedAnswer": {"@type": "Answer", "text": "Desni klik na broj u pivot tablici, pa Summarize Values By i Average. U Google Sheetsu u kućici Values odaberi Summarize by i AVERAGE."}}, {"@type": "Question", "name": "Zašto pivot tablica ne grupira datume po mjesecima?", "acceptedAnswer": {"@type": "Answer", "text": "Najčešće su datumi upisani kao tekst ili u stupcu ima praznih ćelija. Ispravi datume, osvježi pivot, pa desni klik na datum i Group."}}]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Početna", "item": "https://kuzis.hr/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://kuzis.hr/blog"}, {"@type": "ListItem", "position": 3, "name": "Excel i Google Sheets"}]}
 </script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 :root { --accent:#FFD048; }
@@ -60,7 +62,7 @@ header.site-header nav a.cta:hover { transform:translateY(-2px); text-decoration
 .crumb-pill { transition:filter .2s ease; }
 .crumb-pill:hover { filter:brightness(.93); }
 .badge { margin-bottom:16px; }
-.article-header h1 { margin:0 0 18px; font-weight:800; font-size:clamp(28px,4.6vw,44px); line-height:1.18; letter-spacing:-.02em; }
+.article-header h1 { margin:0 0 18px; font-weight:800; font-size:clamp(28px,4.6vw,44px); line-height:1.18; letter-spacing:-.02em; font-family:'Baloo 2',Inter,sans-serif; }
 .article-meta { display:flex; align-items:center; gap:12px; font:400 14px Inter; color:rgba(23,18,15,.55); }
 .hero-wrap { max-width:960px; margin:0 auto; padding:0 24px 40px; }
 .hero-frame { width:100%; aspect-ratio:16/9; border-radius:18px; overflow:hidden; background:linear-gradient(135deg,#FFD048,#fff3cf); display:flex; align-items:center; justify-content:center; }
@@ -72,14 +74,14 @@ article.post-body { min-width:0; max-width:680px; }
 article.post-body .lead { margin:0 0 22px; font-weight:500; font-size:19px; line-height:1.7; color:#171412; }
 .section-head { display:flex; gap:16px; align-items:center; margin:36px 0 14px; }
 .section-num { flex-shrink:0; display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:8px; background:var(--accent); font:800 14px Inter; color:#171412; }
-.section-head h2 { margin:0; font-weight:800; font-size:24px; line-height:1.3; letter-spacing:-.01em; }
+.section-head h2 { margin:0; font-weight:800; font-size:24px; line-height:1.3; letter-spacing:-.01em; font-family:'Baloo 2',Inter,sans-serif; }
 article.post-body p { margin:0 0 18px; font:400 16px/1.75 Inter; color:rgba(23,18,15,.8); }
 article.post-body ul { margin:0 0 18px; padding-left:22px; font:400 16px/1.85 Inter; color:rgba(23,18,15,.8); }
 article.post-body li { margin-bottom:6px; }
 .pull-quote { margin:28px 0; padding:22px 24px; background:color-mix(in srgb, var(--accent) 18%, white); border-radius:14px; border-left:4px solid var(--accent); }
 .pull-quote p { margin:0 !important; font:500 16px/1.6 Inter; font-style:italic; color:#171412 !important; }
 .faq-block { margin:40px 0 0; }
-.faq-block h2 { margin:0 0 18px; font-weight:800; font-size:22px; letter-spacing:-.01em; }
+.faq-block h2 { margin:0 0 18px; font-weight:800; font-size:22px; letter-spacing:-.01em; font-family:'Baloo 2',Inter,sans-serif; }
 
 
 
@@ -107,7 +109,7 @@ article.post-body li { margin-bottom:6px; }
 .toc-box nav a.active { color:#171412; border-left-color:var(--accent); }
 .related-section { padding:0 24px clamp(56px,8vw,80px); }
 .related-inner { max-width:1120px; margin:0 auto; }
-.related-inner h2 { margin:0 0 22px; font-weight:800; font-size:clamp(19px,2.4vw,24px); letter-spacing:-.01em; }
+.related-inner h2 { margin:0 0 22px; font-weight:800; font-size:clamp(19px,2.4vw,24px); letter-spacing:-.01em; font-family:'Baloo 2',Inter,sans-serif; }
 .related-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:24px; }
 .related-card { display:flex; flex-direction:column; height:100%; text-decoration:none; color:inherit; border-radius:16px; overflow:hidden; border:1px solid rgba(23,18,15,.08); transition:transform .25s ease,box-shadow .25s ease; }
 .related-card:hover { transform:translateY(-4px); box-shadow:0 14px 28px rgba(23,18,15,.1); }
@@ -200,7 +202,7 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
   <h1>Pivot tablica u Excelu: sažetak tisuća redaka bez formula</h1>
   <div class="article-meta">
     <time datetime="2026-07-25">25. srp 2026.</time>
-    <span>3 min čitanja</span><span>Dora Šušković Stipanović</span></div>
+    <span>5 min čitanja</span><span>Dora Šušković Stipanović</span></div>
 </header>
 
 <div class="hero-wrap">
@@ -236,18 +238,33 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
       <div class="pull-quote"><p>&quot;Od 800 redaka do jasnog odgovora ne treba nijedna formula. Dovoljno je povući dva-tri polja na pravo mjesto.&quot;</p></div>
       <div class="section-head">
         <span class="section-num">04</span>
+        <h2 id="prosjek-i-postotak">Kako promijeniti zbroj u prosjek ili postotak?</h2>
+      </div>
+      <p>Pivot tablica ne mora samo zbrajati. U Excelu desni klik na bilo koji broj u području vrijednosti, pa Summarize Values By (sažmi vrijednosti po) i odaberi Average (prosjek). Isti izbornik nudi i Count (broj), Min (najmanje) i Max (najviše). U našem primjeru tako umjesto ukupne prodaje po proizvodu dobiješ prosječan iznos jedne prodaje.</p>
+      <p>Za udio u ukupnom desni klik na broj, pa Show Values As (prikaži vrijednosti kao) i % of Grand Total (postotak ukupnog zbroja). Tablica tada pokazuje koliki dio cjelokupne prodaje otpada na svaki proizvod.</p>
+      <p>U Google Sheetsu otvori uređivač pivot tablice, u kućici Values (Vrijednosti) pronađi opciju Summarize by (sažmi po) i odaberi AVERAGE. Postotak se bira u opciji Show as (prikaži kao).</p>
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2 id="grupiranje-datuma">Kako grupirati datume po mjesecima i godinama?</h2>
+      </div>
+      <p>Ako u podacima imaš stupac s datumima, pivot ih može sabrati po mjesecima, kvartalima ili godinama. Povuci polje Datum u Redove. Novije verzije Excela često same grupiraju datume po mjesecima i godinama. Ako se to nije dogodilo, desni klik na bilo koji datum u pivot tablici, pa Group (grupiraj) i označi Months (mjeseci) i Years (godine).</p>
+      <p>Ako grupiranje ne radi, najčešći uzrok su datumi zapisani kao tekst ili prazne ćelije u stupcu s datumima. Pravi datum se u ćeliji poravnava udesno, a tekst ulijevo. Ispravi takve ćelije, osvježi pivot i pokušaj ponovno.</p>
+      <p>U Google Sheetsu desni klik na datum u pivot tablici, pa Create pivot date group (napravi grupu datuma) i odaberi Year-Month (godina i mjesec).</p>
+      <div class="section-head">
+        <span class="section-num">06</span>
         <h2 id="osvjezavanje">Zašto pivot tablica ne pokazuje nove podatke?</h2>
       </div>
       <p>Excelova pivot tablica ne prati izvorne podatke u stvarnom vremenu. Ako promijeniš broj ili dodaš redak, pivot i dalje pokazuje staro stanje dok je ne osvježiš. Desni klik na tablicu, pa Osvježi (Refresh).</p>
       <figure style="margin:22px auto;max-width:560px"><img src="/assets/excel-pivot-korak-4.gif" alt="Animirani prikaz: nakon promjene podatka pivot tablica se osvježi desnim klikom" width="640" height="360" loading="lazy" style="display:block;width:100%;height:auto;border-radius:14px;border:2px solid #171412"><figcaption style="font:400 14px/1.6 Inter;color:rgba(23,18,15,.65);text-align:center;margin-top:8px">Nakon promjene podatka desni klik na pivot tablicu i Osvježi</figcaption></figure>
       <p>U primjeru iznos u zadnjem retku mijenjamo s 30 na 130. Pivot isprva pokazuje stari zbroj, a nakon osvježavanja Šalovi dobiju ukupno 235, a svi podaci 595. U Google Sheetsu se pivot tablica obično osvježava sama.</p>
       <div class="section-head">
-        <span class="section-num">05</span>
+        <span class="section-num">07</span>
         <h2 id="sto-jos-zbunjuje">Što još najčešće zbunjuje kod pivot tablica?</h2>
       </div>
       <p>Zbroj ili broj. Ako u polju Iznos ima praznih ćelija ili riječi, Excel umjesto zbroja ponudi broj redaka. Klikni strelicu uz polje u kućici Vrijednosti, odaberi postavke polja i promijeni Broj (Count) u Zbroj (Sum).</p>
       <p>Praznine i naslovi. Pivot tablica traži naslov iznad svakog stupca i ne voli potpuno prazne retke usred podataka. Prije umetanja provjeri oboje.</p>
       <p>Novi redovi. Ako redovi redovito dolaze, pretvori izvorne podatke u tablicu prečacem Ctrl + T. Raspon se tada sam proširuje, pa osvježavanje pivota uključi i nove retke.</p>
+      <p>Filtriranje gumbima. Kad pivot često filtriraš, umjesto filtra možeš dodati Slicer. U Excelu: PivotTable Analyze, pa Insert Slicer. U Google Sheetsu: Data, pa Add a slicer. Klikom na gumb tablica se odmah suzi na odabrani proizvod ili mjesec.</p>
       <p class="kz-uz-temu">Uz ovu temu pogledaj i <a href="/blog/excel-countifs-averageifs-vise-uvjeta">COUNTIFS i AVERAGEIFS</a> i <a href="/blog/excel-uvjetno-oblikovanje-pocetnici">uvjetno oblikovanje</a>. Sve Excel funkcije složene su na jednom mjestu na stranici <a href="/blog/excel-za-pocetnike-sve-funkcije">Excel za početnike: sve funkcije</a>.</p>
       <div class="faq-block" id="faq">
         <h2>Najčešća pitanja</h2>
@@ -266,6 +283,14 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
         <details class="faq-item">
           <summary><span class="faq-q">Trebam li znati formule prije pivot tablice?</span></summary>
           <p>Ne. Dovoljno je znati koji stupac želiš grupirati, a koji zbrojiti. Pivot tablica je izmišljena upravo da ne moraš pisati formule.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q">Kako u pivot tablici dobiti prosjek umjesto zbroja?</span></summary>
+          <p>Desni klik na broj u pivot tablici, pa Summarize Values By i Average. U Google Sheetsu u kućici Values odaberi Summarize by i AVERAGE.</p>
+        </details>
+        <details class="faq-item">
+          <summary><span class="faq-q">Zašto pivot tablica ne grupira datume po mjesecima?</span></summary>
+          <p>Najčešće su datumi upisani kao tekst ili u stupcu ima praznih ćelija. Ispravi datume, osvježi pivot, pa desni klik na datum i Group.</p>
         </details>
       </div>
 <div style="margin:36px 0 0;padding:20px 22px;border:1px solid rgba(23,18,15,.1);border-radius:14px;display:flex;gap:16px;align-items:flex-start">
@@ -310,6 +335,8 @@ footer.site-footer { padding:64px 24px 32px; background:#171412; border-top:1px 
           <a href="#sto-je-pivot-tablica" data-toc-target="sto-je-pivot-tablica">Što je pivot tablica i kada ti zapravo treba?</a>
           <a href="#kako-umetnuti" data-toc-target="kako-umetnuti">Kako umetnuti pivot tablicu korak po korak?</a>
           <a href="#redovi-stupci-vrijednosti" data-toc-target="redovi-stupci-vrijednosti">Što staviti u redove, stupce i vrijednosti?</a>
+          <a href="#prosjek-i-postotak" data-toc-target="prosjek-i-postotak">Kako promijeniti zbroj u prosjek ili postotak?</a>
+          <a href="#grupiranje-datuma" data-toc-target="grupiranje-datuma">Kako grupirati datume po mjesecima i godinama?</a>
           <a href="#osvjezavanje" data-toc-target="osvjezavanje">Zašto pivot tablica ne pokazuje nove podatke?</a>
           <a href="#sto-jos-zbunjuje" data-toc-target="sto-jos-zbunjuje">Što još najčešće zbunjuje kod pivot tablica?</a>
           <a href="#faq" data-toc-target="faq">Najčešća pitanja</a>
